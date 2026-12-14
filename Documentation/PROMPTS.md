@@ -1,0 +1,5 @@
+# Registro de prompts
+## 2026-12-14 — Primera petición de implementación
+Usuario: leer Documentation/MASTER_PROMPT.md completo; seguir el orden del punto 33; ejecutar únicamente fases 1 y 2, crear los siete documentos académicos, Core y ScriptableObjects, generador idempotente con menú Tools/Zombie Survival/Generate Complete Project, movimiento físico en ocho direcciones, apuntado, carrera, esquiva y cámara; realizar un commit por fase e indicar pruebas de Unity. No avanzar a fase 3.
+Resultado fase 1: arquitectura y generador base escritos, configuración existente inspeccionada. Resultado de ejecución del editor se registra en TEST_RESULTS.md.
+No se han solicitado cambios adicionales ni utilizado otros agentes.
