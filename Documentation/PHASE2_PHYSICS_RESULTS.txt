@@ -1,0 +1,7 @@
+Log: PASS: walking and normalized diagonal
+Log: PASS: dodge distance and cooldown
+Log: PASS: thin wall blocks dodge
+Log: PASS: aim rotation
+Log: PASS: triggers do not block dodge
+Log: Phase 2 physical validation PASSED (five cases). Camera and real input still require Play mode checks.
+PHYSICS VERIFICATION PASSED

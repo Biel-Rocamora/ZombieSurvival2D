@@ -9,3 +9,9 @@
 8. Correcciones: raíz de trabajo, gitignore y verificación.
 9. Demostración: regenerar recursos y probar controles/colisiones.
 10. Resultado final del videojuego y conclusiones: pendientes de fases posteriores.
+## Evidencia disponible tras la fase 2
+Mostrar Bootstrap y MovementTest, prefab del jugador, configuración en ScriptableObjects,
+el menú de generación y los dos registros de verificación. Cinco casos físicos e
+idempotencia superados en Unity. Demostración manual pendiente de controles y cámara.
+Explicar el error real de creación de escenas físicas fuera de Play Mode y su corrección.
+El juego completo todavía requiere las fases 3 a 16.

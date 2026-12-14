@@ -2,3 +2,6 @@
 2026-12-14: Documentation/MASTER_PROMPT.md no encontrado en el directorio inicial. Causa: proyecto anidado. Solución: trabajar en C:/ZombieSurvival2D/ZombieSurvival2D. Resultado: documento localizado y leído.
 2026-12-14: rg no está instalado. Se utiliza Get-ChildItem/Select-String.
 2026-12-14: primera llamada para escribir archivos rechazada por sintaxis del envoltorio JavaScript; no escribió archivos. Corregida usando plantilla literal.Unity batch: proyecto abierto en otra instancia. Se intentó copia temporal: inicialización de licencia bloqueada por acceso WMI/IPC. Control visual no disponible de forma fiable. Se verifica C# con compilador y referencias instaladas, sin afirmar prueba de juego.
+
+2026-12-14: la validación física inicial falló al llamar SceneManager.CreateScene fuera de Play Mode. Unity exige Play Mode para escenas con física local. Solución: la comprobación de menú entra en Play Mode, ejecuta las pruebas en escenas físicas aisladas y sale automáticamente; no altera las físicas de la escena del usuario.
+2026-12-14: el editor abierto importó los scripts tras solicitar Refresh, aunque el control visual devolvió timeout. Una comprobación temporal de editor permitió ejecutar el generador y obtener evidencia en un archivo. No se interpreta el timeout de control visual como prueba de funcionalidad.
