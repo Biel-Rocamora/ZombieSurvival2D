@@ -15,6 +15,12 @@ namespace ZombieSurvival.Networking
         private readonly Dictionary<ulong, string> names = new Dictionary<ulong, string>();
         private readonly Queue<(ulong client, string kind, string json)> queued = new Queue<(ulong, string, string)>();
         public NetworkManager Manager => manager;
+        public int Capacity { get; private set; } = 4;
+        public void SetCapacity(int count)
+        {
+            if (manager.IsListening) throw new InvalidOperationException("Capacity cannot change while listening.");
+            Capacity = Mathf.Clamp(count, 2, 4);
+        }
         public string Status { get; private set; } = "Sin conexión";
         public void Bind(NetworkGameManager value) => game = value;
         private void Awake()
@@ -49,9 +55,9 @@ namespace ZombieSurvival.Networking
         }
         private void Approve(NetworkManager.ConnectionApprovalRequest request, NetworkManager.ConnectionApprovalResponse response)
         {
-            response.Approved = names.Count < 2 && request.Payload.Length <= 80;
+            response.Approved = names.Count < Capacity && request.Payload.Length <= 80;
             response.CreatePlayerObject = false; response.Pending = false;
-            response.Reason = response.Approved ? "" : "La sala admite dos jugadores en esta fase.";
+            response.Reason = response.Approved ? "" : "Sala completa (" + Capacity + " jugadores).";
             if (response.Approved) names[request.ClientNetworkId] = Encoding.UTF8.GetString(request.Payload);
         }
         private void Connected(ulong id)

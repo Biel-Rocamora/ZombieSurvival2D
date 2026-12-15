@@ -86,3 +86,5 @@ Los ejecutores temporales se retiraron. Permanecen las herramientas de menú y b
 La primera compilación migró serialización de URP/volúmenes y registró precargas de Input System/Netcode; se conservan ajustes de build.
 El cambio local de activación en UnityConnectSettings no se incluye en el commit de red: la LAN no depende de Unity Services.
 No se realizan pushes; se entrega el comando al usuario. No se avanza a Fase 7.
+
+Fase 7: capacidad 2-4, reserva de plazas, primer número libre y cuatro colores. Cinco procesos: cuatro participantes con acciones individuales y quinto rechazado. Compilación, build e idempotencia superados. Evidencia PHASE7_TEST_RESULTS.txt.

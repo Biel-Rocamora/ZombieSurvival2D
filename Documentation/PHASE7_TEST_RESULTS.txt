@@ -1,0 +1,63 @@
+Phase 7: four participants plus rejected fifth, independent Windows processes
+host: {
+    "success": true,
+    "twoPlayers": true,
+    "serverInput": true,
+    "serverKill": true,
+    "moved": false,
+    "uniqueActors": true,
+    "peerCount": 4,
+    "role": "host",
+    "detail": "All peers connected; remote inputs, kills and rewards validated; extra peer rejected; disconnected clients removed",
+    "checksum": "5d96a7e46b98357abbd825690a2bce7bf8cb3b114edca1285566be4e0cb0027b"
+}
+client1: {
+    "success": true,
+    "twoPlayers": true,
+    "serverInput": false,
+    "serverKill": false,
+    "moved": true,
+    "uniqueActors": true,
+    "peerCount": 4,
+    "role": "client1",
+    "detail": "Map checksum reconstructed; movement, four shots, ammunition, kill and reward replicated",
+    "checksum": "5d96a7e46b98357abbd825690a2bce7bf8cb3b114edca1285566be4e0cb0027b"
+}
+client2: {
+    "success": true,
+    "twoPlayers": false,
+    "serverInput": false,
+    "serverKill": false,
+    "moved": true,
+    "uniqueActors": true,
+    "peerCount": 4,
+    "role": "client2",
+    "detail": "Map checksum reconstructed; movement, four shots, ammunition, kill and reward replicated",
+    "checksum": "5d96a7e46b98357abbd825690a2bce7bf8cb3b114edca1285566be4e0cb0027b"
+}
+client3: {
+    "success": true,
+    "twoPlayers": false,
+    "serverInput": false,
+    "serverKill": false,
+    "moved": true,
+    "uniqueActors": true,
+    "peerCount": 4,
+    "role": "client3",
+    "detail": "Map checksum reconstructed; movement, four shots, ammunition, kill and reward replicated",
+    "checksum": "5d96a7e46b98357abbd825690a2bce7bf8cb3b114edca1285566be4e0cb0027b"
+}
+rejected: {
+    "success": true,
+    "twoPlayers": false,
+    "serverInput": false,
+    "serverKill": false,
+    "moved": false,
+    "uniqueActors": false,
+    "peerCount": 0,
+    "role": "rejected",
+    "detail": "Extra player rejected by capacity limit",
+    "checksum": ""
+}
+PHASE 7 VERIFICATION PASSED
+Evidence folder: C:\ZombieSurvival2D\ZombieSurvival2D\Temp\FourPlayers-6d48b9d1b65f4fe0a04f083e06767cc9

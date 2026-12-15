@@ -21,7 +21,7 @@ namespace ZombieSurvival.Networking
             GetComponent<WeaponController>().BindWorld(world); GetComponent<WeaponController>().SetAuthority(server);
             body.simulated = server;
             foreach (var renderer in GetComponentsInChildren<SpriteRenderer>())
-                if (renderer.name.StartsWith("Body")) renderer.color = number == 1 ? Color.cyan : new Color(1, 0.2f, 0.3f);
+                if (renderer.name.StartsWith("Body")) renderer.color = PlayerPalette.ForNumber(number);
         }
         public PlayerSnapshot Capture()
         {

@@ -11,7 +11,9 @@ namespace ZombieSurvival.Networking
         private string role, folder;
         private float deadline, inputTime, playingSince = -1, nextFire, successAt = -1;
         private Vector2 initialPosition;
-        private bool gotPosition, moved;
+        private bool gotPosition, moved, uniqueActorsSeen;
+        private int peers = 2;
+        private readonly System.Collections.Generic.HashSet<ulong> clientKills = new System.Collections.Generic.HashSet<ulong>();
         public void Bind(NetworkGameManager value) => game = value;
         private static string Arg(string key)
         {
@@ -23,6 +25,7 @@ namespace ZombieSurvival.Networking
             role = Arg("--zs-role"); if (string.IsNullOrEmpty(role)) { enabled = false; return; }
             folder = Arg("--zs-results"); Directory.CreateDirectory(folder);
             game.TestMode = true; Application.runInBackground = true; deadline = Time.realtimeSinceStartup + 40;
+            peers = int.Parse(Arg("--zs-players") ?? "2"); game.Session.SetCapacity(peers);
             var port = ushort.Parse(Arg("--zs-port") ?? "7788");
             if (!game.Session.StartSession(role == "host", "127.0.0.1", port, "Test " + role)) Finish(false, "StartSession failed");
         }
@@ -32,21 +35,24 @@ namespace ZombieSurvival.Networking
             if (Time.realtimeSinceStartup > deadline) { Finish(false, "Timeout: " + game.Session.Status); return; }
             if (role == "rejected")
             {
-                if (game.Session.Status.StartsWith("Desconectado")) Finish(true, "Third player rejected by two-player limit");
+                if (game.Session.Status.StartsWith("Desconectado")) Finish(true, "Extra player rejected by capacity limit");
                 return;
             }
             var actor = game.LocalPlayer;
             if (actor == null) return;
+            uniqueActorsSeen |= game.Players.Count == peers && game.Players.Values.Select(p => p.State.number).Distinct().Count() == peers && game.Players.Values.Select(p => p.State.sessionId).Distinct().Count() == peers;
             if (!actor.State.ready) game.Ready(true);
             if (role == "host")
             {
-                if (game.Players.Count == 2)
+                if (game.Latest?.players != null) foreach (var item in game.Latest.players) if (item.id != 0 && item.kills >= 1) clientKills.Add(item.id);
+                if (game.Players.Count == peers)
                 {
                     File.WriteAllText(Path.Combine(folder, "connected.flag"), "two peers connected");
                     if (!game.IsPlaying) game.TryStartMatch();
                 }
-                if (game.HadTwoPlayers && game.ClientInputSeen && game.ClientKillSeen && game.Players.Count == 1 && File.Exists(Path.Combine(folder, "client.json")) && File.Exists(Path.Combine(folder, "rejected.json")))
-                    Finish(true, "Two processes; client input moved server actor, server damage/kill/reward replicated; third rejected; disconnect removed client");
+                var reports = peers == 2 ? File.Exists(Path.Combine(folder, "client.json")) : Enumerable.Range(1, peers - 1).All(i => File.Exists(Path.Combine(folder, "client" + i + ".json")));
+                if (game.MaxObservedPlayers == peers && game.InputOwnerCount == peers - 1 && clientKills.Count == peers - 1 && game.Players.Count == 1 && reports && File.Exists(Path.Combine(folder, "rejected.json")))
+                    Finish(true, "All peers connected; remote inputs, kills and rewards validated; extra peer rejected; disconnected clients removed");
                 return;
             }
             if (!game.IsPlaying) return;
@@ -62,12 +68,12 @@ namespace ZombieSurvival.Networking
             var input = new NetworkInput { move = elapsed < 0.22f ? Vector2.right : Vector2.zero };
             if (game.Latest?.zombies != null && game.Latest.zombies.Length > 0)
             {
-                var heading = game.Latest.zombies[0].position - actor.State.position;
+                var heading = game.Latest.zombies.OrderBy(z => Vector2.Distance(z.position, actor.State.position)).First().position - actor.State.position;
                 input.angle = Mathf.Atan2(heading.y, heading.x) * Mathf.Rad2Deg - 90;
                 if (elapsed > 0.6f && Time.realtimeSinceStartup >= nextFire) { input.fire = true; nextFire = Time.realtimeSinceStartup + 0.25f; }
             }
             game.Submit(input);
-            if (moved && game.Players.Count == 2 && actor.State.kills == 1 && actor.State.coins == 600 && actor.State.ammo == 8 && game.Map != null)
+            if (moved && game.Players.Count == peers && actor.State.kills == 1 && actor.State.coins == 600 && actor.State.ammo == 8 && game.Map != null)
             {
                 successAt = Time.realtimeSinceStartup;
                 Write(true, "Map checksum reconstructed; movement, four shots, ammunition, kill and reward replicated");
@@ -76,13 +82,15 @@ namespace ZombieSurvival.Networking
         private void Write(bool success, string detail)
         {
             var report = new Report { success = success, detail = detail, role = role, checksum = game.Map?.Checksum(), twoPlayers = game.HadTwoPlayers,
-                serverInput = game.ClientInputSeen, serverKill = game.ClientKillSeen, moved = moved };
+                serverInput = game.ClientInputSeen, serverKill = game.ClientKillSeen, moved = moved, peerCount = game.MaxObservedPlayers,
+                uniqueActors = uniqueActorsSeen };
             File.WriteAllText(Path.Combine(folder, role + ".json"), JsonUtility.ToJson(report, true));
         }
         private void Finish(bool success, string detail) { Write(success, detail); enabled = false; Application.Quit(success ? 0 : 1); }
         [Serializable] private sealed class Report
         {
-            public bool success, twoPlayers, serverInput, serverKill, moved;
+            public bool success, twoPlayers, serverInput, serverKill, moved, uniqueActors;
+            public int peerCount;
             public string role, detail, checksum;
         }
     }

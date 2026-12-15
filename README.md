@@ -1,7 +1,7 @@
 # Zombie Survival 2D Multiplayer
 
-Implementación incremental de las **fases 1 a 6** del punto 33 de Documentation/MASTER_PROMPT.md.
-Unity **6000.7.0f1**, URP 2D y Unity Input System. La siguiente fase es la Fase 7: ampliación a cuatro jugadores.
+Implementación incremental de las **fases 1 a 7** del punto 33 de Documentation/MASTER_PROMPT.md.
+Unity **6000.7.0f1**, URP 2D y Unity Input System. La siguiente fase es la Fase 8: pantalla dividida e indicadores.
 
 ## Abrir y generar
 
@@ -151,3 +151,5 @@ Remoto: https://github.com/Biel-Rocamora/ZombieSurvival2D.git, rama local master
 Por indicación del usuario, los push se realizan manualmente al terminar cada fase:
 
 git -C "C:\ZombieSurvival2D\ZombieSurvival2D" push -u origin master
+## Fase 7: cuatro participantes
+NetworkTest admite de dos a cuatro participantes. Todos deben estar preparados; el host inicia. El quinto se rechaza. Validate Phase 7 (five processes) verificó cuatro procesos con movimiento, disparos y recompensas. La Fase 6 sigue documentada como entrega histórica.

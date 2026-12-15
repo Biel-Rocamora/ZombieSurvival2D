@@ -39,6 +39,9 @@ namespace ZombieSurvival.Networking
         public bool HadTwoPlayers { get; private set; }
         public bool ClientInputSeen { get; private set; }
         public bool ClientKillSeen { get; private set; }
+        public int MaxObservedPlayers { get; private set; }
+        private readonly HashSet<ulong> inputOwners = new HashSet<ulong>();
+        public int InputOwnerCount => inputOwners.Count;
         public WorldSnapshot Latest { get; private set; }
         public NetworkPlayer LocalPlayer => session.Manager.IsListening && players.TryGetValue(session.Manager.LocalClientId, out var actor) ? actor : null;
         public void Configure(NetworkSessionManager connection, MapSettings mapSettings, TilemapBuilder builder, ZombieNavigation nav,
@@ -72,7 +75,7 @@ namespace ZombieSurvival.Networking
         public void AddClient(ulong id, string name)
         {
             if (Map == null || players.ContainsKey(id)) return;
-            var number = players.Values.Any(p => p.State.number == 1) ? 2 : 1;
+            var number = Enumerable.Range(1, 4).First(n => players.Values.All(p => p.State.number != n));
             var actor = CreateActor(id, number, name, handshake.session + "/" + id, true);
             actor.GetComponent<Rigidbody2D>().position = new SpawnPointManager(Map).PlayerPosition(number - 1);
             players.Add(id, actor);
@@ -97,7 +100,7 @@ namespace ZombieSurvival.Networking
         }
         public bool TryStartMatch()
         {
-            if (!session.Manager.IsServer || players.Count != 2 || players.Values.Any(p => !p.State.ready)) return false;
+            if (!session.Manager.IsServer || players.Count < 2 || players.Count > session.Capacity || players.Values.Any(p => !p.State.ready)) return false;
             foreach (var actor in players.Values)
             {
                 actor.GetComponent<PlayerHealth>().ResetHealth(); actor.GetComponent<PlayerInputReader>().enabled = false; actor.GetComponent<PlayerCombat>().enabled = false;
@@ -107,9 +110,11 @@ namespace ZombieSurvival.Networking
             spawner.Configure(zombiePrefabs, navigation, new SpawnPointManager(Map).ZombiePositions(), !TestMode);
             if (TestMode)
             {
-                var remote = players.Values.First(p => p.OwnerId != NetworkManager.ServerClientId);
+                foreach (var remote in players.Values.Where(p => p.OwnerId != NetworkManager.ServerClientId))
+                {
                 var target = Instantiate(zombiePrefabs[0], remote.GetComponent<Rigidbody2D>().position + Vector2.up * 1.2f, Quaternion.identity);
                 target.GetComponent<ZombieAI>().Configure(navigation); target.GetComponent<ZombieAI>().enabled = false;
+                }
             }
             return true;
         }
@@ -137,7 +142,7 @@ namespace ZombieSurvival.Networking
             if (input.reload && weapon.TryReload()) Broadcast("action", JsonUtility.ToJson(new ActionMessage { player = sender, reload = true }));
             if (input.melee && weapon.TryMelee()) Broadcast("action", JsonUtility.ToJson(new ActionMessage { player = sender }));
             if (input.fire && weapon.TryFire() && inventory.Current.Data.IsMelee) Broadcast("action", JsonUtility.ToJson(new ActionMessage { player = sender }));
-            if (sender != NetworkManager.ServerClientId && input.move.sqrMagnitude > 0) ClientInputSeen = true;
+            if (sender != NetworkManager.ServerClientId && input.move.sqrMagnitude > 0) { ClientInputSeen = true; inputOwners.Add(sender); }
         }
         public void Receive(ulong sender, string kind, string json)
         {
@@ -192,7 +197,7 @@ namespace ZombieSurvival.Networking
         }
         private void ApplySnapshot(WorldSnapshot state)
         {
-            if (state.sequence <= lastSequence || state.players == null || state.players.Length > 2 || state.zombies == null || state.zombies.Length > 25) return;
+            if (state.sequence <= lastSequence || state.players == null || state.players.Length > 4 || state.zombies == null || state.zombies.Length > 25) return;
             lastSequence = state.sequence; IsPlaying = state.playing; Latest = state;
             foreach (var data in state.players)
             {
@@ -235,6 +240,7 @@ namespace ZombieSurvival.Networking
         {
             if (!session.Manager.IsListening) return;
             HadTwoPlayers |= players.Count == 2;
+            MaxObservedPlayers = Mathf.Max(MaxObservedPlayers, players.Count);
             if (session.Manager.IsServer)
             {
                 foreach (var actor in players.Values) if (!IsPlaying || Time.realtimeSinceStartup - actor.LastInput > 0.25f) actor.GetComponent<PlayerController2D>().SetMovementInput(Vector2.zero, false);
@@ -274,7 +280,7 @@ namespace ZombieSurvival.Networking
         {
             if (TestMode) return;
             GUILayout.BeginArea(new Rect(12, 12, 520, 285), GUI.skin.box);
-            GUILayout.Label("PRUEBA LAN - DOS JUGADORES (Fase 6)"); GUILayout.Label(session.Status + " " + notice);
+            GUILayout.Label("SUPERVIVENCIA LAN - HASTA CUATRO JUGADORES"); GUILayout.Label(session.Status + " " + notice);
             if (!session.Manager.IsListening)
             {
                 GUILayout.Label("Nombre / IP del anfitrión / puerto"); playerName = GUILayout.TextField(playerName, 20); address = GUILayout.TextField(address, 64); port = GUILayout.TextField(port, 5);
@@ -285,7 +291,7 @@ namespace ZombieSurvival.Networking
             {
                 foreach (var actor in players.Values) GUILayout.Label("J" + actor.State.number + " " + actor.State.name + " | " + (actor.State.ready ? "Preparado" : "Esperando") + " | " + actor.State.health + " HP | " + actor.State.kills + " bajas");
                 if (!IsPlaying && LocalPlayer != null && GUILayout.Button(LocalPlayer.State.ready ? "NO PREPARADO" : "PREPARADO")) Ready(!LocalPlayer.State.ready);
-                if (!IsPlaying && session.Manager.IsServer && GUILayout.Button("INICIAR PARTIDA (dos preparados)")) TryStartMatch();
+                if (!IsPlaying && session.Manager.IsServer && GUILayout.Button("INICIAR (mínimo dos, todos preparados)")) TryStartMatch();
                 if (Map != null) GUILayout.Label("Semilla " + Map.seed + " | " + Map.Checksum().Substring(0, 12));
                 if (LocalPlayer != null) GUILayout.Label("Munición " + LocalPlayer.State.ammo + "/" + LocalPlayer.State.reserve + " | Monedas " + LocalPlayer.State.coins + (LocalPlayer.State.reload > 0 ? " | RECARGANDO" : ""));
                 if (GUILayout.Button("DESCONECTAR")) session.StopSession();

@@ -26,3 +26,5 @@ Revisión de código: una desconexión de un cliente rechazado no debe detener u
 si ese id nunca entró en la sala. Se repitió build y prueba con este ajuste.
 Los mensajes informativos de Netcode incluyen trazas con métodos llamados GetOrCreateSystemsAndLogException;
 esa cadena por sí sola no indica una excepción. Se inspeccionaron los mensajes completos.
+
+Fase 7: sin errores nuevos en la verificación ejecutada. Se mantiene la advertencia CS1701 de la comprobación estática externa; Unity compila y genera Windows correctamente.

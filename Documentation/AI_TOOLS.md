@@ -15,3 +15,5 @@ Fase 5: desarrollo/verificación con Unity, Roslyn, PowerShell y Git; consulta d
 el código instalado de NGO 3.3 y Unity Transport 6.7. Se generan builds Windows y se ejecutan host,
 cliente y una conexión rechazada en procesos independientes. No se realizan pushes a petición del usuario.
 Verificación final Fase 6: dos builds Windows satisfactorios, dos pruebas de tres procesos satisfactorias, y regresión de combate con proyectiles cosméticos sin daño también superada.
+
+Fase 7: Unity, Roslyn y cinco procesos Windows para verificar cuatro participantes y rechazo del quinto.

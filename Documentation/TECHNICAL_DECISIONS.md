@@ -78,3 +78,5 @@ Se inicia con dos preparados. Una desconexión detiene la partida y vuelve a est
 No se añaden Relay, cuatro jugadores, pantalla dividida ni reglas competitivas de Fase 9.
 La UI OnGUI es diagnóstica y provisional, no el acabado de Fase 13.
 Los procesos automáticos de verificación usan opciones de línea de comandos explícitas; no se activan al jugar normalmente.
+
+Fase 7: se amplía el protocolo existente sin duplicar combate/IA. Aprobación por plazas reservadas, números 1-4 únicos y cuatro apariciones del mapa. La prueba histórica de Fase 6 conserva capacidad 2 explícita por argumentos; uso normal admite 4.

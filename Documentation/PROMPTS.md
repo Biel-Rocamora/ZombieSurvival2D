@@ -24,3 +24,5 @@ Resultado de Fase 5: ProceduralTest, generador por semilla, validación de conec
 Usuario: los push los hará manualmente con el comando entregado al final; pide continuar y pregunta si el diseño es definitivo.
 Respuesta: los recursos actuales son provisionales; ambientaciones en Fase 12, interfaces en Fase 13 y acabado audiovisual en Fase 14.
 Se continúa únicamente con Fase 6, multijugador para dos jugadores. No se realizan nuevos intentos de push.
+
+2026-12-15: «Continua» autoriza las fases 7, 8 y 9 en orden. Fase 7 completada antes de iniciar la 8; push manual.

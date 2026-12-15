@@ -113,3 +113,5 @@ No se presentan estas pruebas como una partida competitiva completa ni como una 
 La prueba automatizada usa un zombi inmóvil para hacer deterministas los cuatro impactos; la IA se verificó en Fase 4.
 Se inspeccionaron los logs de procesos. Una traza informativa del bootstrap contiene el nombre
 GetOrCreateSystemsAndLogException, pero el mensaje original es informativo y no una excepción observada.
+
+Fase 7: superada prueba de cinco procesos independientes por UDP/loopback: cuatro preparados, identidades/números únicos, mapa idéntico, tres clientes con movimiento/cuatro disparos/baja/recompensa, rechazo del quinto y retirada tras desconexión. Prueba en cuatro ordenadores pendiente. PHASE7_TEST_RESULTS.txt.
