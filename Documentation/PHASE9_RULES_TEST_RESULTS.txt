@@ -1,0 +1,4 @@
+PASS: 29/30 threshold, one winner, frozen statistics, tie-breaks, reset and pellet accuracy
+PASS: five-second respawn, 100 HP, preserved kills/coins and two-second invulnerability
+PASS: split-screen uses shared rules, freezes all actors and restarts with clean statistics
+PHASE 9 RULES PASSED

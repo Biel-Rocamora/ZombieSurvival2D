@@ -13,6 +13,10 @@ namespace ZombieSurvival.Networking
         private Vector2 initialPosition;
         private bool gotPosition, moved, uniqueActorsSeen;
         private int peers = 2;
+        private bool victory;
+        private int activeRound;
+        private readonly System.Collections.Generic.Dictionary<int, string> frozenResults = new System.Collections.Generic.Dictionary<int, string>();
+        private readonly System.Collections.Generic.Dictionary<int, float> resultTimes = new System.Collections.Generic.Dictionary<int, float>();
         private readonly System.Collections.Generic.HashSet<ulong> clientKills = new System.Collections.Generic.HashSet<ulong>();
         public void Bind(NetworkGameManager value) => game = value;
         private static string Arg(string key)
@@ -26,6 +30,8 @@ namespace ZombieSurvival.Networking
             folder = Arg("--zs-results"); Directory.CreateDirectory(folder);
             game.TestMode = true; Application.runInBackground = true; deadline = Time.realtimeSinceStartup + 40;
             peers = int.Parse(Arg("--zs-players") ?? "2"); game.Session.SetCapacity(peers);
+            victory = Arg("--zs-victory") == "1"; game.VictoryTestMode = victory;
+            if (victory) deadline = Time.realtimeSinceStartup + 100;
             var port = ushort.Parse(Arg("--zs-port") ?? "7788");
             if (!game.Session.StartSession(role == "host", "127.0.0.1", port, "Test " + role)) Finish(false, "StartSession failed");
         }
@@ -40,6 +46,7 @@ namespace ZombieSurvival.Networking
             }
             var actor = game.LocalPlayer;
             if (actor == null) return;
+            if (victory && game.Result != null) { HandleVictory(); return; }
             uniqueActorsSeen |= game.Players.Count == peers && game.Players.Values.Select(p => p.State.number).Distinct().Count() == peers && game.Players.Values.Select(p => p.State.sessionId).Distinct().Count() == peers;
             if (!actor.State.ready) game.Ready(true);
             if (role == "host")
@@ -56,7 +63,7 @@ namespace ZombieSurvival.Networking
                 return;
             }
             if (!game.IsPlaying) return;
-            if (playingSince < 0) { playingSince = Time.realtimeSinceStartup; initialPosition = actor.State.position; gotPosition = true; }
+            if (playingSince < 0 || activeRound != game.CurrentRound) { activeRound = game.CurrentRound; playingSince = Time.realtimeSinceStartup; initialPosition = actor.State.position; gotPosition = true; moved = false; successAt = -1; nextFire = 0; }
             moved |= gotPosition && Vector2.Distance(initialPosition, actor.State.position) > 0.15f;
             if (successAt >= 0)
             {
@@ -72,11 +79,41 @@ namespace ZombieSurvival.Networking
                 input.angle = Mathf.Atan2(heading.y, heading.x) * Mathf.Rad2Deg - 90;
                 if (elapsed > 0.6f && Time.realtimeSinceStartup >= nextFire) { input.fire = true; nextFire = Time.realtimeSinceStartup + 0.25f; }
             }
+            if (victory)
+            {
+                if (actor.State.number != 2 || actor.State.ammo == 0 || actor.State.reload > 0) input.fire = false;
+                if (actor.State.number == 2 && actor.State.ammo == 0 && actor.State.reload <= 0) input.reload = true;
+            }
             game.Submit(input);
-            if (moved && game.Players.Count == peers && actor.State.kills == 1 && actor.State.coins == 600 && actor.State.ammo == 8 && game.Map != null)
+            if (!victory && moved && game.Players.Count == peers && actor.State.kills == 1 && actor.State.coins == 600 && actor.State.ammo == 8 && game.Map != null)
             {
                 successAt = Time.realtimeSinceStartup;
                 Write(true, "Map checksum reconstructed; movement, four shots, ammunition, kill and reward replicated");
+            }
+        }
+        private void HandleVictory()
+        {
+            var result = game.Result; var json = JsonUtility.ToJson(result, true);
+            if (!frozenResults.ContainsKey(result.round))
+            {
+                if (game.IsPlaying || result.standings.Length != peers || result.standings[0].kills != 30 || result.standings[0].number != 2 || result.mapChecksum != game.Map.Checksum()) { Finish(false, "Invalid synchronized result"); return; }
+                frozenResults[result.round] = json; resultTimes[result.round] = Time.realtimeSinceStartup;
+                game.Submit(new NetworkInput { fire = true, melee = true, reload = true, move = Vector2.one });
+            }
+            if (frozenResults[result.round] != json) { Finish(false, "Result changed after finish"); return; }
+            if (Time.realtimeSinceStartup - resultTimes[result.round] < 0.4f) return;
+            File.WriteAllText(Path.Combine(folder, role + "-round" + result.round + ".json"), json);
+            if (role == "host")
+            {
+                var acknowledged = Enumerable.Range(1, peers - 1).All(i => File.Exists(Path.Combine(folder, "client" + i + "-round" + result.round + ".json")));
+                if (!acknowledged) return;
+                if (result.round == 1) { game.ReturnToLobby(); return; }
+                if (Enumerable.Range(1, peers - 1).All(i => File.Exists(Path.Combine(folder, "client" + i + ".json")))) Finish(true, "Two complete 30-kill rounds, frozen results received by all peers and replay completed");
+            }
+            else if (result.round >= 2)
+            {
+                if (successAt < 0) { successAt = Time.realtimeSinceStartup; Write(true, "Two authoritative 30-kill results received; lobby and new map replay verified"); }
+                if (Time.realtimeSinceStartup - successAt > 4) { game.Session.StopSession(); enabled = false; Application.Quit(0); }
             }
         }
         private void Write(bool success, string detail)

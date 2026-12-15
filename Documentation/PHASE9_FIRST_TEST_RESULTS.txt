@@ -1,0 +1,13 @@
+First Phase 9 network attempt failed before match: JsonUtility materialized empty nested result without finished discriminator.
+{
+    "success": false,
+    "twoPlayers": false,
+    "serverInput": false,
+    "serverKill": false,
+    "moved": false,
+    "uniqueActors": false,
+    "peerCount": 0,
+    "role": "client1",
+    "detail": "Invalid synchronized result",
+    "checksum": "5d96a7e46b98357abbd825690a2bce7bf8cb3b114edca1285566be4e0cb0027b"
+}

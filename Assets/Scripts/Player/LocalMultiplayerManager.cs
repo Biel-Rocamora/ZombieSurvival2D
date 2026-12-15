@@ -29,10 +29,23 @@ namespace ZombieSurvival.Player
         public MapDescription Map { get; private set; }
         public bool Running => players.Count > 0;
         public bool UseKeyboardForFirst = true;
+        private ZombieSurvival.Gameplay.CompetitiveMatch match;
+        private Gamepad[] activeDevices;
+        public ZombieSurvival.Gameplay.MatchResult Result => match?.Result;
         public void Configure(MapSettings config, TilemapBuilder builder, ZombieNavigation nav, ZombieSpawner source,
             ProjectileWorld world, GameObject prefab, GameObject[] types, Camera menu)
         { settings = config; tilemaps = builder; navigation = nav; spawner = source; projectiles = world; playerPrefab = prefab; zombiePrefabs = types; menuCamera = menu; }
-        private void Awake() { spawner.SetAuthority(false); projectiles.SetAuthority(false); }
+        private void Awake()
+        {
+            spawner.SetAuthority(false); projectiles.SetAuthority(false); match = new ZombieSurvival.Gameplay.CompetitiveMatch(() => Time.timeAsDouble);
+            match.Finished += _ =>
+            {
+                match.Result.mapChecksum = Map.Checksum();
+                spawner.SetAuthority(false); projectiles.SetAuthority(false);
+                foreach (var zombie in UnityEngine.Object.FindObjectsByType<ZombieAI>()) if (zombie.gameObject.scene == navigation.gameObject.scene) zombie.SetAuthority(false);
+                foreach (var actor in players) { actor.GetComponent<PlayerController2D>().enabled = false; actor.GetComponent<LocalPlayerInput>().enabled = false; actor.GetComponent<WeaponController>().SetAuthority(false); actor.GetComponent<WeaponController>().enabled = false; actor.GetComponent<PlayerHealth>().SetAuthority(false); }
+            };
+        }
         public bool StartLocal(int count, Gamepad[] devices = null, bool zombies = true)
         {
             devices = devices ?? Gamepad.all.ToArray();
@@ -40,6 +53,7 @@ namespace ZombieSurvival.Player
             if (count < 2 || count > 4 || devices.Length < required || devices.Take(required).Any(d => d == null || !d.added) || devices.Take(required).Distinct().Count() != required)
             { message = "Se necesitan " + required + " mandos diferentes conectados."; return false; }
             StopLocal(); Map = MapLayoutGenerator.Generate(MapSeedManager.NewSeed(), settings.width, settings.height); tilemaps.Build(Map);
+            activeDevices = devices;
             var grid = new NavigationGrid(Map.width, Map.height, new Vector2(-Map.width / 2f, -Map.height / 2f));
             for (var y = 0; y < Map.height; y++) for (var x = 0; x < Map.width; x++) grid.Set(x, y, Map.Open(x, y));
             navigation.UseGrid(grid); projectiles.SetAuthority(true);
@@ -52,6 +66,7 @@ namespace ZombieSurvival.Player
                 actor.GetComponent<Rigidbody2D>().position = new SpawnPointManager(Map).PlayerPosition(i);
                 actor.GetComponent<WeaponController>().BindWorld(projectiles);
                 var info = actor.AddComponent<LocalPlayerView>(); info.Configure(i + 1); players.Add(info);
+                match.Register((ulong)i, i + 1, info.DisplayName, actor.GetComponent<PlayerRewards>());
                 var obj = new GameObject("Player Camera " + (i + 1), typeof(Camera), typeof(PlayerCameraController), typeof(PlayerDirectionIndicator));
                 var camera = obj.GetComponent<Camera>(); camera.rect = layout[i]; camera.orthographic = true; camera.orthographicSize = 7;
                 camera.clearFlags = CameraClearFlags.SolidColor; camera.backgroundColor = menuCamera.backgroundColor;
@@ -61,12 +76,21 @@ namespace ZombieSurvival.Player
                 obj.GetComponent<PlayerDirectionIndicator>().Configure(info, () => players.Cast<IPlayerViewTarget>());
                 var keyboard = UseKeyboardForFirst && i == 0;
                 actor.AddComponent<LocalPlayerInput>().Configure(camera, keyboard ? null : devices[i - (UseKeyboardForFirst ? 1 : 0)], keyboard); cameras.Add(camera);
+                actor.AddComponent<PlayerRespawn>().Configure(() => match.Phase == ZombieSurvival.Gameplay.MatchPhase.Playing,
+                    () => Array.ConvertAll(Map.playerSpawns, cell => Map.World(cell)), () =>
+                    {
+                        actor.GetComponent<PlayerInputReader>().enabled = false; actor.GetComponent<PlayerCombat>().enabled = false;
+                        actor.GetComponent<LocalPlayerInput>().enabled = true; actor.GetComponent<WeaponController>().SetAuthority(true);
+                        camera.GetComponent<PlayerCameraController>().SnapToTarget();
+                    });
             }
             spawner.Configure(zombiePrefabs, navigation, new SpawnPointManager(Map).ZombiePositions(), zombies); spawner.SetAuthority(zombies);
+            match.Begin();
             return true;
         }
         public void StopLocal()
         {
+            match?.Clear();
             spawner.Clear(); spawner.SetAuthority(false); projectiles.SetAuthority(false);
             foreach (var actor in players) if (actor != null) { actor.gameObject.SetActive(false); Destroy(actor.gameObject); }
             players.Clear();
@@ -75,6 +99,7 @@ namespace ZombieSurvival.Player
         }
         private void OnGUI()
         {
+            if (Running && Result != null) { VictoryScreenUI.Draw(Result, StopLocal, () => StartLocal(players.Count, activeDevices)); return; }
             if (!Running)
             {
                 GUILayout.BeginArea(new Rect(15, 15, 520, 200), GUI.skin.box); GUILayout.Label("PANTALLA DIVIDIDA LOCAL");
@@ -86,6 +111,7 @@ namespace ZombieSurvival.Player
             }
             else
             {
+                if (Keyboard.current != null && Keyboard.current.tabKey.isPressed) VictoryScreenUI.DrawStandings(match.Standings());
                 GUILayout.BeginArea(new Rect(10, Screen.height - 42, Screen.width - 20, 38), GUI.skin.box); GUILayout.BeginHorizontal();
                 if (GUILayout.Button("Indicadores")) foreach (var camera in cameras) { var marker = camera.GetComponent<PlayerDirectionIndicator>(); marker.ShowIndicators = !marker.ShowIndicators; }
                 if (GUILayout.Button("Distancias")) foreach (var camera in cameras) { var marker = camera.GetComponent<PlayerDirectionIndicator>(); marker.ShowDistances = !marker.ShowDistances; }

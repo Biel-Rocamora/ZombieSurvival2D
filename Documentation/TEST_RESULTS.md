@@ -117,3 +117,25 @@ GetOrCreateSystemsAndLogException, pero el mensaje original es informativo y no 
 Fase 7: superada prueba de cinco procesos independientes por UDP/loopback: cuatro preparados, identidades/números únicos, mapa idéntico, tres clientes con movimiento/cuatro disparos/baja/recompensa, rechazo del quinto y retirada tras desconexión. Prueba en cuatro ordenadores pendiente. PHASE7_TEST_RESULTS.txt.
 
 Fase 8: superados cobertura/no solapamiento de viewports, bordes de flechas, sesiones locales 2/3/4 con dispositivos únicos, modo solo mandos, rechazo de duplicados, movimiento exclusivo del mando asignado y detección de desconexión. Mandos físicos y acabado visual pendientes. PHASE8_TEST_RESULTS.txt.
+
+## Fase 9 - 2026-12-15
+
+| Comprobación ejecutada | Resultado |
+|---|---|
+| Compilación en Unity 6000.7.0f1 y build Windows de desarrollo | Superada |
+| Umbral 29/30, un ganador, bloqueo de estadísticas, desempates, precisión y reinicio | Superada en Play Mode |
+| Reaparición a los 5 s, 100 HP, conservación de bajas/monedas y protección durante 2 s | Superada en Play Mode |
+| Victoria compartida en pantalla dividida, bloqueo de actores y nueva partida limpia | Superada en Play Mode |
+| Dos rondas completas, 30 bajas cada una, cuatro procesos Windows por UDP/loopback | Superada |
+| Resultado de cada ronda en los cuatro procesos: ganador, clasificación y todos los datos discretos iguales | Superada; tolerancia temporal de 0.000001 s por redondeo JSON double |
+| Regreso a sala, preparados, otra semilla y checksum común en revancha | Superada |
+| Regresión de armas | 14 comprobaciones superadas |
+| Regresión local: sesiones 2/3/4, cámaras, indicadores, dispositivos virtuales e independencia de entrada | 4 grupos superados |
+| Cuatro ordenadores físicos, latencia real y mandos físicos | Pendiente |
+| Revisión visual final, balance de duración, accesibilidad y rendimiento objetivo | Fases posteriores |
+
+La primera ejecución detectó resultados vacíos por serialización de null; se añadió finished explícito.
+La segunda ejecución completó ambas rondas con éxito en los cuatro bots; el comprobador rechazó únicamente una diferencia de redondeo de 1e-15 s. Sus archivos originales se verificaron de nuevo con la comparación corregida. Los informes de ambos intentos y la evidencia JSON original se conservan; no se reescribieron los resultados del juego.
+La prueba de red usa blancos inmóviles de 1 HP creados exclusivamente con --zs-victory 1, con daño, proyectiles, recarga y recompensas reales. Los assets normales mantienen sus valores. No es una medición de duración de una partida normal.
+Evidencias: PHASE9_RULES_TEST_RESULTS.txt, PHASE9_NETWORK_TEST_RESULTS.txt, PHASE9_COMBAT_REGRESSION_RESULTS.txt, PHASE9_LOCAL_REGRESSION_RESULTS.txt y Phase9Evidence/.
+En los logs inspeccionados de la ejecución completa no se observaron excepciones del juego. Unity mantiene advertencias de análisis de estáticos UAL0010/UAL0013 ya existentes; no son errores de compilación.

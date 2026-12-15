@@ -1,7 +1,7 @@
 # Zombie Survival 2D Multiplayer
 
-Implementación incremental de las **fases 1 a 7** del punto 33 de Documentation/MASTER_PROMPT.md.
-Unity **6000.7.0f1**, URP 2D y Unity Input System. La siguiente fase es la Fase 8: pantalla dividida e indicadores.
+Implementación incremental de las **fases 1 a 9** del punto 33 de Documentation/MASTER_PROMPT.md.
+Unity **6000.7.0f1**, URP 2D y Unity Input System. La siguiente fase es la Fase 10: oleadas.
 
 ## Abrir y generar
 
@@ -133,7 +133,7 @@ Ejecutable: **Builds/LAN/ZombieSurvival2D.exe**; copiar toda la carpeta LAN para
 **Verificado con dos procesos Windows por loopback**, más un tercero rechazado: mismo checksum del mapa,
 movimiento del cliente calculado por host, cuatro disparos, munición, baja, recompensa y desconexión.
 La prueba entre dos ordenadores de una LAN sigue pendiente.
-No hay Relay, cuatro jugadores, pantalla dividida ni objetivo competitivo de victoria todavía.
+Cuatro jugadores, pantalla dividida y victoria competitiva integrados. Relay sigue pendiente de configuración de servicios.
 La guía completa está en **Documentation/NETWORK_TESTING.md**.
 
 Validación repetible: **Tools > Zombie Survival > Validate Phase 6 (three processes)**.
@@ -160,3 +160,15 @@ Mandos: stick izquierdo mover, derecho apuntar, gatillo derecho disparar, A esqu
 stick izquierdo pulsado o LB correr; cruceta izquierda/abajo/derecha selecciona principal/secundaria/cuchillo.
 Cada vista tiene HUD, nombres, número/color y flechas con distancias. Los botones inferiores ocultan indicadores/distancias.
 Validate Phase 8 comprueba cámaras y dispositivos virtuales; la revisión con mandos físicos queda pendiente.
+
+
+## Fase 9: partida competitiva
+El primer jugador en alcanzar 30 bajas gana. El host valida daño, baja y recompensa; decide el único ganador y replica una tabla congelada de resultados.
+TAB muestra la clasificación durante la partida: bajas, daño y monedas. Los resultados incluyen disparos, precisión por proyectil y duración.
+Al morir, se esperan cinco segundos; se reaparece con 100 HP, dos segundos de protección, armas, bajas y monedas conservadas.
+La reaparición elige entre los puntos transitables el más alejado del zombi vivo más próximo.
+VOLVER A LA SALA permite preparar a los jugadores e iniciar otra ronda con un mapa nuevo; VOLVER A JUGAR del host vuelve a la sala y lo prepara.
+En local, VOLVER A JUGAR conserva los dispositivos y crea otra partida.
+Validaciones repetibles: Tools > Zombie Survival > Validate Phase 9 Rules / Validate Phase 9 Network (two rounds).
+La prueba de red usa cuatro procesos en el mismo ordenador y blancos de 1 HP exclusivos del modo de verificación para acelerar 60 bajas reales; los zombis normales del juego mantienen 100 HP.
+Las pruebas entre ordenadores físicos y con mandos físicos siguen pendientes.

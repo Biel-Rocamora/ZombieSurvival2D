@@ -47,7 +47,7 @@ namespace ZombieSurvival.Weapons
             {
                 if (Ignore(hit.collider, instigator)) continue;
                 if (!cosmetic) hit.collider.GetComponentInParent<IDamageable>()?.ReceiveDamage(
-                    new DamageInfo(instigator, Mathf.Max(1, weapon.damage), hit.point, direction));
+                    new DamageInfo(instigator, Mathf.Max(1, weapon.damage), hit.point, direction, true));
                 world.Impact(hit.point);
                 Finish();
                 return;

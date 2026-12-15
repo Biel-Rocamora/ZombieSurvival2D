@@ -40,7 +40,7 @@ namespace ZombieSurvival.Networking
             if (host) game.PrepareHost();
             var success = host ? manager.StartHost() : manager.StartClient();
             if (!success) { Status = "No se pudo iniciar la conexión"; return false; }
-            foreach (var kind in new[] { "input", "ready", "map", "snapshot", "shot", "action", "mapRequest", "mapChunk" })
+            foreach (var kind in new[] { "input", "ready", "lobby", "map", "snapshot", "shot", "action", "mapRequest", "mapChunk" })
             {
                 var captured = kind;
                 manager.CustomMessagingManager.RegisterNamedMessageHandler("zs6/" + kind, (sender, reader) =>

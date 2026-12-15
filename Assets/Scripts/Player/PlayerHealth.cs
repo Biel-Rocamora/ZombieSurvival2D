@@ -12,6 +12,9 @@ namespace ZombieSurvival.Player
         private float poisonTime, poisonFraction;
         private int poisonRate;
         private GameObject poisonSource;
+        private float protection;
+        public bool IsProtected => protection > 0;
+        public void Protect(float seconds) => protection = Mathf.Max(0, seconds);
         public int Health { get; private set; }
         public bool IsAlive => Health > 0;
         public bool IsPlayer => true;
@@ -29,7 +32,7 @@ namespace ZombieSurvival.Player
         }
         public void ReceiveDamage(DamageInfo damage)
         {
-            if (!HasAuthority || !IsAlive || damage.Amount <= 0) return;
+            if (!HasAuthority || !IsAlive || IsProtected || damage.Amount <= 0) return;
             if (damage.Instigator != null && damage.Instigator.GetComponentInParent<PlayerHealth>() != null) return;
             Health = Mathf.Max(0, Health - damage.Amount);
             if (IsAlive) return;
@@ -38,21 +41,23 @@ namespace ZombieSurvival.Player
         }
         public void ApplyPoison(GameObject source, int perSecond, float duration)
         {
-            if (!HasAuthority || !IsAlive) return;
+            if (!HasAuthority || !IsAlive || IsProtected) return;
             poisonSource = source; poisonRate = Mathf.Max(0, perSecond);
             poisonTime = Mathf.Max(poisonTime, duration);
         }
         private void Update() => Simulate(Time.deltaTime);
         public void Simulate(float seconds)
         {
-            if (!HasAuthority || !IsAlive || poisonTime <= 0 || seconds <= 0) return;
+            if (!HasAuthority || !IsAlive || seconds <= 0) return;
+            protection = Mathf.Max(0, protection - seconds);
+            if (poisonTime <= 0) return;
             var step = Mathf.Min(seconds, poisonTime); poisonTime -= step; poisonFraction += step * poisonRate;
             var amount = Mathf.FloorToInt(poisonFraction + 0.0001f); poisonFraction -= amount;
             if (amount > 0) ReceiveDamage(new DamageInfo(poisonSource, amount, transform.position, Vector2.zero));
         }
         public void ResetHealth()
         {
-            Health = maxHealth; poisonTime = poisonFraction = 0; SetControls(true);
+            Health = maxHealth; poisonTime = poisonFraction = protection = 0; SetControls(true);
         }
         private void SetControls(bool value)
         {

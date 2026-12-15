@@ -77,6 +77,7 @@ namespace ZombieSurvival.Weapons
                 projectileWorld.Spawn(gameObject, data, origin, Quaternion.Euler(0, 0, angle) * forward);
             }
             recoil = Mathf.Min(20, recoil + data.recoilDegrees);
+            GetComponent<ZombieSurvival.Player.PlayerRewards>()?.RecordShot(pellets);
             fireCooldown = data.ShotInterval;
             if (effects != null) effects.Shot(data);
             Fired?.Invoke(data);

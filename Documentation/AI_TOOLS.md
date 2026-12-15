@@ -19,3 +19,5 @@ Verificación final Fase 6: dos builds Windows satisfactorios, dos pruebas de tr
 Fase 7: Unity, Roslyn y cinco procesos Windows para verificar cuatro participantes y rechazo del quinto.
 
 Fase 8: Unity Input System con tres mandos virtuales creados y retirados por la prueba; validación en Play Mode.
+
+2026-12-15 - Fase 9: Codex, Roslyn, Unity Play Mode, BuildPipeline y procesos Windows independientes. Se añaden reglas puras verificables y bots optativos para dos rondas de 30 bajas. Los resultados ejecutados se registran en TEST_RESULTS.md.

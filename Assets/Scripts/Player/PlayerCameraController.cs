@@ -23,6 +23,11 @@ namespace ZombieSurvival.Player
         {
             if (target != null) transform.position = Clamp(new Vector3(target.position.x, target.position.y, -10));
         }
+        public void SnapToTarget()
+        {
+            if (target == null) return;
+            velocity = Vector3.zero; transform.position = Clamp(new Vector3(target.position.x, target.position.y, -10));
+        }
         private void LateUpdate()
         {
             if (target == null) return;

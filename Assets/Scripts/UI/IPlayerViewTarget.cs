@@ -10,5 +10,6 @@ namespace ZombieSurvival.UI
         int ViewAmmo { get; }
         int ViewReserve { get; }
         int ViewKills { get; }
+        float RespawnRemaining { get; }
     }
 }

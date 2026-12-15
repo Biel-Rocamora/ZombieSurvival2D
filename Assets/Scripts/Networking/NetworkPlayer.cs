@@ -18,6 +18,7 @@ namespace ZombieSurvival.Networking
         public int ViewAmmo => State.ammo;
         public int ViewReserve => State.reserve;
         public int ViewKills => State.kills;
+        public float RespawnRemaining => State.respawn;
         public void Configure(ulong id, int number, string name, string session, bool server, ProjectileWorld world)
         {
             OwnerId = id; Authoritative = server; body = GetComponent<Rigidbody2D>();
@@ -36,13 +37,14 @@ namespace ZombieSurvival.Networking
             State.position = body.position; State.angle = body.rotation; State.health = GetComponent<PlayerHealth>().Health;
             State.ammo = weapon?.Magazine ?? 0; State.reserve = weapon?.Reserve ?? 0;
             State.reload = weapon?.ReloadRemaining ?? 0; State.slot = (int)GetComponent<WeaponInventory>().SelectedSlot;
+            State.respawn = GetComponent<PlayerRespawn>()?.Remaining ?? 0;
             State.kills = rewards.Kills; State.coins = rewards.Coins; return State;
         }
         public void Apply(PlayerSnapshot state, bool first)
         {
             State = state;
             GetComponent<WeaponInventory>().Select((WeaponSlot)state.slot);
-            if (first) transform.SetPositionAndRotation(state.position, Quaternion.Euler(0, 0, state.angle));
+            if (first || Vector2.Distance(transform.position, state.position) > 5) transform.SetPositionAndRotation(state.position, Quaternion.Euler(0, 0, state.angle));
         }
         private void LateUpdate()
         {

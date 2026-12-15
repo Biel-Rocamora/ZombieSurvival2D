@@ -19,6 +19,7 @@ namespace ZombieSurvival.Zombies
         public void ReceiveDamage(DamageInfo damage)
         {
             if (!HasAuthority || IsDead || data == null || damage.Amount <= 0) return;
+            if (damage.Instigator != null) damage.Instigator.GetComponentInParent<PlayerRewards>()?.RecordDamage(Mathf.Min(Health, damage.Amount), damage.IsProjectile);
             Health = Mathf.Max(0, Health - damage.Amount);
             if (Health > 0) return;
             IsDead = true;

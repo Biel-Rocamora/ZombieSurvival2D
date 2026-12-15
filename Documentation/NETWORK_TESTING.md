@@ -60,3 +60,10 @@ No se usan al abrir el ejecutable normalmente.
 Los rectángulos, personajes geométricos y paneles OnGUI son recursos provisionales de validación.
 La dirección final es pixel art cenital con estética oscura y neón original:
 ambientaciones en Fase 12, interfaces/HUD en Fase 13 y acabado audiovisual en Fase 14.
+## Estado actual (fases 7-9)
+La capacidad normal es cuatro. Para pruebas actuales usar Validate Phase 7 (five processes), Validate Phase 8 y las dos herramientas Validate Phase 9.
+La herramienta Phase 6 conserva su escenario histórico de capacidad dos mediante argumentos del bot.
+El ganador se determina exclusivamente en el host al validar la baja número 30. Resultados y clasificación viajan en snapshots del servidor.
+Tras el resultado, cualquier participante puede pedir volver a la sala; se requiere que todos vuelvan a estar preparados antes de iniciar otra ronda.
+El host genera otra semilla al iniciar la revancha y los clientes reconstruyen el nuevo mapa.
+La interfaz de resultados y el HUD son funcionales provisionales; el acabado visual corresponde a fases posteriores.

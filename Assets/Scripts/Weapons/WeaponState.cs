@@ -29,6 +29,7 @@ namespace ZombieSurvival.Weapons
             return true;
         }
         public void CancelReload() => ReloadRemaining = 0;
+        public void EnsureBasicAmmo() { CancelReload(); if (!Data.IsMelee && Magazine == 0) Magazine = Mathf.Max(1, Data.magazineSize); }
         public void Tick(float seconds)
         {
             if (!IsReloading || seconds <= 0) return;

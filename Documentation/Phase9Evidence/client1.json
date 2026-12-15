@@ -1,0 +1,12 @@
+{
+    "success": true,
+    "twoPlayers": false,
+    "serverInput": false,
+    "serverKill": false,
+    "moved": true,
+    "uniqueActors": true,
+    "peerCount": 4,
+    "role": "client1",
+    "detail": "Two authoritative 30-kill results received; lobby and new map replay verified",
+    "checksum": "3d212cb76a2589a142dddd286aa162cc1c84f1dd90f13ae74288a8b14d23f56a"
+}

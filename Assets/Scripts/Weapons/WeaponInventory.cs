@@ -22,6 +22,8 @@ namespace ZombieSurvival.Weapons
             if (Application.isPlaying) Initialize();
         }
         private void Awake() => Initialize();
+        public void ResetLoadout() => Initialize();
+        public void EnsureRespawnAmmo() { foreach (var state in slots) state?.EnsureBasicAmmo(); }
         private void Initialize()
         {
             slots[0] = initialPrimary != null ? new WeaponState(initialPrimary) : null;

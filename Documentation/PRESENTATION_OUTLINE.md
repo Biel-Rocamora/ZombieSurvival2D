@@ -35,3 +35,5 @@ Explicar que el aspecto actual es provisional; acabado visual en las fases 12-14
 Fase 7: mostrar sala de cuatro, cuatro números/colores, igualdad de checksum y rechazo del quinto; explicar que los ensayos usan procesos locales.
 
 Fase 8: abrir LocalTest, enseñar dos/tres/cuatro vistas y dispositivos independientes, HUD e indicadores con nombres/números/distancias; explicar el ensayo con mandos virtuales.
+
+Demostración Fase 9: enseñar TAB, alcanzar 30 bajas, comparar ganador/tabla en todos los participantes, intentar combatir tras finalizar, volver a sala y preparar otra ronda con otra semilla. Explicar autoridad del host y orden determinista de eventos. Mostrar reaparición en cinco segundos y conservación de bajas/dinero. Distinguir pruebas de cuatro procesos en un ordenador de una futura prueba con cuatro equipos; los blancos acelerados de verificación no son el balance final.

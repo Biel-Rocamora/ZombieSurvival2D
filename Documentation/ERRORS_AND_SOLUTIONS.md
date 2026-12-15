@@ -30,3 +30,9 @@ esa cadena por sí sola no indica una excepción. Se inspeccionaron los mensajes
 Fase 7: sin errores nuevos en la verificación ejecutada. Se mantiene la advertencia CS1701 de la comprobación estática externa; Unity compila y genera Windows correctamente.
 
 Fase 8: pruebas ejecutadas sin fallos. El control visual puede devolver timeout de Refresh; la evidencia de importación y ejecución se obtiene del propio editor.
+
+Fase 9 - Revisión preventiva: una reaparición pendiente de la ronda anterior podía sobrevivir a un reinicio rápido. Se cancela explícitamente al iniciar ronda. La reconstrucción del mapa de revancha invalida el mapa anterior para permitir recibir fragmentos de corrección si falla el checksum. Son riesgos detectados al revisar el código; no se presentan como fallos observados durante una partida.
+
+Fase 9 - Fallo observado en la primera prueba de red: los clientes interpretaron un resultado vacío antes de empezar. JsonUtility no conserva de forma fiable null en una clase anidada del snapshot. Corrección: transmitir finished explícito y permitir mostrar/validar resultados solo si ese estado es verdadero. Se repite la prueba completa después de corregirlo.
+
+Fase 9 - Segunda ejecución: los cuatro procesos completaron dos rondas y sus bots dieron éxito. El comprobador externo exigía JSON idéntico y rechazó un redondeo double de 11.051556965702947 a 11.051556965702948 segundos. Se corrige el comprobador para comparar exactamente todos los campos discretos y aceptar 0.000001 s únicamente en marcas temporales. Se conserva la ejecución y se vuelve a verificar su evidencia; no se modifican los resultados del juego.
