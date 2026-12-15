@@ -33,3 +33,5 @@ Distinguir prueba loopback realizada de prueba entre ordenadores aún pendiente.
 Explicar que el aspecto actual es provisional; acabado visual en las fases 12-14.
 
 Fase 7: mostrar sala de cuatro, cuatro números/colores, igualdad de checksum y rechazo del quinto; explicar que los ensayos usan procesos locales.
+
+Fase 8: abrir LocalTest, enseñar dos/tres/cuatro vistas y dispositivos independientes, HUD e indicadores con nombres/números/distancias; explicar el ensayo con mandos virtuales.

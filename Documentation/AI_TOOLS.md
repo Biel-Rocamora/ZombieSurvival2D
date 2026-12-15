@@ -17,3 +17,5 @@ cliente y una conexión rechazada en procesos independientes. No se realizan pus
 Verificación final Fase 6: dos builds Windows satisfactorios, dos pruebas de tres procesos satisfactorias, y regresión de combate con proyectiles cosméticos sin daño también superada.
 
 Fase 7: Unity, Roslyn y cinco procesos Windows para verificar cuatro participantes y rechazo del quinto.
+
+Fase 8: Unity Input System con tres mandos virtuales creados y retirados por la prueba; validación en Play Mode.

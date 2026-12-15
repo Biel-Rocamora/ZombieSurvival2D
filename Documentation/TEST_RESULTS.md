@@ -115,3 +115,5 @@ Se inspeccionaron los logs de procesos. Una traza informativa del bootstrap cont
 GetOrCreateSystemsAndLogException, pero el mensaje original es informativo y no una excepción observada.
 
 Fase 7: superada prueba de cinco procesos independientes por UDP/loopback: cuatro preparados, identidades/números únicos, mapa idéntico, tres clientes con movimiento/cuatro disparos/baja/recompensa, rechazo del quinto y retirada tras desconexión. Prueba en cuatro ordenadores pendiente. PHASE7_TEST_RESULTS.txt.
+
+Fase 8: superados cobertura/no solapamiento de viewports, bordes de flechas, sesiones locales 2/3/4 con dispositivos únicos, modo solo mandos, rechazo de duplicados, movimiento exclusivo del mando asignado y detección de desconexión. Mandos físicos y acabado visual pendientes. PHASE8_TEST_RESULTS.txt.

@@ -38,6 +38,7 @@ namespace ZombieSurvival.Editor
                 SurvivalProjectGenerator.Generate(wall, sprite, material, settings);
                 ProceduralProjectGenerator.Generate(sprite, material, settings);
                 NetworkProjectGenerator.Generate(sprite, material, settings);
+                LocalProjectGenerator.Generate(sprite, material, settings);
                 AssetDatabase.SaveAssets();
                 Debug.Log("Generated current phase foundation. Existing assets preserved.");
             }

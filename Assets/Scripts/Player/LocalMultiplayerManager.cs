@@ -1,0 +1,97 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
+using ZombieSurvival.Maps;
+using ZombieSurvival.UI;
+using ZombieSurvival.Weapons;
+using ZombieSurvival.Zombies;
+namespace ZombieSurvival.Player
+{
+    public sealed class LocalMultiplayerManager : MonoBehaviour
+    {
+        [SerializeField] private MapSettings settings;
+        [SerializeField] private TilemapBuilder tilemaps;
+        [SerializeField] private ZombieNavigation navigation;
+        [SerializeField] private ZombieSpawner spawner;
+        [SerializeField] private ProjectileWorld projectiles;
+        [SerializeField] private GameObject playerPrefab;
+        [SerializeField] private GameObject[] zombiePrefabs;
+        [SerializeField] private Camera menuCamera;
+        private readonly List<LocalPlayerView> players = new List<LocalPlayerView>();
+        private readonly List<Camera> cameras = new List<Camera>();
+        private int selected = 2;
+        private string message = "Un teclado/ratón y un mando distinto para cada jugador adicional.";
+        public IReadOnlyList<LocalPlayerView> Players => players;
+        public IReadOnlyList<Camera> Cameras => cameras;
+        public MapDescription Map { get; private set; }
+        public bool Running => players.Count > 0;
+        public bool UseKeyboardForFirst = true;
+        public void Configure(MapSettings config, TilemapBuilder builder, ZombieNavigation nav, ZombieSpawner source,
+            ProjectileWorld world, GameObject prefab, GameObject[] types, Camera menu)
+        { settings = config; tilemaps = builder; navigation = nav; spawner = source; projectiles = world; playerPrefab = prefab; zombiePrefabs = types; menuCamera = menu; }
+        private void Awake() { spawner.SetAuthority(false); projectiles.SetAuthority(false); }
+        public bool StartLocal(int count, Gamepad[] devices = null, bool zombies = true)
+        {
+            devices = devices ?? Gamepad.all.ToArray();
+            var required = count - (UseKeyboardForFirst ? 1 : 0);
+            if (count < 2 || count > 4 || devices.Length < required || devices.Take(required).Any(d => d == null || !d.added) || devices.Take(required).Distinct().Count() != required)
+            { message = "Se necesitan " + required + " mandos diferentes conectados."; return false; }
+            StopLocal(); Map = MapLayoutGenerator.Generate(MapSeedManager.NewSeed(), settings.width, settings.height); tilemaps.Build(Map);
+            var grid = new NavigationGrid(Map.width, Map.height, new Vector2(-Map.width / 2f, -Map.height / 2f));
+            for (var y = 0; y < Map.height; y++) for (var x = 0; x < Map.width; x++) grid.Set(x, y, Map.Open(x, y));
+            navigation.UseGrid(grid); projectiles.SetAuthority(true);
+            menuCamera.enabled = false; menuCamera.GetComponent<AudioListener>().enabled = false;
+            var layout = SplitScreenLayout.ForCount(count);
+            for (var i = 0; i < count; i++)
+            {
+                var actor = Instantiate(playerPrefab); actor.name = "Local Player " + (i + 1);
+                actor.GetComponent<PlayerInputReader>().enabled = false; actor.GetComponent<PlayerCombat>().enabled = false;
+                actor.GetComponent<Rigidbody2D>().position = new SpawnPointManager(Map).PlayerPosition(i);
+                actor.GetComponent<WeaponController>().BindWorld(projectiles);
+                var info = actor.AddComponent<LocalPlayerView>(); info.Configure(i + 1); players.Add(info);
+                var obj = new GameObject("Player Camera " + (i + 1), typeof(Camera), typeof(PlayerCameraController), typeof(PlayerDirectionIndicator));
+                var camera = obj.GetComponent<Camera>(); camera.rect = layout[i]; camera.orthographic = true; camera.orthographicSize = 7;
+                camera.clearFlags = CameraClearFlags.SolidColor; camera.backgroundColor = menuCamera.backgroundColor;
+                obj.transform.position = new Vector3(actor.transform.position.x, actor.transform.position.y, -10);
+                if (i == 0) { obj.tag = "MainCamera"; obj.AddComponent<AudioListener>(); }
+                obj.GetComponent<PlayerCameraController>().Configure(actor.transform, new Rect(-Map.width / 2f, -Map.height / 2f, Map.width, Map.height));
+                obj.GetComponent<PlayerDirectionIndicator>().Configure(info, () => players.Cast<IPlayerViewTarget>());
+                var keyboard = UseKeyboardForFirst && i == 0;
+                actor.AddComponent<LocalPlayerInput>().Configure(camera, keyboard ? null : devices[i - (UseKeyboardForFirst ? 1 : 0)], keyboard); cameras.Add(camera);
+            }
+            spawner.Configure(zombiePrefabs, navigation, new SpawnPointManager(Map).ZombiePositions(), zombies); spawner.SetAuthority(zombies);
+            return true;
+        }
+        public void StopLocal()
+        {
+            spawner.Clear(); spawner.SetAuthority(false); projectiles.SetAuthority(false);
+            foreach (var actor in players) if (actor != null) { actor.gameObject.SetActive(false); Destroy(actor.gameObject); }
+            players.Clear();
+            foreach (var camera in cameras) if (camera != null) { camera.gameObject.SetActive(false); Destroy(camera.gameObject); }
+            cameras.Clear(); menuCamera.enabled = true; menuCamera.GetComponent<AudioListener>().enabled = true;
+        }
+        private void OnGUI()
+        {
+            if (!Running)
+            {
+                GUILayout.BeginArea(new Rect(15, 15, 520, 200), GUI.skin.box); GUILayout.Label("PANTALLA DIVIDIDA LOCAL");
+                selected = GUILayout.Toolbar(selected - 2, new[] { "2 jugadores", "3 jugadores", "4 jugadores" }) + 2;
+                UseKeyboardForFirst = GUILayout.Toggle(UseKeyboardForFirst, "J1 con teclado y ratón (desmarcar para solo mandos)");
+                GUILayout.Label(message); GUILayout.Label("Mandos detectados: " + Gamepad.all.Count);
+                if (GUILayout.Button("INICIAR")) StartLocal(selected);
+                if (GUILayout.Button("VOLVER A RED")) SceneManager.LoadScene("NetworkTest"); GUILayout.EndArea();
+            }
+            else
+            {
+                GUILayout.BeginArea(new Rect(10, Screen.height - 42, Screen.width - 20, 38), GUI.skin.box); GUILayout.BeginHorizontal();
+                if (GUILayout.Button("Indicadores")) foreach (var camera in cameras) { var marker = camera.GetComponent<PlayerDirectionIndicator>(); marker.ShowIndicators = !marker.ShowIndicators; }
+                if (GUILayout.Button("Distancias")) foreach (var camera in cameras) { var marker = camera.GetComponent<PlayerDirectionIndicator>(); marker.ShowDistances = !marker.ShowDistances; }
+                if (GUILayout.Button("VOLVER AL MENÚ LOCAL")) StopLocal(); GUILayout.EndHorizontal(); GUILayout.EndArea();
+                foreach (var actor in players) if (!actor.GetComponent<LocalPlayerInput>().DeviceAvailable) GUI.Label(new Rect(10, Screen.height - 70, 500, 25), "J" + actor.Number + ": dispositivo desconectado");
+            }
+        }
+    }
+}

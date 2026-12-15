@@ -15,7 +15,9 @@ namespace ZombieSurvival.Editor
         public static void Build()
         {
             var result = BuildPipeline.BuildPlayer(new BuildPlayerOptions {
-                scenes = new[] { CompleteProjectGenerator.Root + "/Scenes/NetworkTest.unity" }, target = BuildTarget.StandaloneWindows64,
+                scenes = System.IO.File.Exists(CompleteProjectGenerator.Root + "/Scenes/LocalTest.unity")
+                    ? new[] { CompleteProjectGenerator.Root + "/Scenes/NetworkTest.unity", CompleteProjectGenerator.Root + "/Scenes/LocalTest.unity" }
+                    : new[] { CompleteProjectGenerator.Root + "/Scenes/NetworkTest.unity" }, target = BuildTarget.StandaloneWindows64,
                 locationPathName = "Builds/LAN/ZombieSurvival2D.exe", options = BuildOptions.Development });
             if (result.summary.result != BuildResult.Succeeded) throw new InvalidOperationException("LAN build failed: " + result.summary.result);
             Debug.Log("LAN build PASSED");

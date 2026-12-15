@@ -80,3 +80,5 @@ La UI OnGUI es diagnóstica y provisional, no el acabado de Fase 13.
 Los procesos automáticos de verificación usan opciones de línea de comandos explícitas; no se activan al jugar normalmente.
 
 Fase 7: se amplía el protocolo existente sin duplicar combate/IA. Aprobación por plazas reservadas, números 1-4 únicos y cuatro apariciones del mapa. La prueba histórica de Fase 6 conserva capacidad 2 explícita por argumentos; uso normal admite 4.
+
+Fase 8: cada LocalPlayerInput conserva un dispositivo explícito; se rechazan duplicados. Dos vistas verticales, tres con mitad superior y dos cuartos inferiores, cuatro cuadrantes. Indicadores usan coordenadas de cada cámara, nombres/números/colores, flechas y distancias con opciones de ocultación. Sin modo híbrido red+local ni espectador opcional.

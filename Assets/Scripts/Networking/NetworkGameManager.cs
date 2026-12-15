@@ -235,7 +235,12 @@ namespace ZombieSurvival.Networking
         {
             foreach (var id in session.Manager.ConnectedClientsIds) if (id != NetworkManager.ServerClientId) session.Send(id, kind, json);
         }
-        private void Follow(NetworkPlayer actor) => view.GetComponent<PlayerCameraController>().Configure(actor.transform, new Rect(-Map.width / 2f, -Map.height / 2f, Map.width, Map.height));
+        private void Follow(NetworkPlayer actor)
+        {
+            view.GetComponent<PlayerCameraController>().Configure(actor.transform, new Rect(-Map.width / 2f, -Map.height / 2f, Map.width, Map.height));
+            var marker = view.GetComponent<ZombieSurvival.UI.PlayerDirectionIndicator>(); if (marker == null) marker = view.gameObject.AddComponent<ZombieSurvival.UI.PlayerDirectionIndicator>();
+            marker.Configure(actor, () => players.Values.Cast<ZombieSurvival.UI.IPlayerViewTarget>());
+        }
         private void Update()
         {
             if (!session.Manager.IsListening) return;
@@ -279,6 +284,13 @@ namespace ZombieSurvival.Networking
         private void OnGUI()
         {
             if (TestMode) return;
+            if (IsPlaying)
+            {
+                GUILayout.BeginArea(new Rect(10, Screen.height - 45, 450, 40), GUI.skin.box); GUILayout.BeginHorizontal();
+                if (GUILayout.Button("Indicadores")) { var marker = view.GetComponent<ZombieSurvival.UI.PlayerDirectionIndicator>(); if (marker != null) marker.ShowIndicators = !marker.ShowIndicators; }
+                if (GUILayout.Button("Distancias")) { var marker = view.GetComponent<ZombieSurvival.UI.PlayerDirectionIndicator>(); if (marker != null) marker.ShowDistances = !marker.ShowDistances; }
+                if (GUILayout.Button("DESCONECTAR")) session.StopSession(); GUILayout.EndHorizontal(); GUILayout.EndArea(); return;
+            }
             GUILayout.BeginArea(new Rect(12, 12, 520, 285), GUI.skin.box);
             GUILayout.Label("SUPERVIVENCIA LAN - HASTA CUATRO JUGADORES"); GUILayout.Label(session.Status + " " + notice);
             if (!session.Manager.IsListening)
@@ -286,6 +298,7 @@ namespace ZombieSurvival.Networking
                 GUILayout.Label("Nombre / IP del anfitrión / puerto"); playerName = GUILayout.TextField(playerName, 20); address = GUILayout.TextField(address, 64); port = GUILayout.TextField(port, 5);
                 if (ushort.TryParse(port, out var value) && value > 0)
                 { if (GUILayout.Button("CREAR SALA")) session.StartSession(true, address, value, playerName); if (GUILayout.Button("UNIRSE")) session.StartSession(false, address, value, playerName); }
+                if (GUILayout.Button("PANTALLA DIVIDIDA LOCAL")) { Destroy(session.gameObject); UnityEngine.SceneManagement.SceneManager.LoadScene("LocalTest"); }
             }
             else
             {
@@ -297,11 +310,6 @@ namespace ZombieSurvival.Networking
                 if (GUILayout.Button("DESCONECTAR")) session.StopSession();
             }
             GUILayout.EndArea();
-            foreach (var actor in players.Values)
-            {
-                var point = view.WorldToScreenPoint(actor.transform.position + Vector3.up * 0.8f);
-                if (point.z > 0) GUI.Label(new Rect(point.x - 65, Screen.height - point.y, 160, 25), "J" + actor.State.number + " " + actor.State.name);
-            }
         }
     }
 }

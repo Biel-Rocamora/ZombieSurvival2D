@@ -4,13 +4,20 @@ using ZombieSurvival.Weapons;
 namespace ZombieSurvival.Networking
 {
     // Transport-independent actor replica. Only the server enables physical movement/damage.
-    public sealed class NetworkPlayer : MonoBehaviour
+    public sealed class NetworkPlayer : MonoBehaviour, ZombieSurvival.UI.IPlayerViewTarget
     {
         public ulong OwnerId { get; private set; }
         public PlayerSnapshot State { get; private set; }
         public bool Authoritative { get; private set; }
         public float LastInput { get; set; }
         private Rigidbody2D body;
+        public Transform ViewTransform => transform;
+        public int Number => State.number;
+        public string DisplayName => State.name;
+        public int ViewHealth => State.health;
+        public int ViewAmmo => State.ammo;
+        public int ViewReserve => State.reserve;
+        public int ViewKills => State.kills;
         public void Configure(ulong id, int number, string name, string session, bool server, ProjectileWorld world)
         {
             OwnerId = id; Authoritative = server; body = GetComponent<Rigidbody2D>();

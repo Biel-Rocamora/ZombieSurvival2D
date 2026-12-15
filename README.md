@@ -153,3 +153,10 @@ Por indicación del usuario, los push se realizan manualmente al terminar cada f
 git -C "C:\ZombieSurvival2D\ZombieSurvival2D" push -u origin master
 ## Fase 7: cuatro participantes
 NetworkTest admite de dos a cuatro participantes. Todos deben estar preparados; el host inicia. El quinto se rechaza. Validate Phase 7 (five processes) verificó cuatro procesos con movimiento, disparos y recompensas. La Fase 6 sigue documentada como entrega histórica.
+## Fase 8: pantalla dividida e indicadores
+Abrir Assets/Generated/Scenes/LocalTest.unity o pulsar PANTALLA DIVIDIDA LOCAL en el menú de red.
+Elegir 2-4 jugadores. Se puede usar solo mandos, o teclado/ratón para J1 y un mando diferente por jugador restante.
+Mandos: stick izquierdo mover, derecho apuntar, gatillo derecho disparar, A esquivar, X recargar, RB cuchillo,
+stick izquierdo pulsado o LB correr; cruceta izquierda/abajo/derecha selecciona principal/secundaria/cuchillo.
+Cada vista tiene HUD, nombres, número/color y flechas con distancias. Los botones inferiores ocultan indicadores/distancias.
+Validate Phase 8 comprueba cámaras y dispositivos virtuales; la revisión con mandos físicos queda pendiente.

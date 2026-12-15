@@ -28,3 +28,5 @@ Los mensajes informativos de Netcode incluyen trazas con métodos llamados GetOr
 esa cadena por sí sola no indica una excepción. Se inspeccionaron los mensajes completos.
 
 Fase 7: sin errores nuevos en la verificación ejecutada. Se mantiene la advertencia CS1701 de la comprobación estática externa; Unity compila y genera Windows correctamente.
+
+Fase 8: pruebas ejecutadas sin fallos. El control visual puede devolver timeout de Refresh; la evidencia de importación y ejecución se obtiene del propio editor.

@@ -26,3 +26,5 @@ Respuesta: los recursos actuales son provisionales; ambientaciones en Fase 12, i
 Se continúa únicamente con Fase 6, multijugador para dos jugadores. No se realizan nuevos intentos de push.
 
 2026-12-15: «Continua» autoriza las fases 7, 8 y 9 en orden. Fase 7 completada antes de iniciar la 8; push manual.
+
+Fase 8 completada en orden tras commit de Fase 7; sin modificar la autorización de push manual.

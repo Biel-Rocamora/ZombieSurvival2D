@@ -88,3 +88,5 @@ El cambio local de activación en UnityConnectSettings no se incluye en el commi
 No se realizan pushes; se entrega el comando al usuario. No se avanza a Fase 7.
 
 Fase 7: capacidad 2-4, reserva de plazas, primer número libre y cuatro colores. Cinco procesos: cuatro participantes con acciones individuales y quinto rechazado. Compilación, build e idempotencia superados. Evidencia PHASE7_TEST_RESULTS.txt.
+
+Fase 8: LocalTest, 2/3/4 cámaras independientes, solo mandos o teclado/ratón para J1, HUD e indicadores por vista. Se reutilizan físicas, mapa, daño y armas. Prueba virtual comprueba aislamiento de entrada y desconexión. Cuatro grupos superados; commit antes de Fase 9.
