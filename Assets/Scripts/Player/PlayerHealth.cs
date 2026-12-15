@@ -1,0 +1,65 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using ZombieSurvival.Weapons;
+
+namespace ZombieSurvival.Player
+{
+    public sealed class PlayerHealth : MonoBehaviour, IDamageable
+    {
+        public static readonly HashSet<PlayerHealth> Active = new HashSet<PlayerHealth>();
+        [SerializeField, Min(1)] private int maxHealth = 100;
+        private float poisonTime, poisonFraction;
+        private int poisonRate;
+        private GameObject poisonSource;
+        public int Health { get; private set; }
+        public bool IsAlive => Health > 0;
+        public bool IsPlayer => true;
+        public bool HasAuthority { get; private set; } = true;
+        public event Action Died;
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        private static void ResetRegistry() => Active.Clear();
+        private void Awake() => Health = maxHealth;
+        private void OnEnable() => Active.Add(this);
+        private void OnDisable() => Active.Remove(this);
+        public void SetAuthority(bool value)
+        {
+            HasAuthority = value;
+            if (!value) poisonTime = poisonFraction = 0;
+        }
+        public void ReceiveDamage(DamageInfo damage)
+        {
+            if (!HasAuthority || !IsAlive || damage.Amount <= 0) return;
+            if (damage.Instigator != null && damage.Instigator.GetComponentInParent<PlayerHealth>() != null) return;
+            Health = Mathf.Max(0, Health - damage.Amount);
+            if (IsAlive) return;
+            poisonTime = poisonFraction = 0;
+            SetControls(false); Died?.Invoke();
+        }
+        public void ApplyPoison(GameObject source, int perSecond, float duration)
+        {
+            if (!HasAuthority || !IsAlive) return;
+            poisonSource = source; poisonRate = Mathf.Max(0, perSecond);
+            poisonTime = Mathf.Max(poisonTime, duration);
+        }
+        private void Update() => Simulate(Time.deltaTime);
+        public void Simulate(float seconds)
+        {
+            if (!HasAuthority || !IsAlive || poisonTime <= 0 || seconds <= 0) return;
+            var step = Mathf.Min(seconds, poisonTime); poisonTime -= step; poisonFraction += step * poisonRate;
+            var amount = Mathf.FloorToInt(poisonFraction + 0.0001f); poisonFraction -= amount;
+            if (amount > 0) ReceiveDamage(new DamageInfo(poisonSource, amount, transform.position, Vector2.zero));
+        }
+        public void ResetHealth()
+        {
+            Health = maxHealth; poisonTime = poisonFraction = 0; SetControls(true);
+        }
+        private void SetControls(bool value)
+        {
+            var motor = GetComponent<PlayerController2D>(); if (motor != null) motor.enabled = value;
+            var input = GetComponent<PlayerInputReader>(); if (input != null) input.enabled = value;
+            var combat = GetComponent<PlayerCombat>(); if (combat != null) combat.enabled = value;
+            var weapons = GetComponent<WeaponController>(); if (weapons != null) weapons.enabled = value;
+        }
+    }
+}

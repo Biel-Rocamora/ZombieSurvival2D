@@ -13,3 +13,8 @@ sustituidas por FindAnyObjectByType y FindObjectsByType sin orden. Resultado: si
 La prueba asumía orientación inicial hacia arriba después de arrancar un lector de ratón real que ya podía haber rotado al jugador.
 Se fija explícitamente el ángulo de prueba antes del disparo. Además el combate usa posición/rotación de Rigidbody2D,
 en vez del Transform interpolado, como origen y dirección de simulación. Se repite la verificación completa.
+
+2026-12-15: el entorno inicialmente rechazaba rutas de permisos Unix en Windows; tras recibir rutas correctas se recuperó acceso.
+Git HTTPS no puede resolver github.com en el entorno de terminal. El push se intentó sin forzar ni sobrescribir historial,
+pero no se completó. Pendiente acceso de red/autenticación disponible.
+La revisión de IA limitó el paso al waypoint para evitar sobrepasarlo y elimina veneno pendiente al retirar autoridad.

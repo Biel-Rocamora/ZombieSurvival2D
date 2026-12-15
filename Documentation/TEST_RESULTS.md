@@ -66,3 +66,11 @@ La compilación estática emitió CS1701 por netstandard del conjunto de referen
 como en la entrega anterior. Las APIs obsoletas detectadas inicialmente se sustituyeron antes de la ejecución final.
 La generación y pruebas se ejecutaron en el editor abierto porque el batch detectó el proyecto ya en uso.
 Informes: PHASE3_GENERATION_RESULTS.txt, PHASE3_TEST_RESULTS.txt y PHASE3_INITIAL_TEST_FAILURE.txt.
+
+## Fase 4 — 2026-12-15
+Superadas en Unity: 1) seis datos según tabla, 2) A* con desvío y desconexión, 3) ataque/cooldown/autoridad,
+4) veneno total 12, 5) muerte y recompensa únicas, 6) explosión, 7) persecución física,
+8) aparición válida/rechazo fuera del mapa/cerca del jugador/sin autoridad,
+9) arranque real de ZombiesTest y aparición automática. Generador idempotente y compilación también superados.
+Evidencia: PHASE4_TEST_RESULTS.txt y PHASE4_GENERATION_RESULTS.txt. No son pruebas de networking ni de cuatro jugadores.
+Push a GitHub: intentado, fallido por resolución DNS. No se marca como realizado.

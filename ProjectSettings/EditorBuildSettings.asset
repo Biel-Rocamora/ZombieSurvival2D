@@ -17,5 +17,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Generated/Scenes/WeaponsTest.unity
     guid: c8569042a596ab645af919fecf53d54d
+  - enabled: 1
+    path: Assets/Generated/Scenes/ZombiesTest.unity
+    guid: a121dff1098633e43ac718986404b4c4
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

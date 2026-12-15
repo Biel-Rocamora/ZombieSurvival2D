@@ -43,3 +43,12 @@ Las teclas F1-F7 y T pertenecen exclusivamente a WeaponRangeDiagnostics de la es
 Valores no definidos por el maestro: reserva inicial cinco cargadores, máxima diez, recarga 1,5 s (escopeta 2,8; francotirador 2,5),
 cuchillo 40 de daño, alcance 1,4 y 120 ataques/min. Todos configurables; precios son datos sin sistema de compra todavía.
 Fuente primaria de consulta: https://docs.unity3d.com/cn/6000.0/ScriptReference/PhysicsScene2D.CircleCast.html
+
+## Fase 4
+A* de cuatro vecinos evita recortes diagonales. Cuadrícula del recinto fijo derivada de colisiones,
+ignorando actores dinámicos; las rutas se recalculan cada 0,5 s y el movimiento usa Rigidbody2D y barrido.
+La Fase 5 reutilizará NavigationGrid con los datos del mapa. Salud, IA y spawner tienen puerta de autoridad local;
+el cableado de servidor/cliente permanece pendiente de la Fase 6.
+PlayerHealth incorpora únicamente salud, muerte y veneno. H restaura salud como control de diagnóstico;
+el sistema de reaparición de cinco segundos no se adelanta a su fase.
+PlayerRewards es un contador local básico para comprobar la entrega única por muerte, sin economía de compras.

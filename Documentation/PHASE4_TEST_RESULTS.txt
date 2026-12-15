@@ -1,0 +1,10 @@
+Log: PASS: six zombie types match master table
+Log: PASS: A* detour, walkable route and disconnected rejection
+Log: PASS: attack, cooldown and authority gate
+Log: PASS: toxic effect four damage per second over three seconds
+Log: PASS: death and reward awarded exactly once
+Log: PASS: explosive death deals radial damage
+Log: PASS: player detection and physical pursuit
+Log: PASS: valid spawn and invalid/authority rejection
+Log: PASS: ZombiesTest boots with living player and automatic zombie spawn
+PHASE 4 VERIFICATION PASSED

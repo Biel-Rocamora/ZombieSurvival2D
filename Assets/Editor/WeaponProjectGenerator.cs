@@ -123,7 +123,7 @@ namespace ZombieSurvival.Editor
             if (clip == null) throw new InvalidOperationException("Invalid existing audio preserved: " + path);
             return clip;
         }
-        private static GameObject CreatePrefab(string name, Action<GameObject> build)
+        internal static GameObject CreatePrefab(string name, Action<GameObject> build)
         {
             var path = Root + "/Prefabs/" + name + ".prefab";
             var existing = AssetDatabase.LoadAssetAtPath<GameObject>(path);

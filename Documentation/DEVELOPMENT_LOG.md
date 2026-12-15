@@ -42,3 +42,12 @@ proyectil, recarga y cámara con seguimiento y límites.
 Evidencia guardada en PHASE3_GENERATION_RESULTS.txt, PHASE3_TEST_RESULTS.txt y primer fallo conservado
 en PHASE3_INITIAL_TEST_FAILURE.txt. Ejecutor temporal retirado después de la verificación.
 La Fase 4 no se ha iniciado. No se presenta esta fase como multijugador ya implementado.
+
+## Fase 4 — 2026-12-15
+Integrado el código parcial existente de zombis y salud. A* con cuatro vecinos, detección de jugadores vivos,
+movimiento físico con barrido, ataques con cooldown y comprobación de paredes. Se limita el paso para no sobrepasar waypoints.
+Seis ScriptableObjects y prefabs según el maestro; veneno 4/s durante 3 s y explosión 35 en radio 3.
+Muerte protegida contra duplicados y registro local básico de bajas/recompensas, sin reglas competitivas ni tienda.
+Generados SurvivalPlayer y ZombiesTest. Nueve comprobaciones en Unity e idempotencia superadas.
+Commit local al terminar esta fase. El remoto origin ya estaba configurado; ls-remote/push fallaron por DNS.
+Git GUI no proporcionó controles suficientes para verificar una subida. No se modificaron credenciales.

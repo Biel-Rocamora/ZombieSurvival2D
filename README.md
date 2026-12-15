@@ -101,3 +101,8 @@ La configuración compartida no contiene munición mutable. El combate expone ó
 de autoridad para integrarse con el host en la Fase 6; el funcionamiento actual es local.
 Las dianas son instrumentos de prueba estáticos. Zombis, mapas procedurales, networking, compras
 y reglas competitivas se implementarán en sus fases correspondientes.
+## Fase 4: zombis
+Abrir Assets/Generated/Scenes/ZombiesTest.unity y pulsar Play.
+F1-F6 generan normal, corredor, tanque, tóxico, explosivo y jefe; H restaura salud para probar.
+Hay persecución A*, colisiones, ataques, daño, muerte y recompensa única. No hay respawn automático ni reglas de victoria aún.
+Tools > Zombie Survival > Validate Phase 4 ejecuta nueve comprobaciones en Play Mode y vuelve al editor.

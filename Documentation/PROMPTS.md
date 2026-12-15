@@ -12,3 +12,9 @@ Interpretación contextual: avanzar a la siguiente fase del punto 33, la Fase 3 
 Objetivo: siete armas configurables, munición, recarga, cambio, efectos básicos, proyectiles y cuchillo integrados con el jugador.
 Se conserva la documentación y los recursos de las fases anteriores. Resultado y evidencias se registran al terminar las comprobaciones.
 Resultado de «Continua»: Fase 3 implementada y generada; trece comprobaciones de armas/integración e idempotencia superadas en Unity. Sin avanzar a Fase 4.
+
+## 2026-12-15 — Fases 4 y 5 y GitHub
+Usuario: subir los commits al repositorio https://github.com/Biel-Rocamora/ZombieSurvival2D.git y realizar las fases 4 y 5 propuestas.
+Tras corregir la configuración del entorno, «Continua pues» mantiene esa autorización.
+Se detectó código parcial de Fase 4 ya presente, que se revisó e integró sin descartarlo.
+Resultado Fase 4: seis tipos de zombi, A*, combate/daño, veneno, explosiones, recompensas y escena ZombiesTest.
