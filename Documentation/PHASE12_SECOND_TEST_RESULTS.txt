@@ -1,0 +1,5 @@
+PASS: three theme sets; 48 distinct original PNGs, 32-pixel tiles, six props each, Point/32 PPU/uncompressed and idempotent GUIDs
+PASS: 300 themed maps, deterministic geometry/props, connectivity, safe spawns/shops, JSON/checksum/correction, sizes 48/128 and corrupt footprint rejection
+PHASE 12 RULES FAILED: System.InvalidOperationException: Rendered collision disagrees with navigation
+  at ZombieSurvival.Editor.PhaseTwelveValidation.Rules () [0x008a1] in C:\ZombieSurvival2D\ZombieSurvival2D\Assets\Editor\PhaseTwelveValidation.cs:88
+InvalidOperationException: Rendered collision disagrees with navigation

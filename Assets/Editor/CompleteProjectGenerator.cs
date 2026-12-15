@@ -38,6 +38,7 @@ namespace ZombieSurvival.Editor
                 EconomyProjectGenerator.Generate(sprite);
                 SurvivalProjectGenerator.Generate(wall, sprite, material, settings);
                 ProceduralProjectGenerator.Generate(sprite, material, settings);
+                EnvironmentProjectGenerator.Generate();
                 NetworkProjectGenerator.Generate(sprite, material, settings);
                 LocalProjectGenerator.Generate(sprite, material, settings);
                 AssetDatabase.SaveAssets();

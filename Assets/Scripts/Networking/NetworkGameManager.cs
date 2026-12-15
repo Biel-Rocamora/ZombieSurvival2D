@@ -43,6 +43,7 @@ namespace ZombieSurvival.Networking
         public bool VictoryTestMode { get; set; }
         public bool WaveTestMode { get; set; }
         public bool ShopTestMode { get; set; }
+        public MapTheme SelectedTheme { get; set; }
         public int CurrentRound => session.Manager.IsServer ? match.Round : Latest?.round ?? 0;
         public ZombieSurvival.Gameplay.MatchResult Result => session.Manager.IsServer
             ? (match.Phase == ZombieSurvival.Gameplay.MatchPhase.Finished ? match.Result : null) : (Latest != null && Latest.finished ? Latest.result : null);
@@ -78,8 +79,8 @@ namespace ZombieSurvival.Networking
         public void PrepareHost()
         {
             ClearWorld();
-            ApplyMap(MapLayoutGenerator.Generate(TestMode ? 12345 : MapSeedManager.NewSeed(), settings.width, settings.height));
-            handshake = new MapHandshake { seed = Map.seed, width = Map.width, height = Map.height, checksum = Map.Checksum(), session = Guid.NewGuid().ToString("N") };
+            ApplyMap(MapLayoutGenerator.Generate(TestMode ? 12345 : MapSeedManager.NewSeed(), settings.width, settings.height, SelectedTheme));
+            handshake = new MapHandshake { seed = Map.seed, width = Map.width, height = Map.height, theme = Map.theme, checksum = Map.Checksum(), session = Guid.NewGuid().ToString("N") };
             projectiles.SetAuthority(true);
         }
         private void ApplyMap(MapDescription map)
@@ -130,10 +131,10 @@ namespace ZombieSurvival.Networking
         {
             if (!session.Manager.IsServer || match.Phase != ZombieSurvival.Gameplay.MatchPhase.Lobby || players.Count < 2 || players.Count > session.Capacity || players.Values.Any(p => !p.State.ready)) return false;
             ClearZombies();
-            if (match.Round > 0)
+            if (match.Round > 0 || Map.theme != SelectedTheme)
             {
-                ApplyMap(MapLayoutGenerator.Generate(TestMode ? 12345 + match.Round : MapSeedManager.NewSeed(), settings.width, settings.height));
-                handshake.seed = Map.seed; handshake.checksum = Map.Checksum(); Broadcast("map", JsonUtility.ToJson(handshake));
+                ApplyMap(MapLayoutGenerator.Generate(TestMode ? 12345 + match.Round : MapSeedManager.NewSeed(), settings.width, settings.height, SelectedTheme));
+                handshake.seed = Map.seed; handshake.theme = Map.theme; handshake.checksum = Map.Checksum(); Broadcast("map", JsonUtility.ToJson(handshake));
             }
             match.Begin(); projectiles.SetAuthority(true);
             shop.Reset();
@@ -185,6 +186,7 @@ namespace ZombieSurvival.Networking
         private void FinishMatch()
         {
             match.Result.mapChecksum = Map.Checksum();
+            match.Result.theme = Map.theme;
             IsPlaying = false; spawner.SetAuthority(false); projectiles.SetAuthority(false);
             waves.Stop();
             foreach (var actor in players.Values)
@@ -268,8 +270,8 @@ namespace ZombieSurvival.Networking
             {
                 handshake = JsonUtility.FromJson<MapHandshake>(json);
                 Map = null; chunks = null;
-                if (handshake.protocol != 4) { notice = "Versiones de protocolo incompatibles"; session.StopSession(); return; }
-                try { ApplyMap(MapSeedManager.Reconstruct(handshake.seed, handshake.width, handshake.height, handshake.checksum)); }
+                if (handshake.protocol != 5) { notice = "Versiones de protocolo incompatibles"; session.StopSession(); return; }
+                try { ApplyMap(MapSeedManager.Reconstruct(handshake.seed, handshake.width, handshake.height, handshake.checksum, theme: handshake.theme)); }
                 catch (InvalidOperationException) { session.Send(0, "mapRequest", "correction"); }
             }
             if (kind == "mapChunk" && handshake != null && Map == null)
@@ -277,7 +279,7 @@ namespace ZombieSurvival.Networking
                 var chunk = JsonUtility.FromJson<MapChunk>(json);
                 if (chunk.session != handshake.session || chunk.total < 1 || chunk.total > 512 || chunk.index < 0 || chunk.index >= chunk.total || chunk.data.Length > 256) return;
                 if (chunks == null || chunks.Length != chunk.total) chunks = new string[chunk.total]; chunks[chunk.index] = chunk.data;
-                if (chunks.All(c => c != null)) { ApplyMap(MapSeedManager.Reconstruct(handshake.seed, handshake.width, handshake.height, handshake.checksum, string.Concat(chunks))); chunks = null; }
+                if (chunks.All(c => c != null)) { ApplyMap(MapSeedManager.Reconstruct(handshake.seed, handshake.width, handshake.height, handshake.checksum, string.Concat(chunks), handshake.theme)); chunks = null; }
             }
             if (kind == "snapshot" && Map != null) ApplySnapshot(JsonUtility.FromJson<WorldSnapshot>(json));
             if (kind == "action" && Map != null)
@@ -412,10 +414,11 @@ namespace ZombieSurvival.Networking
                 if (GUILayout.Button("Distancias")) { var marker = view.GetComponent<ZombieSurvival.UI.PlayerDirectionIndicator>(); if (marker != null) marker.ShowDistances = !marker.ShowDistances; }
                 if (GUILayout.Button("DESCONECTAR")) session.StopSession(); GUILayout.EndHorizontal(); GUILayout.EndArea(); return;
             }
-            GUILayout.BeginArea(new Rect(12, 12, 520, 285), GUI.skin.box);
+            GUILayout.BeginArea(new Rect(12, 12, 550, 335), GUI.skin.box);
             GUILayout.Label("SUPERVIVENCIA LAN - HASTA CUATRO JUGADORES"); GUILayout.Label(session.Status + " " + notice);
             if (!session.Manager.IsListening)
             {
+                SelectedTheme = (MapTheme)GUILayout.Toolbar((int)SelectedTheme, new[] { "Ciudad", "Hospital", "Base militar" });
                 GUILayout.Label("Nombre / IP del anfitrión / puerto"); playerName = GUILayout.TextField(playerName, 20); address = GUILayout.TextField(address, 64); port = GUILayout.TextField(port, 5);
                 if (ushort.TryParse(port, out var value) && value > 0)
                 { if (GUILayout.Button("CREAR SALA")) session.StartSession(true, address, value, playerName); if (GUILayout.Button("UNIRSE")) session.StartSession(false, address, value, playerName); }
@@ -423,10 +426,11 @@ namespace ZombieSurvival.Networking
             }
             else
             {
+                if (!IsPlaying && session.Manager.IsServer) SelectedTheme = (MapTheme)GUILayout.Toolbar((int)SelectedTheme, new[] { "Ciudad", "Hospital", "Base militar" });
                 foreach (var actor in players.Values) GUILayout.Label("J" + actor.State.number + " " + actor.State.name + " | " + (actor.State.ready ? "Preparado" : "Esperando") + " | " + actor.State.health + " HP | " + actor.State.kills + " bajas");
                 if (!IsPlaying && LocalPlayer != null && GUILayout.Button(LocalPlayer.State.ready ? "NO PREPARADO" : "PREPARADO")) Ready(!LocalPlayer.State.ready);
                 if (!IsPlaying && session.Manager.IsServer && GUILayout.Button("INICIAR (mínimo dos, todos preparados)")) TryStartMatch();
-                if (Map != null) GUILayout.Label("Semilla " + Map.seed + " | " + Map.Checksum().Substring(0, 12));
+                if (Map != null) GUILayout.Label(MapThemeLibrary.Name(Map.theme) + " | Semilla " + Map.seed + " | " + Map.Checksum().Substring(0, 12));
                 if (LocalPlayer != null) GUILayout.Label("Munición " + LocalPlayer.State.ammo + "/" + LocalPlayer.State.reserve + " | Monedas " + LocalPlayer.State.coins + (LocalPlayer.State.reload > 0 ? " | RECARGANDO" : ""));
                 if (GUILayout.Button("DESCONECTAR")) session.StopSession();
             }

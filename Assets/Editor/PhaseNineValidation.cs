@@ -136,9 +136,9 @@ namespace ZombieSurvival.Editor
                     report.AppendLine("ROUND " + round + " same result on all four peers (timestamp tolerance 0.000001s): " + canonical);
                 }
         }
-        private static bool Equivalent(MatchResult a, MatchResult b)
+        internal static bool Equivalent(MatchResult a, MatchResult b)
         {
-            if (a.round != b.round || a.winnerId != b.winnerId || a.winnerName != b.winnerName || a.mapChecksum != b.mapChecksum || Math.Abs(a.elapsed - b.elapsed) > 0.000001 || a.standings.Length != b.standings.Length) return false;
+            if (a.theme != b.theme || a.round != b.round || a.winnerId != b.winnerId || a.winnerName != b.winnerName || a.mapChecksum != b.mapChecksum || Math.Abs(a.elapsed - b.elapsed) > 0.000001 || a.standings.Length != b.standings.Length) return false;
             for (var i = 0; i < a.standings.Length; i++)
             {
                 var x = a.standings[i]; var y = b.standings[i];

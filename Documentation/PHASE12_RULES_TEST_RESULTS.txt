@@ -1,0 +1,13 @@
+PASS: three theme sets; 48 distinct original PNGs, 32-pixel tiles, six props each, Point/32 PPU/uncompressed and idempotent GUIDs
+PASS: 300 themed maps, deterministic geometry/props, connectivity, safe spawns/shops, JSON/checksum/correction, sizes 48/128 and corrupt footprint rejection
+Point probe City 8,2 | matching offset probes=4/4 | body-radius probe=True expected=True
+Point probe City 77,16 | matching offset probes=4/4 | body-radius probe=True expected=True
+City: all 6400 cells checked with projectile-radius physics queries; exact-point seams=2
+Point probe Hospital 8,2 | matching offset probes=4/4 | body-radius probe=True expected=True
+Point probe Hospital 77,16 | matching offset probes=4/4 | body-radius probe=True expected=True
+Hospital: all 6400 cells checked with projectile-radius physics queries; exact-point seams=2
+Point probe Military 8,2 | matching offset probes=4/4 | body-radius probe=True expected=True
+Point probe Military 77,16 | matching offset probes=4/4 | body-radius probe=True expected=True
+Military: all 6400 cells checked with projectile-radius physics queries; exact-point seams=2
+PASS: EnvironmentTest switches all three themes; each cell collider matches navigation; two tilemaps retained; real camera previews exported
+PHASE 12 RULES PASSED

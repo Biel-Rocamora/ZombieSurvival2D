@@ -27,3 +27,5 @@ Verificación final Fase 10: dos builds Windows, tres grupos de reglas/integraci
 
 2026-12-15 - Fase 11: Codex, Unity 6000.7.0f1, generación idempotente, Play Mode, Input System con un mando virtual, física 2D aislada y BuildPipeline Windows. Catálogo, transacciones y efectos comprobados en pruebas reales; resultados de red y regresión se añaden al completar sus ejecuciones.
 Verificación final Fase 11: catálogo idempotente, cinco grupos de reglas/efectos/local, cuatro procesos de compras, regresiones de armas/zombis y dos rondas de victoria superadas. Ejecutable Windows actualizado con catálogo incluido.
+
+2026-12-15 - Fase 12: Codex, Unity 6000.7.0f1 y generación procedural de pixel art original mediante C#. Cuarenta y ocho PNG con Point/32 PPU/sin compresión, tiles y biblioteca de temas. Compilación estática adicional con Roslyn. La conexión de escritorio devolvió Transport closed; el usuario pulsó Ctrl+R y se continuó mediante las herramientas de editor preparadas y un ejecutor temporal. Se verifican geometría, física, capturas y procesos Windows; los resultados reales se registran en TEST_RESULTS.md.

@@ -14,6 +14,8 @@ namespace ZombieSurvival.Networking
         private bool gotPosition, moved, uniqueActorsSeen;
         private int peers = 2;
         private bool victory;
+        private bool themeCycle;
+        private int targetRounds = 2;
         private int activeRound;
         private readonly System.Collections.Generic.Dictionary<int, string> frozenResults = new System.Collections.Generic.Dictionary<int, string>();
         private readonly System.Collections.Generic.Dictionary<int, float> resultTimes = new System.Collections.Generic.Dictionary<int, float>();
@@ -31,6 +33,7 @@ namespace ZombieSurvival.Networking
             game.TestMode = true; Application.runInBackground = true; deadline = Time.realtimeSinceStartup + 40;
             peers = int.Parse(Arg("--zs-players") ?? "2"); game.Session.SetCapacity(peers);
             victory = Arg("--zs-victory") == "1"; game.VictoryTestMode = victory;
+            themeCycle = Arg("--zs-theme-cycle") == "1"; if (themeCycle) targetRounds = 3;
             if (victory) deadline = Time.realtimeSinceStartup + 100;
             var port = ushort.Parse(Arg("--zs-port") ?? "7788");
             if (Arg("--zs-shop") == "1") { game.gameObject.AddComponent<NetworkShopValidationBot>().Configure(game, role, folder, peers, port); enabled = false; return; }
@@ -98,7 +101,7 @@ namespace ZombieSurvival.Networking
             var result = game.Result; var json = JsonUtility.ToJson(result, true);
             if (!frozenResults.ContainsKey(result.round))
             {
-                if (game.IsPlaying || result.standings.Length != peers || result.standings[0].kills != 30 || result.standings[0].number != 2 || result.mapChecksum != game.Map.Checksum()) { Finish(false, "Invalid synchronized result"); return; }
+                if (game.IsPlaying || result.standings.Length != peers || result.standings[0].kills != 30 || result.standings[0].number != 2 || result.mapChecksum != game.Map.Checksum() || result.theme != game.Map.theme || themeCycle && (int)game.Map.theme != result.round - 1) { Finish(false, "Invalid synchronized result"); return; }
                 frozenResults[result.round] = json; resultTimes[result.round] = Time.realtimeSinceStartup;
                 game.Submit(new NetworkInput { fire = true, melee = true, reload = true, move = Vector2.one });
             }
@@ -109,12 +112,12 @@ namespace ZombieSurvival.Networking
             {
                 var acknowledged = Enumerable.Range(1, peers - 1).All(i => File.Exists(Path.Combine(folder, "client" + i + "-round" + result.round + ".json")));
                 if (!acknowledged) return;
-                if (result.round == 1) { game.ReturnToLobby(); return; }
-                if (Enumerable.Range(1, peers - 1).All(i => File.Exists(Path.Combine(folder, "client" + i + ".json")))) Finish(true, "Two complete 30-kill rounds, frozen results received by all peers and replay completed");
+                if (result.round < targetRounds) { game.ReturnToLobby(); if (themeCycle) game.SelectedTheme = (ZombieSurvival.Maps.MapTheme)result.round; return; }
+                if (Enumerable.Range(1, peers - 1).All(i => File.Exists(Path.Combine(folder, "client" + i + ".json")))) Finish(true, targetRounds + " complete 30-kill rounds, frozen results received by all peers and replay completed");
             }
-            else if (result.round >= 2)
+            else if (result.round >= targetRounds)
             {
-                if (successAt < 0) { successAt = Time.realtimeSinceStartup; Write(true, "Two authoritative 30-kill results received; lobby and new map replay verified"); }
+                if (successAt < 0) { successAt = Time.realtimeSinceStartup; Write(true, targetRounds + " authoritative 30-kill results received; lobby and new map replay verified"); }
                 if (Time.realtimeSinceStartup - successAt > 4) { game.Session.StopSession(); enabled = false; Application.Quit(0); }
             }
         }

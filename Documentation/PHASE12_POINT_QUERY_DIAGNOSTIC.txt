@@ -1,0 +1,5 @@
+PASS: three theme sets; 48 distinct original PNGs, 32-pixel tiles, six props each, Point/32 PPU/uncompressed and idempotent GUIDs
+PASS: 300 themed maps, deterministic geometry/props, connectivity, safe spawns/shops, JSON/checksum/correction, sizes 48/128 and corrupt footprint rejection
+PHASE 12 RULES FAILED: System.InvalidOperationException: Collision mismatch City count=2 bounds=Center: (0.00, 0.00, 0.00), Extents: (40.00, 40.00, 0.00) body=(-40.00, -40.00) paths=51 cells: 8,2 floor=False tile=Wall1;77,16 floor=False tile=Wall0
+  at ZombieSurvival.Editor.PhaseTwelveValidation.Rules () [0x00992] in C:\ZombieSurvival2D\ZombieSurvival2D\Assets\Editor\PhaseTwelveValidation.cs:91
+InvalidOperationException: Collision mismatch City count=2 bounds=Center: (0.00, 0.00, 0.00), Extents: (40.00, 40.00, 0.00) body=(-40.00, -40.00) paths=51 cells: 8,2 floor=False tile=Wall1;77,16 floor=False tile=Wall0

@@ -1,0 +1,35 @@
+{
+    "success": true,
+    "detail": "Weapon, five upgrades, reserve refill and medkit replicated; unknown product and replay rejected; forged price/owner ignored",
+    "role": "client1",
+    "checksum": "1ab7de873960807922081491c41392cff94d2a29e820995b3e589c7d7086b183",
+    "state": {
+        "id": 1,
+        "number": 2,
+        "health": 120,
+        "ammo": 30,
+        "reserve": 300,
+        "slot": 0,
+        "kills": 1,
+        "coins": 12950,
+        "name": "Shop client1",
+        "sessionId": "5b6f9ba002c44a0cbf27f4f9bb4d50cb/1",
+        "primary": "MP5",
+        "secondary": "M1911",
+        "upgrades": {
+            "health": 1,
+            "speed": 1,
+            "damage": 1,
+            "reload": 1,
+            "resistance": 1
+        },
+        "position": {
+            "x": -27.08930015563965,
+            "y": -26.5
+        },
+        "angle": 0.0,
+        "reload": 0.0,
+        "respawn": 0.0,
+        "ready": true
+    }
+}

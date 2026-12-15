@@ -1,0 +1,100 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 988bd6499d250c447a9ff1dfcfcbe894, type: 3}
+  m_Name: MapThemes
+  m_EditorClassIdentifier: Assembly-CSharp::ZombieSurvival.Maps.MapThemeLibrary
+  themes:
+  - theme: 0
+    displayName: Ciudad abandonada
+    floors:
+    - {fileID: 11400000, guid: e35b7ff6ce1cf754b86a0e876453c97b, type: 2}
+    - {fileID: 11400000, guid: a0e282fab7c368a46ad20e60cced8225, type: 2}
+    - {fileID: 11400000, guid: 0b04a7afe97f7fb419447c9bdd40951f, type: 2}
+    - {fileID: 11400000, guid: bcb673b9666b75f46bd3943f17df788b, type: 2}
+    - {fileID: 11400000, guid: ee1ee3e426221ae44ba05d2e92fc4c1e, type: 2}
+    - {fileID: 11400000, guid: 219f0a393ae82724eb3158b6fcfb27ba, type: 2}
+    walls:
+    - {fileID: 11400000, guid: 3ef744eb20714b640a49a644b2218ce6, type: 2}
+    - {fileID: 11400000, guid: 71b34dee6384bd04eb9c98a5bdc0cad8, type: 2}
+    - {fileID: 11400000, guid: 435e7399870d8b2418b7e84a51c60401, type: 2}
+    - {fileID: 11400000, guid: b93770a1782f91845a460171aedcc238, type: 2}
+    props:
+    - {fileID: 21300000, guid: 66c8d4e0abf04664da90d41e72aa9805, type: 3}
+    - {fileID: 21300000, guid: 26af98244bd811b409253312a2450a56, type: 3}
+    - {fileID: 21300000, guid: 9b2dba225890df34aaa4be4867143d8f, type: 3}
+    - {fileID: 21300000, guid: dace9f09134740548bd4a05e0b60c92d, type: 3}
+    - {fileID: 21300000, guid: 22c79013c4eba5244871862c7076042c, type: 3}
+    - {fileID: 21300000, guid: 7340bea71a6302147b1b4efe871129d6, type: 3}
+    propNames:
+    - Coche abandonado
+    - Barricada
+    - Contenedor de residuos
+    - "Veh\xEDculo quemado"
+    - Contenedor de carga
+    - Farola
+  - theme: 1
+    displayName: Hospital infectado
+    floors:
+    - {fileID: 11400000, guid: 3a781690688930a419bc85d321b83227, type: 2}
+    - {fileID: 11400000, guid: 2052c9c89a967d04eba86cba4b93ea88, type: 2}
+    - {fileID: 11400000, guid: 77d89c0d87288fd458a58c3d56d7a507, type: 2}
+    - {fileID: 11400000, guid: bbcd48e05fcc6814586fa757044e06f2, type: 2}
+    - {fileID: 11400000, guid: 23ed0edeb8c15f442aaed8b339b626ba, type: 2}
+    - {fileID: 11400000, guid: 8d98fbe5835b70147a2dedf6f787343d, type: 2}
+    walls:
+    - {fileID: 11400000, guid: 2cd2cba9c11a247469b24bee05ad2d09, type: 2}
+    - {fileID: 11400000, guid: 9683c088512c8cf47ba039e8db717456, type: 2}
+    - {fileID: 11400000, guid: 3c7007d750528774e87b875d762d3947, type: 2}
+    - {fileID: 11400000, guid: 98b4e0c6506d8f946b7adf243021e862, type: 2}
+    props:
+    - {fileID: 21300000, guid: 7bee170ab2eab554d939a28a6750a1f9, type: 3}
+    - {fileID: 21300000, guid: ee5fe5b14f36a354a8b8ab93cc2fcedf, type: 3}
+    - {fileID: 21300000, guid: a6f1c2420f2a4bb4e888248081b7271e, type: 3}
+    - {fileID: 21300000, guid: fd762a808ac7f4943af5c61372d462bf, type: 3}
+    - {fileID: 21300000, guid: 08e45bc5d089afb4380c6a0f22796441, type: 3}
+    - {fileID: 21300000, guid: 948ba7af334150e46948f9fc44714a85, type: 3}
+    propNames:
+    - Camilla
+    - "Armario m\xE9dico"
+    - Mesa de laboratorio
+    - "Mesa de quir\xF3fano"
+    - Silla de ruedas
+    - Carro de emergencias
+  - theme: 2
+    displayName: Base militar
+    floors:
+    - {fileID: 11400000, guid: 8f39c55fd97ca9f4aaae723085b72a78, type: 2}
+    - {fileID: 11400000, guid: cacda9924f3385345b90f5339900f413, type: 2}
+    - {fileID: 11400000, guid: eb32ce7caa269b34792c4587e5f32df0, type: 2}
+    - {fileID: 11400000, guid: 7568d9c1c9a13ad43a35abc53589f223, type: 2}
+    - {fileID: 11400000, guid: 0ce5ef59e854f684193bf3161eba54ac, type: 2}
+    - {fileID: 11400000, guid: 387b7059cb9364248b6bbaa01ef470e3, type: 2}
+    walls:
+    - {fileID: 11400000, guid: 0e04041e902aa514bb7a99d6deac1ef8, type: 2}
+    - {fileID: 11400000, guid: 96a7daac1333a5e48910f116a1ed545a, type: 2}
+    - {fileID: 11400000, guid: 40c900e5f865d524dad3ffcb3d2a7d75, type: 2}
+    - {fileID: 11400000, guid: d723b61792514734f8193d9c74cc8e29, type: 2}
+    props:
+    - {fileID: 21300000, guid: 7e8de771dccf2ee418614f3022f9f134, type: 3}
+    - {fileID: 21300000, guid: d4ea38509f5b9b04a82ff578a7464633, type: 3}
+    - {fileID: 21300000, guid: 8744d7630fc74b44eb9e0e252bbe555e, type: 3}
+    - {fileID: 21300000, guid: 4a1926cccefc41949bdb5b439b8207d3, type: 3}
+    - {fileID: 21300000, guid: b128fd19253017e44852d605e6e17cb8, type: 3}
+    - {fileID: 21300000, guid: d2bbf62a247cfef46a1f1482254a8b27, type: 3}
+    propNames:
+    - Contenedor militar
+    - Caja de suministros
+    - Valla
+    - Puesto de vigilancia
+    - "Cajas de munici\xF3n"
+    - Puesto de radio
+  propCollider: {fileID: 11400000, guid: 6f91b88037d66cb499fd337e75b4b31b, type: 2}

@@ -19,6 +19,7 @@ namespace ZombieSurvival.Gameplay
         public ulong winnerId;
         public string winnerName;
         public string mapChecksum;
+        public ZombieSurvival.Maps.MapTheme theme;
         public double elapsed;
         public PlayerResult[] standings;
     }

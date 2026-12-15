@@ -1,7 +1,7 @@
 # Zombie Survival 2D Multiplayer
 
-Implementación incremental de las **fases 1 a 11** del punto 33 de Documentation/MASTER_PROMPT.md.
-Unity **6000.7.0f1**, URP 2D y Unity Input System. La siguiente fase es la Fase 12: mapas y ambientaciones.
+Implementación incremental de las **fases 1 a 12** del punto 33 de Documentation/MASTER_PROMPT.md.
+Unity **6000.7.0f1**, URP 2D y Unity Input System. La siguiente fase es la Fase 13: interfaces y menús.
 
 ## Abrir y generar
 
@@ -142,7 +142,7 @@ Los bots solo se activan con argumentos específicos de verificación, no durant
 ## Diseño visual
 
 Las formas, colores y paneles actuales son provisionales. La dirección prevista es pixel art cenital,
-oscuro y con neón, con recursos originales. Ambientaciones: Fase 12. Menús/HUD: Fase 13.
+oscuro y con neón, con recursos originales. Las ambientaciones de la Fase 12 ya incluyen pixel art original. Menús/HUD: Fase 13.
 Animaciones, sonido y efectos finales: Fase 14. Los menús actuales sirven para probar funciones reales.
 
 ## GitHub
@@ -190,6 +190,14 @@ Una principal, una secundaria y cuchillo. Sustituir un arma requiere activar la 
 Munición: 250 monedas por reserva completa del arma equipada, sin rellenar el cargador. Botiquín: 300 por 50 HP con límite de salud máxima.
 Mejoras de salud, velocidad, daño, recarga y resistencia: tres niveles a 1000/2500/5000 monedas.
 Armas, monedas, bajas y mejoras se conservan al reaparecer; se vuelve con 100 HP y protección de dos segundos. Una partida nueva restablece equipo, mejoras y 500 monedas.
-El host valida cada transacción, ignora precio/propietario declarados por el cliente y rechaza solicitudes duplicadas o de rondas anteriores. Todos deben usar el mismo build (protocolo 4).
+El host valida cada transacción, ignora precio/propietario declarados por el cliente y rechaza solicitudes duplicadas o de rondas anteriores. Todos deben usar el mismo build (protocolo 5 desde Fase 12).
 Validaciones: Tools > Zombie Survival > Validate Phase 11 Rules / Validate Phase 11 Network (four processes).
 El catálogo generado es editable en Assets/Generated/Resources/ShopCatalog.asset; Generate Complete Project conserva el asset y su GUID al repetirse.
+
+## Fase 12: mapas y ambientaciones
+Ciudad, Hospital y Base militar tienen suelos, paredes y seis objetos propios por tema: coches y barricadas; camillas y equipos médicos; contenedores, cajas y torre militar. Son 48 PNG originales generados por C#, con tiles de 32 píxeles y filtrado Point.
+En NetworkTest el anfitrión elige el tema antes de crear sala o iniciar la ronda. En LocalTest se elige antes de iniciar la partida local.
+Para inspeccionarlos: abrir Assets/Generated/Scenes/EnvironmentTest.unity y pulsar Play. F8 cambia a Ciudad, F9 a Hospital y F10 a Base militar, conservando la semilla. N genera otra distribución. Los botones inferiores hacen lo mismo.
+Los objetos bloquean su huella real en física y navegación; las posiciones reservadas de jugadores, zombis y tiendas siguen accesibles. Tema, habitaciones y objetos forman parte del checksum y de la reconstrucción en clientes (formato de mapa 2, protocolo 5).
+Pruebas repetibles: Tools > Zombie Survival > Validate Phase 12 Rules and Art / Validate Phase 12 Network (three themes).
+Las capturas reales están en Documentation/EnvironmentPreviews/. Personajes, animaciones y efectos siguen pendientes de la Fase 14; la interfaz definitiva corresponde a la Fase 13.

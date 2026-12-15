@@ -183,3 +183,23 @@ Evidencias: PHASE11_RULES_TEST_RESULTS.txt, PHASE11_NETWORK_TEST_RESULTS.txt, PH
 El fixture de red se activa solo con --zs-shop 1: el host coloca a los compradores junto a la tienda, les concede 20000 monedas mediante una baja de prueba y les aplica 50 de daño. Desde las 20500 monedas compran productos por 7550; no se presenta esa financiación artificial como economía normal. Se comprueba tanto el snapshot como los componentes de equipo, salud y mejoras reconstruidos en cliente.
 La regresión competitiva conserva sus blancos acelerados de 1 HP y el fixture de oleadas desactivado; no mide balance o duración de una partida normal.
 Los logs inspeccionados de la prueba de compras no muestran errores o excepciones del juego. Continúan las advertencias de análisis de estáticos ya documentadas.
+## Fase 12 — 2026-12-15
+
+| Comprobación | Resultado |
+| --- | --- |
+| Generador completo ejecutado dos veces, identidad de assets | Superada; GUIDs conservados |
+| Biblioteca Ciudad/Hospital/Base militar | 48 PNG distintos, seis objetos por tema, tiles de 32 píxeles, PPU 32, Point y sin compresión |
+| Cien semillas por tema | 300 mapas deterministas, conectados, posiciones seguras y tiendas accesibles |
+| Semillas extremas, dimensiones 48/128, JSON, checksum y corrección | Superada; huellas corruptas rechazadas |
+| Física por tema | 6400 celdas por tema con sondas circulares de radio 0,035; coinciden con la navegación |
+| Sondas puntuales exactas sobre triangulación | Dos discrepancias por tema; cuatro desplazamientos de 0,001 y la sonda circular detectan correctamente los sólidos |
+| EnvironmentTest y regeneración | Tres temas, huellas visuales/físicas coherentes, dos Tilemaps conservados |
+| Render real URP | Tres capturas revisadas, cada una supera el control de al menos 32 colores |
+| Windows y cuatro procesos por loopback | Tres rondas, Ciudad/Hospital/Base militar; mismos mapas/resultados en los cuatro participantes |
+| Victoria y regreso a sala | 30 bajas por ronda, 90 impactos letales reales con fixture acelerado de 1 HP |
+| LAN en ordenadores físicos y mandos físicos | Pendiente de comprobación manual |
+
+Evidencias principales: PHASE12_RULES_TEST_RESULTS.txt, PHASE12_NETWORK_TEST_RESULTS.txt, Phase12Evidence/ y EnvironmentPreviews/. Los intentos fallidos y diagnósticos se conservan; su corrección está descrita en ERRORS_AND_SOLUTIONS.md. La prueba de red verifica funcionamiento y sincronización; los blancos de 1 HP no miden balance, dificultad o duración normales. Los informes de regresión se añaden al completar sus ejecuciones.
+Regresión adicional de mapas: PHASE12_MAP_REGRESSION_RESULTS.txt supera cien semillas, A*, tamaños/semillas extremas, JSON/corrección, generación física, autoridad, dos regeneraciones y aparición automática de zombis. Se conservan por separado el primer fallo de espera y el intento interrumpido.
+Regresión adicional de tiendas: PHASE12_SHOP_REGRESSION_RESULTS.txt supera compras con cuatro procesos Windows y tres compradores remotos; costes exactos, equipo/mejoras/munición/salud replicados y rechazo de repetición/falsificación. Se guarda el JSON individual en Phase12Evidence/shops/. Logs inspeccionados sin excepciones/errores del juego.
+La compilación estática final también supera todos los scripts: advertencia CS1701 propia del ensamblado del comprobador y CS4014 ya existentes en limpiezas de las validaciones 10/11. Build Windows actualizado en Builds/LAN/. Las modificaciones temporales de preloadedAssets generadas durante pruebas se restauran al estado inicial.

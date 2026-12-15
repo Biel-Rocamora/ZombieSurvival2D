@@ -1,0 +1,7 @@
+Log: PASS: 100 seeds: deterministic layout, connected floors, four safe spawns and accessible reserved points
+Log: PASS: A* paths to every reserved point across ten maps and at least 95 distinct geometries
+Log: PASS: supported size limits and signed seed extremes
+Log: PASS: JSON, checksum reconstruction, authoritative correction and invalid payload rejection
+PHASE 5 VERIFICATION FAILED: System.InvalidOperationException: Validation interrupted
+  at ZombieSurvival.Editor.PhaseFiveValidation.Wait (System.Single seconds) [0x0001e] in C:\ZombieSurvival2D\ZombieSurvival2D\Assets\Editor\PhaseFiveValidation.cs:111
+  at ZombieSurvival.Editor.PhaseFiveValidation.Run () [0x004c7] in C:\ZombieSurvival2D\ZombieSurvival2D\Assets\Editor\PhaseFiveValidation.cs:79

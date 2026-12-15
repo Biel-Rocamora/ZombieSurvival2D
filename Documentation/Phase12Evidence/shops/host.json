@@ -1,0 +1,35 @@
+{
+    "success": true,
+    "detail": "Three remote buyers; owner derived from sender, exact catalog prices, replicated purchases and no host-wallet changes",
+    "role": "host",
+    "checksum": "1ab7de873960807922081491c41392cff94d2a29e820995b3e589c7d7086b183",
+    "state": {
+        "id": 0,
+        "number": 1,
+        "health": 100,
+        "ammo": 12,
+        "reserve": 60,
+        "slot": 1,
+        "kills": 0,
+        "coins": 500,
+        "name": "Shop host",
+        "sessionId": "5b6f9ba002c44a0cbf27f4f9bb4d50cb/0",
+        "primary": "",
+        "secondary": "M1911",
+        "upgrades": {
+            "health": 0,
+            "speed": 0,
+            "damage": 0,
+            "reload": 0,
+            "resistance": 0
+        },
+        "position": {
+            "x": -28.5,
+            "y": -28.5
+        },
+        "angle": 0.0,
+        "reload": 0.0,
+        "respawn": 0.0,
+        "ready": true
+    }
+}

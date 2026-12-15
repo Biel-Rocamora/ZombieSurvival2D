@@ -96,8 +96,10 @@ namespace ZombieSurvival.Editor
                 generator.Generate(101); var first = generator.Current.Checksum();
                 generator.Generate(202); Require(first != generator.Current.Checksum(), "Regeneration unchanged");
                 Require(Object.FindObjectsByType<Tilemap>().Length == 2, "Regeneration duplicated tilemaps");
-                await Wait(0.8f);
-                Require(Object.FindAnyObjectByType<ZombieSpawner>().ActiveCount > 0, "Zombie spawn on generated map");
+                var spawner = Object.FindAnyObjectByType<ZombieSpawner>();
+                var spawnDeadline = Time.realtimeSinceStartup + 15;
+                while (spawner.ActiveCount == 0 && Time.realtimeSinceStartup < spawnDeadline) await Wait(0.1f);
+                Require(spawner.ActiveCount > 0, "Zombie spawn on generated map");
                 var nav = Object.FindAnyObjectByType<ZombieNavigation>(); Require(nav.Grid.Walkable(player.transform.position), "Navigation disagrees with player spawn");
                 Pass("authority gate, two regenerations without duplicates and zombie integration");
                 Require(errors == 0, "Runtime errors logged"); report.AppendLine("PHASE 5 VERIFICATION PASSED");

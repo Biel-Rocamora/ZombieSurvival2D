@@ -29,6 +29,7 @@ namespace ZombieSurvival.Player
         public MapDescription Map { get; private set; }
         public bool Running => players.Count > 0;
         public bool UseKeyboardForFirst = true;
+        public MapTheme SelectedTheme { get; set; }
         private ZombieSurvival.Gameplay.CompetitiveMatch match;
         private Gamepad[] activeDevices;
         private ZombieSurvival.Gameplay.WaveDirector waves;
@@ -48,6 +49,7 @@ namespace ZombieSurvival.Player
             match.Finished += _ =>
             {
                 match.Result.mapChecksum = Map.Checksum();
+                match.Result.theme = Map.theme;
                 spawner.SetAuthority(false); projectiles.SetAuthority(false);
                 waves.Stop();
                 foreach (var zombie in UnityEngine.Object.FindObjectsByType<ZombieAI>()) if (zombie.gameObject.scene == navigation.gameObject.scene) zombie.SetAuthority(false);
@@ -60,7 +62,7 @@ namespace ZombieSurvival.Player
             var required = count - (UseKeyboardForFirst ? 1 : 0);
             if (count < 2 || count > 4 || devices.Length < required || devices.Take(required).Any(d => d == null || !d.added) || devices.Take(required).Distinct().Count() != required)
             { message = "Se necesitan " + required + " mandos diferentes conectados."; return false; }
-            StopLocal(); Map = MapLayoutGenerator.Generate(MapSeedManager.NewSeed(), settings.width, settings.height); tilemaps.Build(Map);
+            StopLocal(); Map = MapLayoutGenerator.Generate(MapSeedManager.NewSeed(), settings.width, settings.height, SelectedTheme); tilemaps.Build(Map);
             activeDevices = devices;
             ShopMarkers.Build(transform, Map, shopCatalog);
             var grid = new NavigationGrid(Map.width, Map.height, new Vector2(-Map.width / 2f, -Map.height / 2f));
@@ -123,7 +125,8 @@ namespace ZombieSurvival.Player
             if (Running && Result != null) { VictoryScreenUI.Draw(Result, StopLocal, () => StartLocal(players.Count, activeDevices)); return; }
             if (!Running)
             {
-                GUILayout.BeginArea(new Rect(15, 15, 520, 200), GUI.skin.box); GUILayout.Label("PANTALLA DIVIDIDA LOCAL");
+                GUILayout.BeginArea(new Rect(15, 15, 520, 240), GUI.skin.box); GUILayout.Label("PANTALLA DIVIDIDA LOCAL");
+                SelectedTheme = (MapTheme)GUILayout.Toolbar((int)SelectedTheme, new[] { "Ciudad", "Hospital", "Base militar" });
                 selected = GUILayout.Toolbar(selected - 2, new[] { "2 jugadores", "3 jugadores", "4 jugadores" }) + 2;
                 UseKeyboardForFirst = GUILayout.Toggle(UseKeyboardForFirst, "J1 con teclado y ratón (desmarcar para solo mandos)");
                 GUILayout.Label(message); GUILayout.Label("Mandos detectados: " + Gamepad.all.Count);
