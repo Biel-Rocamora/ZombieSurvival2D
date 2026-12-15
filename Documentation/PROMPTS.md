@@ -19,3 +19,8 @@ Tras corregir la configuración del entorno, «Continua pues» mantiene esa auto
 Se detectó código parcial de Fase 4 ya presente, que se revisó e integró sin descartarlo.
 Resultado Fase 4: seis tipos de zombi, A*, combate/daño, veneno, explosiones, recompensas y escena ZombiesTest.
 Resultado de Fase 5: ProceduralTest, generador por semilla, validación de conectividad, Tilemaps físicos y descripción con checksum. Suite de cien semillas e integración real ejecutada. Sin avanzar a Fase 6.
+
+## 2026-12-15 — Fase 6 y consulta de diseño
+Usuario: los push los hará manualmente con el comando entregado al final; pide continuar y pregunta si el diseño es definitivo.
+Respuesta: los recursos actuales son provisionales; ambientaciones en Fase 12, interfaces en Fase 13 y acabado audiovisual en Fase 14.
+Se continúa únicamente con Fase 6, multijugador para dos jugadores. No se realizan nuevos intentos de push.

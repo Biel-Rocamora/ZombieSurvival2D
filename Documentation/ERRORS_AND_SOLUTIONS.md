@@ -19,3 +19,10 @@ Git HTTPS no puede resolver github.com en el entorno de terminal. El push se int
 pero no se completó. Pendiente acceso de red/autenticación disponible.
 La revisión de IA limitó el paso al waypoint para evitar sobrepasarlo y elimina veneno pendiente al retirar autoridad.
 Fase 5: compilación estática con la advertencia CS1701 ya registrada; generación e integración en Unity sin errores en las comprobaciones. GitHub continúa bloqueado por DNS; no se usa force-push ni se declara una subida inexistente.
+
+Fase 6: la primera compilación Windows requirió varios minutos para generar datos/cachés/Burst de paquetes.
+No se interpretó la existencia inicial del .exe como build completo: se esperó BuildResult.Succeeded.
+Revisión de código: una desconexión de un cliente rechazado no debe detener una partida; RemoveClient retorna
+si ese id nunca entró en la sala. Se repitió build y prueba con este ajuste.
+Los mensajes informativos de Netcode incluyen trazas con métodos llamados GetOrCreateSystemsAndLogException;
+esa cadena por sí sola no indica una excepción. Se inspeccionaron los mensajes completos.

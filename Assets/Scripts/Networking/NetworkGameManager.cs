@@ -1,0 +1,301 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Unity.Netcode;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using ZombieSurvival.Maps;
+using ZombieSurvival.Player;
+using ZombieSurvival.Weapons;
+using ZombieSurvival.Zombies;
+namespace ZombieSurvival.Networking
+{
+    public sealed class NetworkGameManager : MonoBehaviour
+    {
+        [SerializeField] private NetworkSessionManager session;
+        [SerializeField] private MapSettings settings;
+        [SerializeField] private TilemapBuilder tilemaps;
+        [SerializeField] private ZombieNavigation navigation;
+        [SerializeField] private ZombieSpawner spawner;
+        [SerializeField] private ProjectileWorld projectiles;
+        [SerializeField] private GameObject playerPrefab;
+        [SerializeField] private GameObject[] zombiePrefabs;
+        [SerializeField] private Camera view;
+        private readonly Dictionary<ulong, NetworkPlayer> players = new Dictionary<ulong, NetworkPlayer>();
+        private readonly Dictionary<ZombieHealth, int> zombieIds = new Dictionary<ZombieHealth, int>();
+        private readonly Dictionary<int, GameObject> zombieViews = new Dictionary<int, GameObject>();
+        private readonly Dictionary<ulong, float> correctionRequests = new Dictionary<ulong, float>();
+        private MapHandshake handshake;
+        private string[] chunks;
+        private int sequence, lastSequence = -1, nextZombieId;
+        private float snapshotTime, inputTime;
+        private string address = "127.0.0.1", port = "7777", playerName = "Jugador", notice = "";
+        private readonly NetworkInput pending = new NetworkInput();
+        public IReadOnlyDictionary<ulong, NetworkPlayer> Players => players;
+        public NetworkSessionManager Session => session;
+        public MapDescription Map { get; private set; }
+        public bool IsPlaying { get; private set; }
+        public bool TestMode { get; set; }
+        public bool HadTwoPlayers { get; private set; }
+        public bool ClientInputSeen { get; private set; }
+        public bool ClientKillSeen { get; private set; }
+        public WorldSnapshot Latest { get; private set; }
+        public NetworkPlayer LocalPlayer => session.Manager.IsListening && players.TryGetValue(session.Manager.LocalClientId, out var actor) ? actor : null;
+        public void Configure(NetworkSessionManager connection, MapSettings mapSettings, TilemapBuilder builder, ZombieNavigation nav,
+            ZombieSpawner source, ProjectileWorld world, GameObject actor, GameObject[] zombies, Camera camera)
+        { session = connection; settings = mapSettings; tilemaps = builder; navigation = nav; spawner = source; projectiles = world; playerPrefab = actor; zombiePrefabs = zombies; view = camera; }
+        private void Awake()
+        {
+            session.Bind(this); spawner.SetAuthority(false); projectiles.SetAuthority(false);
+            projectiles.Launched += (shooter, data, origin, direction) =>
+            {
+                if (!session.Manager.IsServer) return;
+                var actor = shooter.GetComponent<NetworkPlayer>(); if (actor == null) return;
+                Broadcast("shot", JsonUtility.ToJson(new ShotMessage { player = actor.OwnerId, origin = origin, direction = direction }));
+            };
+        }
+        public void PrepareHost()
+        {
+            ClearWorld();
+            ApplyMap(MapLayoutGenerator.Generate(TestMode ? 12345 : MapSeedManager.NewSeed(), settings.width, settings.height));
+            handshake = new MapHandshake { seed = Map.seed, width = Map.width, height = Map.height, checksum = Map.Checksum(), session = Guid.NewGuid().ToString("N") };
+            projectiles.SetAuthority(true);
+        }
+        private void ApplyMap(MapDescription map)
+        {
+            tilemaps.Build(map);
+            var grid = new NavigationGrid(map.width, map.height, new Vector2(-map.width / 2f, -map.height / 2f));
+            for (var y = 0; y < map.height; y++) for (var x = 0; x < map.width; x++) grid.Set(x, y, map.Open(x, y));
+            navigation.UseGrid(grid); spawner.Configure(zombiePrefabs, navigation, new SpawnPointManager(map).ZombiePositions(), false);
+            Map = map;
+        }
+        public void AddClient(ulong id, string name)
+        {
+            if (Map == null || players.ContainsKey(id)) return;
+            var number = players.Values.Any(p => p.State.number == 1) ? 2 : 1;
+            var actor = CreateActor(id, number, name, handshake.session + "/" + id, true);
+            actor.GetComponent<Rigidbody2D>().position = new SpawnPointManager(Map).PlayerPosition(number - 1);
+            players.Add(id, actor);
+            if (id == session.Manager.LocalClientId) Follow(actor);
+            else session.Send(id, "map", JsonUtility.ToJson(handshake));
+        }
+        private NetworkPlayer CreateActor(ulong id, int number, string name, string identity, bool server)
+        {
+            var instance = Instantiate(playerPrefab); instance.name = "Network Player " + number;
+            var actor = instance.AddComponent<NetworkPlayer>();
+            actor.Configure(id, number, name, identity, server, projectiles);
+            return actor;
+        }
+        public void RemoveClient(ulong id)
+        {
+            // A rejected connection never joined the lobby and must not stop an existing match.
+            if (!players.TryGetValue(id, out var actor)) return;
+            Destroy(actor.gameObject); players.Remove(id);
+            IsPlaying = false; spawner.Clear(); spawner.SetAuthority(false);
+            foreach (var player in players.Values) { player.State.ready = false; player.GetComponent<PlayerController2D>().SetMovementInput(Vector2.zero, false); }
+            notice = "Jugador desconectado; se ha detenido la partida.";
+        }
+        public bool TryStartMatch()
+        {
+            if (!session.Manager.IsServer || players.Count != 2 || players.Values.Any(p => !p.State.ready)) return false;
+            foreach (var actor in players.Values)
+            {
+                actor.GetComponent<PlayerHealth>().ResetHealth(); actor.GetComponent<PlayerInputReader>().enabled = false; actor.GetComponent<PlayerCombat>().enabled = false;
+                actor.GetComponent<Rigidbody2D>().position = new SpawnPointManager(Map).PlayerPosition(actor.State.number - 1);
+            }
+            IsPlaying = true; spawner.SetAuthority(true);
+            spawner.Configure(zombiePrefabs, navigation, new SpawnPointManager(Map).ZombiePositions(), !TestMode);
+            if (TestMode)
+            {
+                var remote = players.Values.First(p => p.OwnerId != NetworkManager.ServerClientId);
+                var target = Instantiate(zombiePrefabs[0], remote.GetComponent<Rigidbody2D>().position + Vector2.up * 1.2f, Quaternion.identity);
+                target.GetComponent<ZombieAI>().Configure(navigation); target.GetComponent<ZombieAI>().enabled = false;
+            }
+            return true;
+        }
+        public void Ready(bool value)
+        {
+            if (session.Manager.IsServer) { if (LocalPlayer != null) LocalPlayer.State.ready = value; }
+            else session.Send(NetworkManager.ServerClientId, "ready", value ? "1" : "0");
+        }
+        public void Submit(NetworkInput input)
+        {
+            if (session.Manager.IsServer) ProcessInput(session.Manager.LocalClientId, input);
+            else session.Send(NetworkManager.ServerClientId, "input", JsonUtility.ToJson(input));
+        }
+        private void ProcessInput(ulong sender, NetworkInput input)
+        {
+            if (!IsPlaying || input == null || !players.TryGetValue(sender, out var actor) || !actor.GetComponent<PlayerHealth>().IsAlive) return;
+            if (float.IsNaN(input.move.x) || float.IsNaN(input.move.y) || float.IsInfinity(input.move.x) || float.IsInfinity(input.move.y) || float.IsNaN(input.angle) || float.IsInfinity(input.angle)) return;
+            if (Time.realtimeSinceStartup - actor.LastInput < 0.015f) return;
+            actor.LastInput = Time.realtimeSinceStartup;
+            var motor = actor.GetComponent<PlayerController2D>(); motor.SetMovementInput(Vector2.ClampMagnitude(input.move, 1), input.sprint);
+            if (input.dodge) motor.RequestDodge();
+            actor.GetComponent<Rigidbody2D>().rotation = Mathf.Repeat(input.angle + 180, 360) - 180;
+            var inventory = actor.GetComponent<WeaponInventory>(); if (input.slot >= 0 && input.slot <= 2) inventory.Select((WeaponSlot)input.slot);
+            var weapon = actor.GetComponent<WeaponController>();
+            if (input.reload && weapon.TryReload()) Broadcast("action", JsonUtility.ToJson(new ActionMessage { player = sender, reload = true }));
+            if (input.melee && weapon.TryMelee()) Broadcast("action", JsonUtility.ToJson(new ActionMessage { player = sender }));
+            if (input.fire && weapon.TryFire() && inventory.Current.Data.IsMelee) Broadcast("action", JsonUtility.ToJson(new ActionMessage { player = sender }));
+            if (sender != NetworkManager.ServerClientId && input.move.sqrMagnitude > 0) ClientInputSeen = true;
+        }
+        public void Receive(ulong sender, string kind, string json)
+        {
+            if (session.Manager.IsServer)
+            {
+                if (!players.ContainsKey(sender)) return;
+                if (kind == "input") { try { ProcessInput(sender, JsonUtility.FromJson<NetworkInput>(json)); } catch (ArgumentException) { } }
+                if (kind == "ready" && !IsPlaying) players[sender].State.ready = json == "1";
+                if (kind == "mapRequest" && (!correctionRequests.TryGetValue(sender, out var previous) || Time.realtimeSinceStartup - previous > 2))
+                {
+                    correctionRequests[sender] = Time.realtimeSinceStartup;
+                    var description = Map.ToJson(); var count = (description.Length + 255) / 256;
+                    for (var i = 0; i < count; i++) session.Queue(sender, "mapChunk", JsonUtility.ToJson(new MapChunk {
+                        index = i, total = count, session = handshake.session, data = description.Substring(i * 256, Mathf.Min(256, description.Length - i * 256)) }));
+                }
+                return;
+            }
+            if (sender != NetworkManager.ServerClientId) return;
+            if (kind == "map")
+            {
+                handshake = JsonUtility.FromJson<MapHandshake>(json);
+                if (handshake.protocol != 1) { notice = "Versiones de protocolo incompatibles"; session.StopSession(); return; }
+                try { ApplyMap(MapSeedManager.Reconstruct(handshake.seed, handshake.width, handshake.height, handshake.checksum)); }
+                catch (InvalidOperationException) { session.Send(0, "mapRequest", "correction"); }
+            }
+            if (kind == "mapChunk" && handshake != null && Map == null)
+            {
+                var chunk = JsonUtility.FromJson<MapChunk>(json);
+                if (chunk.session != handshake.session || chunk.total < 1 || chunk.total > 512 || chunk.index < 0 || chunk.index >= chunk.total || chunk.data.Length > 256) return;
+                if (chunks == null || chunks.Length != chunk.total) chunks = new string[chunk.total]; chunks[chunk.index] = chunk.data;
+                if (chunks.All(c => c != null)) { ApplyMap(MapSeedManager.Reconstruct(handshake.seed, handshake.width, handshake.height, handshake.checksum, string.Concat(chunks))); chunks = null; }
+            }
+            if (kind == "snapshot" && Map != null) ApplySnapshot(JsonUtility.FromJson<WorldSnapshot>(json));
+            if (kind == "action" && Map != null)
+            {
+                var action = JsonUtility.FromJson<ActionMessage>(json);
+                if (players.TryGetValue(action.player, out var actor))
+                {
+                    var effects = actor.GetComponent<WeaponEffects>(); var inventory = actor.GetComponent<WeaponInventory>();
+                    if (action.reload) effects.Reload(inventory.Current.Data); else effects.Shot(inventory.Knife.Data);
+                }
+            }
+            if (kind == "shot" && Map != null)
+            {
+                var shot = JsonUtility.FromJson<ShotMessage>(json);
+                if (players.TryGetValue(shot.player, out var actor))
+                {
+                    var data = actor.GetComponent<WeaponInventory>().Current?.Data;
+                    if (data != null) { projectiles.SpawnCosmetic(actor.gameObject, data, shot.origin, shot.direction); actor.GetComponent<WeaponEffects>().Shot(data); }
+                }
+            }
+        }
+        private void ApplySnapshot(WorldSnapshot state)
+        {
+            if (state.sequence <= lastSequence || state.players == null || state.players.Length > 2 || state.zombies == null || state.zombies.Length > 25) return;
+            lastSequence = state.sequence; IsPlaying = state.playing; Latest = state;
+            foreach (var data in state.players)
+            {
+                var first = !players.TryGetValue(data.id, out var actor);
+                if (first) { actor = CreateActor(data.id, data.number, data.name, data.sessionId, false); players.Add(data.id, actor); }
+                actor.Apply(data, first); if (first && data.id == session.Manager.LocalClientId) Follow(actor);
+            }
+            foreach (var id in players.Keys.Where(id => !state.players.Any(p => p.id == id)).ToArray()) { Destroy(players[id].gameObject); players.Remove(id); }
+            foreach (var data in state.zombies)
+            {
+                if (!zombieViews.TryGetValue(data.id, out var obj))
+                {
+                    obj = Instantiate(zombiePrefabs[data.type]); obj.GetComponent<ZombieAI>().SetAuthority(false); obj.GetComponent<ZombieAI>().enabled = false;
+                    obj.GetComponent<Rigidbody2D>().simulated = false; zombieViews.Add(data.id, obj);
+                }
+                obj.transform.SetPositionAndRotation(data.position, Quaternion.Euler(0, 0, data.angle));
+            }
+            foreach (var id in zombieViews.Keys.Where(id => !state.zombies.Any(z => z.id == id)).ToArray()) { Destroy(zombieViews[id]); zombieViews.Remove(id); }
+        }
+        private WorldSnapshot Capture()
+        {
+            var zombies = new List<ZombieSnapshot>();
+            foreach (var zombie in UnityEngine.Object.FindObjectsByType<ZombieHealth>())
+            {
+                if (zombie.gameObject.scene != navigation.gameObject.scene || zombie.IsDead) continue;
+                if (!zombieIds.TryGetValue(zombie, out var id)) { id = ++nextZombieId; zombieIds.Add(zombie, id); }
+                var body = zombie.GetComponent<Rigidbody2D>();
+                zombies.Add(new ZombieSnapshot { id = id, type = (int)zombie.Data.kind, health = zombie.Health, position = body.position, angle = body.rotation });
+            }
+            var snapshot = new WorldSnapshot { sequence = ++sequence, playing = IsPlaying, players = players.Values.Select(p => p.Capture()).ToArray(), zombies = zombies.Take(25).ToArray() };
+            if (snapshot.players.Any(p => p.id != 0 && p.kills > 0)) ClientKillSeen = true;
+            return snapshot;
+        }
+        private void Broadcast(string kind, string json)
+        {
+            foreach (var id in session.Manager.ConnectedClientsIds) if (id != NetworkManager.ServerClientId) session.Send(id, kind, json);
+        }
+        private void Follow(NetworkPlayer actor) => view.GetComponent<PlayerCameraController>().Configure(actor.transform, new Rect(-Map.width / 2f, -Map.height / 2f, Map.width, Map.height));
+        private void Update()
+        {
+            if (!session.Manager.IsListening) return;
+            HadTwoPlayers |= players.Count == 2;
+            if (session.Manager.IsServer)
+            {
+                foreach (var actor in players.Values) if (!IsPlaying || Time.realtimeSinceStartup - actor.LastInput > 0.25f) actor.GetComponent<PlayerController2D>().SetMovementInput(Vector2.zero, false);
+                snapshotTime -= Time.unscaledDeltaTime;
+                if (snapshotTime <= 0) { snapshotTime = 0.1f; Latest = Capture(); Broadcast("snapshot", JsonUtility.ToJson(Latest)); }
+            }
+            if (!TestMode) ReadInput();
+        }
+        private void ReadInput()
+        {
+            var actor = LocalPlayer; if (actor == null || !IsPlaying) return;
+            var keyboard = Keyboard.current; var mouse = Mouse.current;
+            pending.move = Vector2.zero; pending.sprint = false;
+            if (Application.isFocused && keyboard != null && mouse != null)
+            {
+                pending.move = new Vector2((keyboard.dKey.isPressed ? 1 : 0) - (keyboard.aKey.isPressed ? 1 : 0), (keyboard.wKey.isPressed ? 1 : 0) - (keyboard.sKey.isPressed ? 1 : 0));
+                pending.sprint = keyboard.leftShiftKey.isPressed || keyboard.rightShiftKey.isPressed;
+                pending.dodge |= keyboard.spaceKey.wasPressedThisFrame; pending.reload |= keyboard.rKey.wasPressedThisFrame;
+                pending.fire |= mouse.leftButton.wasPressedThisFrame || (mouse.leftButton.isPressed && actor.GetComponent<WeaponInventory>().Current?.Data.automatic == true);
+                pending.melee |= mouse.rightButton.wasPressedThisFrame;
+                if (keyboard.digit1Key.wasPressedThisFrame) pending.slot = 0; if (keyboard.digit2Key.wasPressedThisFrame) pending.slot = 1; if (keyboard.digit3Key.wasPressedThisFrame) pending.slot = 2;
+                var ray = view.ScreenPointToRay(mouse.position.ReadValue()); var plane = new Plane(Vector3.forward, actor.transform.position);
+                if (plane.Raycast(ray, out var distance)) { var aim = ray.GetPoint(distance) - actor.transform.position; pending.angle = Mathf.Atan2(aim.y, aim.x) * Mathf.Rad2Deg - 90; }
+            }
+            inputTime -= Time.unscaledDeltaTime; if (inputTime > 0) return; inputTime = 0.05f; Submit(pending);
+            pending.dodge = pending.reload = pending.fire = pending.melee = false; pending.slot = -1;
+        }
+        public void ClearWorld()
+        {
+            foreach (var actor in players.Values) if (actor != null) Destroy(actor.gameObject); players.Clear();
+            foreach (var obj in zombieViews.Values) if (obj != null) Destroy(obj); zombieViews.Clear();
+            foreach (var zombie in zombieIds.Keys) if (zombie != null) Destroy(zombie.gameObject); zombieIds.Clear();
+            spawner.Clear(); spawner.SetAuthority(false); projectiles.SetAuthority(false);
+            Map = null; handshake = null; chunks = null; IsPlaying = false; lastSequence = -1; correctionRequests.Clear();
+        }
+        private void OnGUI()
+        {
+            if (TestMode) return;
+            GUILayout.BeginArea(new Rect(12, 12, 520, 285), GUI.skin.box);
+            GUILayout.Label("PRUEBA LAN - DOS JUGADORES (Fase 6)"); GUILayout.Label(session.Status + " " + notice);
+            if (!session.Manager.IsListening)
+            {
+                GUILayout.Label("Nombre / IP del anfitrión / puerto"); playerName = GUILayout.TextField(playerName, 20); address = GUILayout.TextField(address, 64); port = GUILayout.TextField(port, 5);
+                if (ushort.TryParse(port, out var value) && value > 0)
+                { if (GUILayout.Button("CREAR SALA")) session.StartSession(true, address, value, playerName); if (GUILayout.Button("UNIRSE")) session.StartSession(false, address, value, playerName); }
+            }
+            else
+            {
+                foreach (var actor in players.Values) GUILayout.Label("J" + actor.State.number + " " + actor.State.name + " | " + (actor.State.ready ? "Preparado" : "Esperando") + " | " + actor.State.health + " HP | " + actor.State.kills + " bajas");
+                if (!IsPlaying && LocalPlayer != null && GUILayout.Button(LocalPlayer.State.ready ? "NO PREPARADO" : "PREPARADO")) Ready(!LocalPlayer.State.ready);
+                if (!IsPlaying && session.Manager.IsServer && GUILayout.Button("INICIAR PARTIDA (dos preparados)")) TryStartMatch();
+                if (Map != null) GUILayout.Label("Semilla " + Map.seed + " | " + Map.Checksum().Substring(0, 12));
+                if (LocalPlayer != null) GUILayout.Label("Munición " + LocalPlayer.State.ammo + "/" + LocalPlayer.State.reserve + " | Monedas " + LocalPlayer.State.coins + (LocalPlayer.State.reload > 0 ? " | RECARGANDO" : ""));
+                if (GUILayout.Button("DESCONECTAR")) session.StopSession();
+            }
+            GUILayout.EndArea();
+            foreach (var actor in players.Values)
+            {
+                var point = view.WorldToScreenPoint(actor.transform.position + Vector3.up * 0.8f);
+                if (point.z > 0) GUI.Label(new Rect(point.x - 65, Screen.height - point.y, 160, 25), "J" + actor.State.number + " " + actor.State.name);
+            }
+        }
+    }
+}

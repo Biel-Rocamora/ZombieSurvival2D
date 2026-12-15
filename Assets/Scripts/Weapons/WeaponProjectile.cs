@@ -15,12 +15,14 @@ namespace ZombieSurvival.Weapons
         private Vector2 direction;
         private Vector2 position;
         private float remaining;
+        private bool cosmetic;
         public bool InFlight { get; private set; }
         public Vector2 Direction => direction;
 
-        public void Launch(ProjectileWorld owner, GameObject shooter, WeaponData data, Vector2 origin, Vector2 heading)
+        public void Launch(ProjectileWorld owner, GameObject shooter, WeaponData data, Vector2 origin, Vector2 heading, bool visualOnly = false)
         {
             world = owner;
+            cosmetic = visualOnly;
             instigator = shooter;
             weapon = data;
             direction = heading.normalized;
@@ -34,7 +36,7 @@ namespace ZombieSurvival.Weapons
         public void Step(float deltaTime)
         {
             if (!InFlight || deltaTime <= 0) return;
-            if (!world.HasAuthority) { Finish(); return; }
+            if (!world.HasAuthority && !cosmetic) { Finish(); return; }
             var distance = Mathf.Min(remaining, Mathf.Max(0.1f, weapon.projectileSpeed) * deltaTime);
             var filter = new ContactFilter2D();
             filter.SetLayerMask(world.HitLayers);
@@ -44,7 +46,7 @@ namespace ZombieSurvival.Weapons
             foreach (var hit in hits)
             {
                 if (Ignore(hit.collider, instigator)) continue;
-                hit.collider.GetComponentInParent<IDamageable>()?.ReceiveDamage(
+                if (!cosmetic) hit.collider.GetComponentInParent<IDamageable>()?.ReceiveDamage(
                     new DamageInfo(instigator, Mathf.Max(1, weapon.damage), hit.point, direction));
                 world.Impact(hit.point);
                 Finish();

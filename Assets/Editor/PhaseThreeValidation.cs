@@ -195,6 +195,15 @@ namespace ZombieSurvival.Editor
                 test.Controller.TryMelee();
                 Require(target.HitCount == 0, "Melee through wall");
             });
+            Check("cosmetic client projectiles cannot apply damage", test =>
+            {
+                var target = test.Target(new Vector2(0, 3), Vector2.one);
+                test.World.SetAuthority(false);
+                Require(!test.World.Spawn(test.Controller.gameObject, test.Pistol, Vector2.zero, Vector2.up), "Non-authority gameplay spawn");
+                Require(test.World.SpawnCosmetic(test.Controller.gameObject, test.Pistol, Vector2.zero, Vector2.up), "Cosmetic spawn rejected");
+                test.World.Simulate(0.5f);
+                Require(target.DamageReceived == 0 && target.HitCount == 0, "Cosmetic projectile applied damage");
+            });
             Check("authority gate rejects actions and cancels in-flight damage", test =>
             {
                 var target = test.Target(new Vector2(0, 3), Vector2.one);

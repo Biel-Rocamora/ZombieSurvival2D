@@ -65,3 +65,24 @@ Se ejecutaron los seis grupos de pruebas, incluyendo cien semillas y escena real
 La idempotencia conserva contenido y GUID al ejecutar el generador dos veces.
 SpawnPointManager centraliza la conversión de los puntos reservados y se integra con jugador y spawner.
 Se conserva la configuración y las escenas de las fases anteriores. Se documenta el estado local/remoto de Git.
+
+## Fase 6 — 2026-12-15, implementación y verificación en curso
+Creada escena NetworkTest con host/unión por IP, sala de dos jugadores, preparado e inicio por anfitrión.
+NetworkSessionManager usa Netcode for GameObjects y Unity Transport; NetworkGameManager calcula el mundo en el host.
+Los mensajes de entrada contienen controles y dirección de apuntado, nunca posiciones, salud, daño, dinero o bajas decididos por cliente.
+Snapshots sincronizan dos jugadores, zombis, munición, recarga y recompensas. Disparos remotos son efectos sin daño local.
+Semilla/checksum para reconstrucción y descripción dividida en fragmentos si hace falta corregir geometría.
+Creados generador, build LAN y comprobación con tres procesos (host, cliente y tercero que debe rechazarse).
+Compilación estática superada. Build Windows y pruebas entre procesos en curso; aún no se marca resultado.
+
+### Cierre verificable de Fase 6
+Se generó NetworkTest y la prueba de idempotencia pasó. Build Windows de desarrollo completado dos veces.
+Se ejecutaron dos pruebas por UDP/loopback con procesos independientes: anfitrión, cliente y tercero rechazado.
+Se verificaron checksum idéntico, sala de dos preparados, movimiento enviado por cliente y calculado en host,
+cuatro disparos con 8 balas restantes, muerte, baja y 600 monedas, rechazo de tercera conexión y retirada del cliente.
+La regresión de armas pasó, incluida la nueva comprobación de que un proyectil cosmético nunca aplica daño.
+Evidencias conservadas: PHASE6_FIRST_TEST_RESULTS.txt, PHASE6_TEST_RESULTS.txt, PHASE6_GENERATION_RESULTS.txt y PHASE6_COMBAT_REGRESSION_RESULTS.txt.
+Los ejecutores temporales se retiraron. Permanecen las herramientas de menú y bots optativos por argumentos.
+La primera compilación migró serialización de URP/volúmenes y registró precargas de Input System/Netcode; se conservan ajustes de build.
+El cambio local de activación en UnityConnectSettings no se incluye en el commit de red: la LAN no depende de Unity Services.
+No se realizan pushes; se entrega el comando al usuario. No se avanza a Fase 7.

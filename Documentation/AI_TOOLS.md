@@ -10,3 +10,8 @@ El control de escritorio no devolvió estados fiables; Refresh produjo importaci
 No se actualizaron versiones de paquetes ni se utilizaron agentes secundarios.
 2026-12-15: Fase 4 revisada y verificada con Unity, Roslyn, PowerShell y Git. Intentos de GitHub mediante Git HTTPS y revisión de Git GUI; no se afirma push exitoso.
 Fase 5: desarrollo/verificación con Unity, Roslyn, PowerShell y Git; consulta de documentación oficial de TilemapCollider2D, ProcessTilemapChanges y CompositeOperation.Merge.
+
+2026-12-15: Fase 6 con Codex, Unity Editor, Roslyn y Unity BuildPipeline. Referencias API comprobadas en
+el código instalado de NGO 3.3 y Unity Transport 6.7. Se generan builds Windows y se ejecutan host,
+cliente y una conexión rechazada en procesos independientes. No se realizan pushes a petición del usuario.
+Verificación final Fase 6: dos builds Windows satisfactorios, dos pruebas de tres procesos satisfactorias, y regresión de combate con proyectiles cosméticos sin daño también superada.

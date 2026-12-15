@@ -87,3 +87,29 @@ Incluida correspondencia de SpawnPointManager entre coordenadas de celda y mundo
 Generador idempotente y compilación superados. Evidencia: PHASE5_TEST_RESULTS.txt y PHASE5_GENERATION_RESULTS.txt.
 No se afirma sincronización entre ordenadores ni pruebas de cuatro jugadores: corresponden a fases posteriores.
 Pendiente revisión perceptiva con teclado/ratón por el usuario y build Windows.
+
+## Fase 6 — 2026-12-15
+| Comprobación | Resultado real |
+|---|---|
+| Compilación estática e importación en Unity 6000.7.0f1 | Superada |
+| Generación de NetworkTest e idempotencia | Superada |
+| Build Windows de desarrollo | Superada en dos ejecuciones |
+| Host y cliente en procesos Windows independientes por loopback UDP | Superada |
+| Dos preparados e inicio por anfitrión | Superada |
+| Checksum de mapa idéntico en ambos procesos | Superada |
+| Entrada del cliente mueve el actor calculado por servidor | Superada |
+| Cuatro disparos causan muerte validada por host | Superada |
+| Munición 8, una baja y 600 monedas replicadas | Superada |
+| Tercer proceso rechazado por límite de dos | Superada |
+| Desconexión retira el cliente del servidor | Superada |
+| Regresión de armas, incluida simulación cosmética sin daño | Superada: catorce comprobaciones |
+| Dos ordenadores distintos, latencia real y firewall de LAN | Pendiente |
+| Reconexión repetida, desconexión forzada del host y corrección fragmentada entre binarios diferentes | Pendiente de comprobación manual/adicional |
+| Cuatro jugadores, pantalla dividida y Relay | No implementados en esta fase |
+
+Los informes contienen campos específicos de cada rol: por ejemplo moved se comprueba en cliente,
+serverInput/serverKill en host, y twoPlayers=false es lo esperado para el tercero rechazado.
+No se presentan estas pruebas como una partida competitiva completa ni como una prueba entre ordenadores.
+La prueba automatizada usa un zombi inmóvil para hacer deterministas los cuatro impactos; la IA se verificó en Fase 4.
+Se inspeccionaron los logs de procesos. Una traza informativa del bootstrap contiene el nombre
+GetOrCreateSystemsAndLogException, pero el mensaje original es informativo y no una excepción observada.

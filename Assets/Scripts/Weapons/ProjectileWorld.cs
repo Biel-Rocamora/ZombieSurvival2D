@@ -20,6 +20,7 @@ namespace ZombieSurvival.Weapons
         public int SpawnedCount { get; private set; }
         public IReadOnlyList<WeaponProjectile> Projectiles => pool;
         public int PoolSize => pool.Count;
+        public event System.Action<GameObject, WeaponData, Vector2, Vector2> Launched;
         public int AvailableCount
         {
             get
@@ -41,8 +42,12 @@ namespace ZombieSurvival.Weapons
             if (!value) foreach (var projectile in pool) projectile.Finish();
         }
         public bool Spawn(GameObject shooter, WeaponData weapon, Vector2 origin, Vector2 direction)
+            => SpawnInternal(shooter, weapon, origin, direction, false);
+        public bool SpawnCosmetic(GameObject shooter, WeaponData weapon, Vector2 origin, Vector2 direction)
+            => SpawnInternal(shooter, weapon, origin, direction, true);
+        private bool SpawnInternal(GameObject shooter, WeaponData weapon, Vector2 origin, Vector2 direction, bool cosmetic)
         {
-            if (!HasAuthority || AvailableCount <= 0) return false;
+            if ((!HasAuthority && !cosmetic) || AvailableCount <= 0) return false;
             WeaponProjectile projectile = null;
             foreach (var candidate in pool) if (!candidate.InFlight) { projectile = candidate; break; }
             if (projectile == null)
@@ -61,8 +66,9 @@ namespace ZombieSurvival.Weapons
                 }
                 pool.Add(projectile);
             }
-            projectile.Launch(this, shooter, weapon, origin, direction);
+            projectile.Launch(this, shooter, weapon, origin, direction, cosmetic);
             SpawnedCount++;
+            if (!cosmetic) Launched?.Invoke(shooter, weapon, origin, direction);
             return true;
         }
         private void FixedUpdate() => Simulate(Time.fixedDeltaTime);

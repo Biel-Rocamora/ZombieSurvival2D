@@ -1,0 +1,26 @@
+Log: Preserved existing scene: Assets/Generated/Scenes/Bootstrap.unity
+Log: Preserved existing scene: Assets/Generated/Scenes/MovementTest.unity
+Log: Preserved existing scene: Assets/Generated/Scenes/WeaponsTest.unity
+Log: Generated current phase foundation. Existing assets preserved.
+Log: Preserved existing scene: Assets/Generated/Scenes/Bootstrap.unity
+Log: Preserved existing scene: Assets/Generated/Scenes/MovementTest.unity
+Log: Preserved existing scene: Assets/Generated/Scenes/WeaponsTest.unity
+Log: Generated current phase foundation. Existing assets preserved.
+Log: Preserved existing scene: Assets/Generated/Scenes/Bootstrap.unity
+Log: Preserved existing scene: Assets/Generated/Scenes/MovementTest.unity
+Log: Preserved existing scene: Assets/Generated/Scenes/WeaponsTest.unity
+Log: Generated current phase foundation. Existing assets preserved.
+Log: Generator idempotence PASSED: generated paths and SHA256 hashes unchanged.
+Log: 1 URP assets included in build
+- UniversalRP - Assets/Settings/UniversalRP.asset
+	 - Renderer2D - Assets/Settings/Renderer2D.asset - UnityEngine.Rendering.Universal.Renderer2DData
+
+Log: GhostBehaviourSortOrder exported types:
+mono-script type:Unity.Netcode.NetworkObjectBridge hash: 3552508706994737420 sortOrder: -2147483646
+mono-script type:Unity.Netcode.GhostRigidbody hash: 6859038213951088792 sortOrder: 0
+GhostBehaviourSortOrder types and buckets:
+type: Unity.Netcode.NetworkObjectBridge type:hash: 3552508706994737420 bucket:0 sortOrder: -2147483646 hasPrediction:False
+type: Unity.Netcode.GhostRigidbody type:hash: 6859038213951088792 bucket:1 sortOrder: 0 hasPrediction:False
+
+Log: LAN build PASSED
+GENERATION AND IDEMPOTENCE PASSED

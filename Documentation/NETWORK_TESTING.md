@@ -1,0 +1,62 @@
+# Prueba LAN de dos jugadores — Fase 6
+
+## Estado
+La comprobación automatizada entre procesos Windows ha pasado. Resultados: TEST_RESULTS.md y PHASE6_TEST_RESULTS.txt. Una prueba local entre procesos no equivale
+a una prueba entre dos ordenadores ni a una partida competitiva completa de fases posteriores.
+
+## Ejecutar
+1. Abrir Assets/Generated/Scenes/NetworkTest.unity en Unity.
+2. Para obtener un ejecutable: Tools > Zombie Survival > Build LAN Test.
+3. Copiar la carpeta completa Builds/LAN al segundo ordenador; el .exe necesita sus archivos y carpeta Data.
+4. En el anfitrión, escribir nombre y puerto (7777 por defecto) y pulsar CREAR SALA.
+5. En el segundo ordenador, escribir la IP LAN del anfitrión y el mismo puerto; pulsar UNIRSE.
+   Para dos procesos del mismo ordenador, usar 127.0.0.1.
+6. Ambos pulsan PREPARADO. El anfitrión pulsa INICIAR PARTIDA.
+7. Comprobar que ambos muestran la misma semilla y prefijo de checksum.
+8. Probar WASD, Shift, Espacio, ratón, clic izquierdo, R, clic derecho y ranuras 1/2/3.
+9. Cada ordenador debe seguir a su propio jugador, aunque se separen por el mapa.
+10. Comprobar daño, bajas y monedas. Desconectar un cliente debe detener la partida y retirar su actor.
+11. Volver a conectar y preparar una nueva partida. Si se desconecta el host, el cliente debe mostrar la desconexión.
+
+Para localizar la IP LAN del anfitrión se puede consultar ipconfig en Windows.
+No se configura Relay, redirección de puertos del router ni acceso a Internet en esta fase.
+La conectividad entre ordenadores depende de que ambos estén en una red que permita el puerto UDP elegido;
+los cambios de firewall, si fueran necesarios, los realiza el usuario.
+
+## Sala y controles
+El máximo actual es **dos participantes, incluido el anfitrión**; una tercera conexión se rechaza.
+Cada participante dispone de número, nombre, color y un identificador de sesión asignado por host.
+Se empieza con M1911 y cuchillo. La ranura principal permanece vacía hasta futuras compras/inventario.
+No existen controles F1-F7 ni H/N de las escenas de diagnóstico offline dentro de NetworkTest.
+
+## Autoridad
+| Dato o acción | Responsable |
+|---|---|
+| Controles y cursor | Ordenador del jugador propietario |
+| Posición, carrera, esquiva y colisiones | Anfitrión |
+| Munición, cadencia, recarga e impactos | Anfitrión |
+| IA, salud de zombis y recompensa | Anfitrión |
+| Semilla, descripción y checksum | Anfitrión; reconstrucción comprobada en cliente |
+| Cámara e interpolación visual | Cada ordenador |
+| Estado de preparado e inicio | Preparado por participante; inicio validado por anfitrión |
+
+No se transmiten órdenes que permitan al cliente elegir daño, dinero, bajas o teletransportarse.
+Los proyectiles visuales de los clientes no aplican daño.
+
+## Validación automatizada
+Tools > Zombie Survival > Validate Phase 6 (three processes):
+- Compila Windows.
+- Ejecuta un anfitrión y un cliente por loopback UDP.
+- Conecta un tercero que debe ser rechazado.
+- Comprueba mapa por checksum, sala de dos preparados e inicio.
+- El cliente envía movimiento y cuatro disparos; el host calcula daño/muerte/recompensa.
+- Verifica munición, baja y monedas replicadas y la retirada del cliente al desconectarse.
+- Escribe Temp/phase6-results.txt y los informes/logs de cada proceso en un subdirectorio de Temp.
+
+Los argumentos --zs-role / --zs-results / --zs-port activan exclusivamente el bot de prueba.
+No se usan al abrir el ejecutable normalmente.
+
+## Diseño visual
+Los rectángulos, personajes geométricos y paneles OnGUI son recursos provisionales de validación.
+La dirección final es pixel art cenital con estética oscura y neón original:
+ambientaciones en Fase 12, interfaces/HUD en Fase 13 y acabado audiovisual en Fase 14.

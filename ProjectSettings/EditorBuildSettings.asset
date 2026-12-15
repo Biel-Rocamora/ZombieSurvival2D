@@ -23,5 +23,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Generated/Scenes/ProceduralTest.unity
     guid: 1ba5a37440ea4c14383d343f72c9a28a
+  - enabled: 1
+    path: Assets/Generated/Scenes/NetworkTest.unity
+    guid: 925f5b24de986f64ea7dcaf4f74837f6
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

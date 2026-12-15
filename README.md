@@ -1,7 +1,7 @@
 # Zombie Survival 2D Multiplayer
 
-Implementación incremental de las **fases 1 a 5** del punto 33 de Documentation/MASTER_PROMPT.md.
-Unity **6000.7.0f1**, URP 2D y Unity Input System. La siguiente fase es la Fase 6: multijugador para dos jugadores.
+Implementación incremental de las **fases 1 a 6** del punto 33 de Documentation/MASTER_PROMPT.md.
+Unity **6000.7.0f1**, URP 2D y Unity Input System. La siguiente fase es la Fase 7: ampliación a cuatro jugadores.
 
 ## Abrir y generar
 
@@ -99,7 +99,7 @@ Probar también la cámara en 16:9 y 4:3. Estas comprobaciones perceptivas no se
 
 La configuración compartida no contiene munición mutable. El combate expone órdenes y una puerta
 de autoridad para integrarse con el host en la Fase 6; el funcionamiento actual es local.
-Las dianas son instrumentos de prueba estáticos. Networking, compras
+Las dianas son instrumentos de prueba estáticos. Compras
 y reglas competitivas se implementarán en sus fases correspondientes.
 ## Fase 4: zombis
 Abrir Assets/Generated/Scenes/ZombiesTest.unity y pulsar Play.
@@ -117,8 +117,37 @@ Ajustes de dimensiones: Assets/Generated/Data/MapSettings.asset.
 Tools > Zombie Survival > Validate Phase 5 verifica cien semillas, A*, serialización/checksums,
 Tilemaps y regeneración real en Unity. Los informes están en Documentation/PHASE5_TEST_RESULTS.txt.
 
+
+## Fase 6: multijugador LAN para dos jugadores
+
+Abrir **Assets/Generated/Scenes/NetworkTest.unity**.
+Para compilar: **Tools > Zombie Survival > Build LAN Test**.
+Ejecutable: **Builds/LAN/ZombieSurvival2D.exe**; copiar toda la carpeta LAN para usarlo en otro ordenador.
+
+1. Un participante pulsa CREAR SALA; el otro UNIRSE con la IP del anfitrión y el mismo puerto UDP (7777 por defecto).
+2. Ambos pulsan PREPARADO. El anfitrión pulsa INICIAR PARTIDA.
+3. Cada uno maneja su jugador y cámara con los controles habituales.
+4. El host calcula movimiento, daño, munición, IA y recompensas. El cliente recibe estado y efectos visuales.
+5. Una tercera conexión se rechaza; desconectar un participante detiene la partida y retira su actor.
+
+**Verificado con dos procesos Windows por loopback**, más un tercero rechazado: mismo checksum del mapa,
+movimiento del cliente calculado por host, cuatro disparos, munición, baja, recompensa y desconexión.
+La prueba entre dos ordenadores de una LAN sigue pendiente.
+No hay Relay, cuatro jugadores, pantalla dividida ni objetivo competitivo de victoria todavía.
+La guía completa está en **Documentation/NETWORK_TESTING.md**.
+
+Validación repetible: **Tools > Zombie Survival > Validate Phase 6 (three processes)**.
+Los bots solo se activan con argumentos específicos de verificación, no durante el uso normal.
+
+## Diseño visual
+
+Las formas, colores y paneles actuales son provisionales. La dirección prevista es pixel art cenital,
+oscuro y con neón, con recursos originales. Ambientaciones: Fase 12. Menús/HUD: Fase 13.
+Animaciones, sonido y efectos finales: Fase 14. Los menús actuales sirven para probar funciones reales.
+
 ## GitHub
-Remoto configurado: https://github.com/Biel-Rocamora/ZombieSurvival2D.git, rama local master.
-Los commits de cada fase se conservan localmente. Los intentos de push en esta sesión fallaron
-porque la terminal no pudo resolver github.com; no se ha verificado una publicación remota.
-Desde una terminal con conexión y autenticación disponible: git push -u origin master
+
+Remoto: https://github.com/Biel-Rocamora/ZombieSurvival2D.git, rama local master.
+Por indicación del usuario, los push se realizan manualmente al terminar cada fase:
+
+git -C "C:\ZombieSurvival2D\ZombieSurvival2D" push -u origin master

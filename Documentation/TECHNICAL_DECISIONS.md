@@ -64,3 +64,17 @@ MapSeedManager no transporta datos por red; ofrece reconstrucción/validación p
 Dos Tilemaps reutilizables con colisión compuesta; se procesan cambios antes de activar apariciones.
 La navegación comparte exactamente la cuadrícula del mapa. La regeneración limpia zombis y proyectiles anteriores,
 reposiciona el cuerpo físico del jugador y reajusta cámara y spawner. No se inician la Fase 6 ni ambientaciones de la Fase 12.
+
+## Fase 6
+Se usa CustomMessagingManager de NGO 3.3 con Unity Transport 6.7. Los actores se replican mediante
+snapshots propios en vez de NetworkTransform/NetworkVariable: así se reutiliza sin duplicar la lógica de las fases anteriores.
+El host mantiene cuerpos físicos y lógica de combate/IA. Las réplicas del cliente desactivan simulación y daño, interpolan jugadores
+y actualizan zombis con estado del servidor. El cliente solo controla su actor, su cámara y envía comandos.
+Ritmos iniciales: entrada 20 Hz y snapshots 10 Hz; fiabilidad fragmentada de NGO para el protocolo inicial.
+Dos plazas reservadas durante aprobación para evitar aceptar una tercera conexión simultánea.
+Entrada finita/normalizada, identidad tomada del remitente, máximo de comandos y cadencia/cooldown/ammo validados en servidor.
+Nombres de hasta veinte caracteres; número, color y un identificador de sesión asignado por host.
+Se inicia con dos preparados. Una desconexión detiene la partida y vuelve a estado de espera; no hay migración de host.
+No se añaden Relay, cuatro jugadores, pantalla dividida ni reglas competitivas de Fase 9.
+La UI OnGUI es diagnóstica y provisional, no el acabado de Fase 13.
+Los procesos automáticos de verificación usan opciones de línea de comandos explícitas; no se activan al jugar normalmente.

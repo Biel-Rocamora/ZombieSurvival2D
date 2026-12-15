@@ -1,0 +1,33 @@
+Phase 6: three standalone processes, loopback UDP
+host: {
+    "success": true,
+    "twoPlayers": true,
+    "serverInput": true,
+    "serverKill": true,
+    "moved": false,
+    "role": "host",
+    "detail": "Two processes; client input moved server actor, server damage/kill/reward replicated; third rejected; disconnect removed client",
+    "checksum": "5d96a7e46b98357abbd825690a2bce7bf8cb3b114edca1285566be4e0cb0027b"
+}
+client: {
+    "success": true,
+    "twoPlayers": true,
+    "serverInput": false,
+    "serverKill": false,
+    "moved": true,
+    "role": "client",
+    "detail": "Map checksum reconstructed; movement, four shots, ammunition, kill and reward replicated",
+    "checksum": "5d96a7e46b98357abbd825690a2bce7bf8cb3b114edca1285566be4e0cb0027b"
+}
+rejected: {
+    "success": true,
+    "twoPlayers": false,
+    "serverInput": false,
+    "serverKill": false,
+    "moved": false,
+    "role": "rejected",
+    "detail": "Third player rejected by two-player limit",
+    "checksum": ""
+}
+PHASE 6 VERIFICATION PASSED
+Evidence folder: C:\ZombieSurvival2D\ZombieSurvival2D\Temp\NetworkValidation-43576509db914aacb542044341153ea1
