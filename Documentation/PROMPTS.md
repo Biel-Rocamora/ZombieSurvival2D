@@ -18,3 +18,4 @@ Usuario: subir los commits al repositorio https://github.com/Biel-Rocamora/Zombi
 Tras corregir la configuración del entorno, «Continua pues» mantiene esa autorización.
 Se detectó código parcial de Fase 4 ya presente, que se revisó e integró sin descartarlo.
 Resultado Fase 4: seis tipos de zombi, A*, combate/daño, veneno, explosiones, recompensas y escena ZombiesTest.
+Resultado de Fase 5: ProceduralTest, generador por semilla, validación de conectividad, Tilemaps físicos y descripción con checksum. Suite de cien semillas e integración real ejecutada. Sin avanzar a Fase 6.

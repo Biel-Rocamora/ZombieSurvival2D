@@ -1,7 +1,7 @@
 # Zombie Survival 2D Multiplayer
 
-Implementación incremental de las **fases 1, 2 y 3** del punto 33 de Documentation/MASTER_PROMPT.md.
-Unity **6000.7.0f1**, URP 2D y Unity Input System. No se ha iniciado la Fase 4.
+Implementación incremental de las **fases 1 a 5** del punto 33 de Documentation/MASTER_PROMPT.md.
+Unity **6000.7.0f1**, URP 2D y Unity Input System. La siguiente fase es la Fase 6: multijugador para dos jugadores.
 
 ## Abrir y generar
 
@@ -99,10 +99,26 @@ Probar también la cámara en 16:9 y 4:3. Estas comprobaciones perceptivas no se
 
 La configuración compartida no contiene munición mutable. El combate expone órdenes y una puerta
 de autoridad para integrarse con el host en la Fase 6; el funcionamiento actual es local.
-Las dianas son instrumentos de prueba estáticos. Zombis, mapas procedurales, networking, compras
+Las dianas son instrumentos de prueba estáticos. Networking, compras
 y reglas competitivas se implementarán en sus fases correspondientes.
 ## Fase 4: zombis
 Abrir Assets/Generated/Scenes/ZombiesTest.unity y pulsar Play.
 F1-F6 generan normal, corredor, tanque, tóxico, explosivo y jefe; H restaura salud para probar.
 Hay persecución A*, colisiones, ataques, daño, muerte y recompensa única. No hay respawn automático ni reglas de victoria aún.
 Tools > Zombie Survival > Validate Phase 4 ejecuta nueve comprobaciones en Play Mode y vuelve al editor.
+
+## Fase 5: mapa procedural
+Abrir **Assets/Generated/Scenes/ProceduralTest.unity** y pulsar Play.
+Cada inicio crea un mapa de unos 80x80 tiles; **N** genera otro mapa y muestra la nueva semilla.
+Incluye habitaciones, corredores conectados, obstáculos, colisiones y puntos seguros de jugador/zombis.
+Conserva los controles de ZombiesTest: F1-F6 tipos y H restaurar salud para diagnóstico.
+El formato también reserva cuatro puntos de jugador y un espacio accesible de tienda; todavía se instancia un solo jugador.
+Ajustes de dimensiones: Assets/Generated/Data/MapSettings.asset.
+Tools > Zombie Survival > Validate Phase 5 verifica cien semillas, A*, serialización/checksums,
+Tilemaps y regeneración real en Unity. Los informes están en Documentation/PHASE5_TEST_RESULTS.txt.
+
+## GitHub
+Remoto configurado: https://github.com/Biel-Rocamora/ZombieSurvival2D.git, rama local master.
+Los commits de cada fase se conservan localmente. Los intentos de push en esta sesión fallaron
+porque la terminal no pudo resolver github.com; no se ha verificado una publicación remota.
+Desde una terminal con conexión y autenticación disponible: git push -u origin master

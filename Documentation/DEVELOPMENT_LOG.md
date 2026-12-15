@@ -51,3 +51,17 @@ Muerte protegida contra duplicados y registro local básico de bajas/recompensas
 Generados SurvivalPlayer y ZombiesTest. Nueve comprobaciones en Unity e idempotencia superadas.
 Commit local al terminar esta fase. El remoto origin ya estaba configurado; ls-remote/push fallaron por DNS.
 Git GUI no proporcionó controles suficientes para verificar una subida. No se modificaron credenciales.
+
+## Fase 5 — 2026-12-15
+Generación de mapas por semilla con RNG entero versionado, habitaciones, corredores de tres tiles y obstáculos.
+MapDescription conserva geometría y puntos; checksum SHA256 y JSON permiten reconstrucción o corrección futura.
+MapValidator comprueba bordes, conectividad completa, cuatro apariciones y espacios reservados para zombis/tienda.
+TilemapBuilder produce suelo y paredes con TilemapCollider2D + CompositeCollider2D; A* reutiliza los mismos datos.
+ProceduralTest integra jugador, cámara, spawner y combate; N regenera sin duplicar Tilemaps ni conservar zombis anteriores.
+Validación de cien semillas, tamaños extremos y escena real en curso.
+
+### Verificación de Fase 5
+Se ejecutaron los seis grupos de pruebas, incluyendo cien semillas y escena real, todos superados.
+La idempotencia conserva contenido y GUID al ejecutar el generador dos veces.
+SpawnPointManager centraliza la conversión de los puntos reservados y se integra con jugador y spawner.
+Se conserva la configuración y las escenas de las fases anteriores. Se documenta el estado local/remoto de Git.

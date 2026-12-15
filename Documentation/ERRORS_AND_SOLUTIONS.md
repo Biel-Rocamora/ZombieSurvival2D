@@ -18,3 +18,4 @@ en vez del Transform interpolado, como origen y dirección de simulación. Se re
 Git HTTPS no puede resolver github.com en el entorno de terminal. El push se intentó sin forzar ni sobrescribir historial,
 pero no se completó. Pendiente acceso de red/autenticación disponible.
 La revisión de IA limitó el paso al waypoint para evitar sobrepasarlo y elimina veneno pendiente al retirar autoridad.
+Fase 5: compilación estática con la advertencia CS1701 ya registrada; generación e integración en Unity sin errores en las comprobaciones. GitHub continúa bloqueado por DNS; no se usa force-push ni se declara una subida inexistente.

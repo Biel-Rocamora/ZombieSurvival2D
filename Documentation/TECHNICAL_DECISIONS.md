@@ -52,3 +52,15 @@ el cableado de servidor/cliente permanece pendiente de la Fase 6.
 PlayerHealth incorpora únicamente salud, muerte y veneno. H restaura salud como control de diagnóstico;
 el sistema de reaparición de cinco segundos no se adelanta a su fase.
 PlayerRewards es un contador local básico para comprobar la entrega única por muerte, sin economía de compras.
+
+## Fase 5
+Generador puro separado de representación y actores. RNG xorshift de enteros y versión del formato en MapDescription;
+no consume el estado global de UnityEngine.Random. Cuatro habitaciones garantizadas más intentos de habitaciones adicionales;
+un árbol de corredores une todas. Se aceptan obstáculos solo si todo el suelo sigue conectado.
+Mapas de 80x80 por defecto, admitiendo 48-128 por eje. Cuatro puntos de jugador y reservas de zombis/tienda con 3x3 libres.
+La tienda es solo una reserva espacial, no un comercio adelantado a Fase 11.
+Checksum binario canónico de versión, semilla, dimensiones, geometría y puntos. JSON completo como corrección comprobada.
+MapSeedManager no transporta datos por red; ofrece reconstrucción/validación para el futuro host-client.
+Dos Tilemaps reutilizables con colisión compuesta; se procesan cambios antes de activar apariciones.
+La navegación comparte exactamente la cuadrícula del mapa. La regeneración limpia zombis y proyectiles anteriores,
+reposiciona el cuerpo físico del jugador y reajusta cámara y spawner. No se inician la Fase 6 ni ambientaciones de la Fase 12.

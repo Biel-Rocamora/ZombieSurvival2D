@@ -25,3 +25,4 @@ El juego completo todavía requiere las fases 3 a 16.
 6. Enseñar trece comprobaciones superadas, idempotencia y el fallo de integración corregido.
 7. Límites: dianas estáticas, modo local; zombis y red todavía pendientes de sus fases.
 Fase 4: demostrar ZombiesTest, F1-F6 tipos y H restaurar salud; enseñar nueve pruebas y separar autoridad local de networking pendiente.
+Fase 5: enseñar ProceduralTest y N, semilla, Tilemaps, A* compartido, cien semillas verificadas y descripción/checksum para la futura red.

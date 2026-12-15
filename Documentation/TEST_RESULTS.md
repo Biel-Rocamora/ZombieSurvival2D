@@ -74,3 +74,16 @@ Superadas en Unity: 1) seis datos según tabla, 2) A* con desvío y desconexión
 9) arranque real de ZombiesTest y aparición automática. Generador idempotente y compilación también superados.
 Evidencia: PHASE4_TEST_RESULTS.txt y PHASE4_GENERATION_RESULTS.txt. No son pruebas de networking ni de cuatro jugadores.
 Push a GitHub: intentado, fallido por resolución DNS. No se marca como realizado.
+
+## Fase 5 — 2026-12-15
+Superados seis grupos de comprobaciones en Unity:
+1. Cien semillas reproducibles, todo el suelo conectado y reservas despejadas.
+2. Rutas A* a todos los puntos reservados en diez mapas y al menos 95 geometrías distintas.
+3. Dimensiones 48/80/128 y semillas negativas, cero e int.MinValue/int.MaxValue.
+4. JSON, checksum, reconstrucción por semilla, corrección completa válida y rechazo de datos incorrectos.
+5. Escena real con dos Tilemaps, geometría CompositeCollider2D y punto de aparición libre de pared.
+6. Rechazo de generación sin autoridad, dos regeneraciones sin duplicados y zombis en el mapa resultante.
+Incluida correspondencia de SpawnPointManager entre coordenadas de celda y mundo.
+Generador idempotente y compilación superados. Evidencia: PHASE5_TEST_RESULTS.txt y PHASE5_GENERATION_RESULTS.txt.
+No se afirma sincronización entre ordenadores ni pruebas de cuatro jugadores: corresponden a fases posteriores.
+Pendiente revisión perceptiva con teclado/ratón por el usuario y build Windows.

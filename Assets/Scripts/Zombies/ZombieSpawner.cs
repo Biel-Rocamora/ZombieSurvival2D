@@ -29,6 +29,11 @@ namespace ZombieSurvival.Zombies
             HasAuthority = value;
             foreach (var zombie in spawned) if (zombie != null) zombie.SetAuthority(value);
         }
+        public void Clear()
+        {
+            foreach (var zombie in spawned) if (zombie != null) { zombie.gameObject.SetActive(false); Destroy(zombie.gameObject); }
+            spawned.Clear(); nextPoint = 0; timer = 0.5f;
+        }
         private void Update()
         {
             spawned.RemoveAll(z => z == null);
