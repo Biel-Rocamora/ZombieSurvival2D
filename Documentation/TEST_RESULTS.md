@@ -36,3 +36,33 @@ importación, verificada por los ensamblados y registros producidos por el edito
 Un ejecutor temporal de editor realizó generación y validación y se retiró al terminar.
 La primera prueba física falló por usar CreateScene fuera de Play Mode; se corrigió y
 se repitieron los cinco casos, todos superados.
+## 2026-12-15 — Fase 3
+
+| Comprobación ejecutada en Unity 6000.7.0f1 | Resultado |
+|---|---|
+| Catálogo de siete armas según tabla y referencias de audio | Superada |
+| Munición no negativa, recarga parcial/temporizada y reserva máxima | Superada |
+| Cadencia, cargador vacío y bloqueo durante recarga | Superada |
+| Cambio conserva munición, cancela recarga y mantiene cadencia | Superada |
+| Escopeta: ocho perdigones, un cartucho y 120 de daño total | Superada |
+| Proyectil rápido: impacto único e ignorar tirador | Superada |
+| Pared fina bloquea incluso con cañón visual al otro lado | Superada |
+| Jugadores amigos no reciben daño por proyectil | Superada |
+| Alcance máximo y reutilización del pool | Superada |
+| Cuchillo: arco frontal, cooldown y un golpe por objetivo | Superada |
+| Cuchillo no atraviesa paredes | Superada |
+| Puerta de autoridad rechaza órdenes y detiene proyectiles | Superada; prueba local, no de red |
+| Escena WeaponsTest: arranque, lectores de entrada, disparo y recarga reales, cámara y límites | Superada |
+| Generador ejecutado dos veces, rutas/hashes idénticos | Superada |
+| Prefab Player, Bootstrap, MovementTest y GameSettings anteriores sin cambios | Superada mediante Git |
+| Compilación estática e importación/ejecución del editor abierto | Superada |
+| Percepción de audio/efectos y teclado/ratón por una persona | Pendiente |
+| Build Windows y sincronización host/client | No ejecutadas; fases posteriores |
+
+La primera pasada falló en el tiro de integración porque el ratón podía cambiar la orientación asumida por la prueba.
+Tras fijar esa orientación y usar el ángulo físico como dirección de simulación, se repitió la suite completa con éxito.
+Se conserva el fallo inicial como evidencia; no se oculta en el registro académico.
+La compilación estática emitió CS1701 por netstandard del conjunto de referencias de comprobación,
+como en la entrega anterior. Las APIs obsoletas detectadas inicialmente se sustituyeron antes de la ejecución final.
+La generación y pruebas se ejecutaron en el editor abierto porque el batch detectó el proyecto ya en uso.
+Informes: PHASE3_GENERATION_RESULTS.txt, PHASE3_TEST_RESULTS.txt y PHASE3_INITIAL_TEST_FAILURE.txt.

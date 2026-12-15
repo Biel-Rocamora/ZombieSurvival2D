@@ -23,3 +23,23 @@ El título de la ventana del editor identifica esta instalación como Unity 6.7 
 La versión exacta se conserva en ProjectSettings/ProjectVersion.txt.
 Las validaciones físicas utilizan Play Mode con escenas Physics2D locales; el menú automatiza
 entrada/salida de Play y conserva el flujo normal cuando se ejecuta estando ya en Play.
+
+## Fase 3 — 2026-12-15
+WeaponData contiene configuración compartida; WeaponState mantiene munición individual sin mutar el ScriptableObject.
+WeaponInventory ofrece tres ranuras (principal, secundaria y cuchillo). El jugador empieza con M1911 y cuchillo.
+Cambiar arma cancela la recarga sin transferir munición; la cadencia global no se reinicia al cambiar.
+El controlador acepta órdenes y dispone de una puerta de autoridad. En esta fase solo se ejecuta en modo local;
+la conexión con la autoridad host y la replicación se implementarán en la Fase 6. No equivale a networking ya implementado.
+Proyectiles visuales sin collider: barrido CircleCast en la PhysicsScene2D desde la posición previa, antes de mover el visual.
+El primer barrido empieza en el centro físico del jugador para impedir tiros a través de paredes con el cañón visual.
+Se omiten colliders del tirador y de jugadores. Los impactos se procesan una sola vez; el cuchillo deduplica por IDamageable
+y comprueba línea de visión para no golpear a través de paredes.
+Pool limitado de proyectiles (192) y anillo de impactos (24); se rechaza el disparo sin consumir munición si no hay capacidad
+para todos los perdigones. La escopeta usa ocho proyectiles y consume un cartucho.
+Dispersión con RNG local al controlador; el futuro host será responsable de resolver los disparos. Retroceso visual y pérdida
+temporal de precisión configurables. Cadencia y recarga avanzan por pasos de simulación.
+Se generan WAV originales diferenciados por arma, destello y marcas de impacto básicos, sujetos al acabado de la Fase 14.
+Las teclas F1-F7 y T pertenecen exclusivamente a WeaponRangeDiagnostics de la escena de prueba. No constituyen economía ni compras.
+Valores no definidos por el maestro: reserva inicial cinco cargadores, máxima diez, recarga 1,5 s (escopeta 2,8; francotirador 2,5),
+cuchillo 40 de daño, alcance 1,4 y 120 ataques/min. Todos configurables; precios son datos sin sistema de compra todavía.
+Fuente primaria de consulta: https://docs.unity3d.com/cn/6000.0/ScriptReference/PhysicsScene2D.CircleCast.html

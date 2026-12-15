@@ -1,0 +1,14 @@
+Log: Preserved existing scene: Assets/Generated/Scenes/Bootstrap.unity
+Log: Preserved existing scene: Assets/Generated/Scenes/MovementTest.unity
+Log: Preserved existing scene: Assets/Generated/Scenes/WeaponsTest.unity
+Log: Generated current phase foundation. Existing assets preserved.
+Log: Preserved existing scene: Assets/Generated/Scenes/Bootstrap.unity
+Log: Preserved existing scene: Assets/Generated/Scenes/MovementTest.unity
+Log: Preserved existing scene: Assets/Generated/Scenes/WeaponsTest.unity
+Log: Generated current phase foundation. Existing assets preserved.
+Log: Preserved existing scene: Assets/Generated/Scenes/Bootstrap.unity
+Log: Preserved existing scene: Assets/Generated/Scenes/MovementTest.unity
+Log: Preserved existing scene: Assets/Generated/Scenes/WeaponsTest.unity
+Log: Generated current phase foundation. Existing assets preserved.
+Log: Generator idempotence PASSED: generated paths and SHA256 hashes unchanged.
+GENERATION AND IDEMPOTENCE PASSED; Phase 3 Play checks scheduled.

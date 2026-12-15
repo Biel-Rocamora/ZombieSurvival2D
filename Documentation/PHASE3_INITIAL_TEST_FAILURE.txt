@@ -1,0 +1,16 @@
+Log: PASS: seven weapon data assets match master table and have audio
+Log: PASS: ammo bounds, partial reload, no early refill and reserve cap
+Log: PASS: cadence, empty magazine and reload rejects fire
+Log: PASS: switch cancels reload, preserves ammo and global cooldown
+Log: PASS: shotgun eight projectiles, one shell, 120 total damage
+Log: PASS: fast projectile hits once and ignores shooter
+Log: PASS: wall blocks bullet even when visual muzzle is beyond it
+Log: PASS: friendly players receive no bullet damage
+Log: PASS: range expiry and projectile pool reuse
+Log: PASS: melee hits front once per target and ignores rear/friendly
+Log: PASS: melee cannot reach through wall
+Log: PASS: authority gate rejects actions and cancels in-flight damage
+PHASE 3 VERIFICATION FAILED: System.InvalidOperationException: Live projectile integration
+  at ZombieSurvival.Editor.PhaseThreeValidation.SceneSmokeTest () [0x002b9] in C:\ZombieSurvival2D\ZombieSurvival2D\Assets\Editor\PhaseThreeValidation.cs:226 
+  at ZombieSurvival.Editor.PhaseThreeValidation.RunWithReport () [0x00072] in C:\ZombieSurvival2D\ZombieSurvival2D\Assets\Editor\PhaseThreeValidation.cs:58 
+Exception: InvalidOperationException: Live projectile integration

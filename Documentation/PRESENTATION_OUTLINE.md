@@ -15,3 +15,12 @@ el menú de generación y los dos registros de verificación. Cinco casos físic
 idempotencia superados en Unity. Demostración manual pendiente de controles y cámara.
 Explicar el error real de creación de escenas físicas fuera de Play Mode y su corrección.
 El juego completo todavía requiere las fases 3 a 16.
+
+## Demostración tras Fase 3
+1. Abrir WeaponsTest: M1911 y cuchillo iniciales.
+2. Mostrar recarga, munición, cambio de ranura y controles F1-F7 exclusivos de diagnóstico.
+3. Escopeta: ocho perdigones, un cartucho; daño visible en las dianas.
+4. Pared fina, límites de alcance y ataque cuerpo a cuerpo.
+5. Datos configurables, pool y separación de autoridad futura.
+6. Enseñar trece comprobaciones superadas, idempotencia y el fallo de integración corregido.
+7. Límites: dianas estáticas, modo local; zombis y red todavía pendientes de sus fases.

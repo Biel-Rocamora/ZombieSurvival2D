@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a5f765181effaf649ae5b79834db9e5c, type: 3}
+  m_Name: Shotgun
+  m_EditorClassIdentifier: Assembly-CSharp::ZombieSurvival.Weapons.WeaponData
+  displayName: Escopeta
+  slot: 0
+  damage: 15
+  magazineSize: 8
+  initialReserve: 40
+  maxReserve: 80
+  roundsPerMinute: 75
+  reloadSeconds: 2.8
+  pellets: 8
+  price: 2500
+  automatic: 0
+  projectileSpeed: 35
+  range: 12
+  spreadDegrees: 24
+  recoilDegrees: 5
+  meleeRange: 1.4
+  color: {r: 0.71999997, g: 1, b: 0.65, a: 1}
+  shotSound: {fileID: 8300000, guid: cc6460154f378ac4596fcb2927e4bf56, type: 3}
+  reloadSound: {fileID: 8300000, guid: c08bac83ba2b1184892f05cd57ea41c5, type: 3}

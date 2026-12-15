@@ -5,3 +5,11 @@
 
 2026-12-14: la validación física inicial falló al llamar SceneManager.CreateScene fuera de Play Mode. Unity exige Play Mode para escenas con física local. Solución: la comprobación de menú entra en Play Mode, ejecuta las pruebas en escenas físicas aisladas y sale automáticamente; no altera las físicas de la escena del usuario.
 2026-12-14: el editor abierto importó los scripts tras solicitar Refresh, aunque el control visual devolvió timeout. Una comprobación temporal de editor permitió ejecutar el generador y obtener evidencia en un archivo. No se interpreta el timeout de control visual como prueba de funcionalidad.
+
+2026-12-15: el batch de Unity abortó porque el proyecto está abierto en otra instancia; se usa el editor abierto para importar y verificar.
+2026-12-15: compilación estática detectó APIs FindFirstObjectByType y FindObjectsByType con orden obsoletas en 6000.7;
+sustituidas por FindAnyObjectByType y FindObjectsByType sin orden. Resultado: sin esas advertencias.
+2026-12-15: pasaron catálogo y once casos de armas, pero falló el primer tiro de la prueba de integración.
+La prueba asumía orientación inicial hacia arriba después de arrancar un lector de ratón real que ya podía haber rotado al jugador.
+Se fija explícitamente el ángulo de prueba antes del disparo. Además el combate usa posición/rotación de Rigidbody2D,
+en vez del Transform interpolado, como origen y dirección de simulación. Se repite la verificación completa.

@@ -5,3 +5,10 @@ Resultado fase 1: arquitectura y generador base escritos, configuración existen
 No se han solicitado cambios adicionales ni utilizado otros agentes.
 Resultado fase 2: código de movimiento/cámara, ampliación del generador, assets de configuración y validaciones de editor creados. Ver TEST_RESULTS.md para distinguir comprobaciones ejecutadas y pendientes.
 Verificación final: generación real e idempotencia superadas; cinco casos físicos superados en Unity. Pendientes las pruebas manuales de teclado/ratón, cámara y flujo Bootstrap.
+
+## 2026-12-15 — Continuación
+Prompt del usuario: «Continua».
+Interpretación contextual: avanzar a la siguiente fase del punto 33, la Fase 3 (armas), y detenerse antes de la Fase 4.
+Objetivo: siete armas configurables, munición, recarga, cambio, efectos básicos, proyectiles y cuchillo integrados con el jugador.
+Se conserva la documentación y los recursos de las fases anteriores. Resultado y evidencias se registran al terminar las comprobaciones.
+Resultado de «Continua»: Fase 3 implementada y generada; trece comprobaciones de armas/integración e idempotencia superadas en Unity. Sin avanzar a Fase 4.

@@ -22,3 +22,23 @@ PHASE2_GENERATION_RESULTS.txt y PHASE2_PHYSICS_RESULTS.txt.
 El ejecutor temporal fue retirado; las herramientas de menú permanecen disponibles.
 Quedan pruebas manuales de entrada, seguimiento de cámara y arranque desde Bootstrap.
 Se conservan los ajustes de paquetes y plantillas que Unity generó durante la importación; no añaden comportamiento de red a estas fases.
+
+## 2026-12-15 — Fase 3 en desarrollo
+Repositorio limpio al iniciar, con los commits de las fases 1 y 2.
+Creados WeaponData, WeaponState, WeaponInventory, WeaponController, WeaponProjectile, ProjectileWorld y WeaponEffects.
+Añadidos PlayerCombat, contrato IDamageable/DamageInfo, dianas estáticas e instrumentación del campo de tiro.
+El generador incorpora CombatPlayer y WeaponsTest sin modificar Player, Bootstrap ni MovementTest.
+Datos de las siete armas según tabla del maestro y cuchillo configurable. Sonidos originales sintetizados como WAV.
+Compilación estática superada; se corrigieron advertencias de APIs de búsqueda obsoletas para Unity 6000.7.
+Pruebas de Unity en curso; no se atribuyen resultados hasta leer la evidencia del editor.
+
+### Cierre verificable de Fase 3
+Unity generó ocho WeaponData (siete armas y cuchillo), dieciséis WAV, CombatPlayer, WeaponProjectile,
+PracticeTarget y WeaponsTest. Escenas anteriores, Player y GameSettings sin cambios frente a Git.
+Idempotencia superada: rutas y SHA256 sin cambios tras dos ejecuciones consecutivas.
+Tras corregir la orientación de la prueba de integración y usar el cuerpo físico para apuntar,
+pasaron trece comprobaciones, incluida escena real: bootstrap, ciclo de vida de lectores de entrada,
+proyectil, recarga y cámara con seguimiento y límites.
+Evidencia guardada en PHASE3_GENERATION_RESULTS.txt, PHASE3_TEST_RESULTS.txt y primer fallo conservado
+en PHASE3_INITIAL_TEST_FAILURE.txt. Ejecutor temporal retirado después de la verificación.
+La Fase 4 no se ha iniciado. No se presenta esta fase como multijugador ya implementado.

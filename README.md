@@ -1,51 +1,103 @@
 # Zombie Survival 2D Multiplayer
-Implementación incremental de las fases 1 y 2 del punto 33 de Documentation/MASTER_PROMPT.md.
-Unity instalado: **6000.7.0f1**. Proyecto URP 2D con Input System. No se ha implementado la fase 3.
+
+Implementación incremental de las **fases 1, 2 y 3** del punto 33 de Documentation/MASTER_PROMPT.md.
+Unity **6000.7.0f1**, URP 2D y Unity Input System. No se ha iniciado la Fase 4.
 
 ## Abrir y generar
-1. Abrir esta carpeta (la que contiene Assets, Packages y ProjectSettings) desde Unity Hub.
-2. Esperar la importación y comprobar la consola: no debe haber errores rojos.
+
+1. Abrir la carpeta que contiene Assets, Packages y ProjectSettings desde Unity Hub.
+2. Esperar la importación y comprobar que la consola no muestra errores rojos.
 3. Fuera de Play, ejecutar **Tools > Zombie Survival > Generate Complete Project**.
-4. Abrir **Assets/Generated/Scenes/Bootstrap.unity** y pulsar Play. Carga MovementTest.
-   También puede abrirse MovementTest directamente.
+4. Para armas, abrir **Assets/Generated/Scenes/WeaponsTest.unity** y pulsar Play.
+5. Para movimiento, abrir **Assets/Generated/Scenes/Bootstrap.unity** y pulsar Play: carga MovementTest.
 
-El menú conserva recursos existentes y sus GUID. Las escenas manuales se mantienen.
-Los archivos de prueba se generan bajo Assets/Generated: dos escenas, Player y Wall,
-material visual, material físico sin fricción, sprite original de 32 px y configuraciones.
-Bootstrap se registra en primer lugar cuando se añade por primera vez a Build Settings.
-El generador implementa solo los sistemas de las fases actuales; el nombre del menú es el requerido por el maestro.
+Los recursos ya están generados y versionados. El menú puede ejecutarse de nuevo: conserva
+los assets y GUID existentes. No sobrescribe cambios manuales importantes. Las escenas anteriores
+y el prefab Player de la Fase 2 se conservan; CombatPlayer es una variante con los componentes de combate.
+Si un recurso existente es incompatible, se informa del problema para revisarlo manualmente.
+WeaponsTest está registrada en Build Settings; Bootstrap conserva su función de prueba de movimiento.
 
-## Controles y comprobaciones manuales
+## Controles de movimiento
+
 | Acción | Control | Resultado esperado |
 |---|---|---|
-| Movimiento | WASD | Ocho direcciones, diagonal normalizada; 4,5 unidades/s al alcanzar velocidad |
+| Movimiento | WASD | Ocho direcciones, diagonal normalizada; 4,5 unidades/s |
 | Correr | Mantener Shift + WASD | 6,5 unidades/s |
-| Apuntar | Mover el ratón | Marcador blanco orientado al cursor |
+| Apuntar | Ratón | Orientación del jugador hacia el cursor |
 | Esquivar | Espacio mientras se mueve | 2 unidades en 0,25 s; cooldown 2 s desde el inicio |
-| Colisiones | Caminar/correr/esquivar hacia paredes | No atravesarlas, incluida pared fina a la derecha |
+| Colisiones | Caminar/correr/esquivar hacia paredes | No atravesarlas |
 | Detenerse | Soltar WASD | Desaceleración suave |
-| Cámara | Recorrer recinto | Seguimiento ortográfico suave; límites interiores 32 x 24 |
+| Cámara | Recorrer recinto | Seguimiento ortográfico suave con límites 32 x 24 |
 
-Pulsar Espacio estando quieto no inicia la esquiva. Mantenerlo no repite automáticamente.
-Probar también diagonales en esquinas, esquiva en paralelo a una pared y cambio de dirección durante la esquiva.
-La dirección de esquiva se fija al comenzar. No se implementan disparo ni combate.
-Probar la cámara en 16:9 y 4:3. Si la vista es mayor que el recinto, se centra en ese eje.
-Tras detener Play y volver a iniciarlo no deben duplicarse servicios.
+Espacio estando quieto no inicia la esquiva. Mantenerlo no la repite.
+Probar diagonales en esquinas y esquivar en paralelo a una pared.
+
+## Campo de tiro — Fase 3
+
+El jugador empieza con **M1911 y cuchillo**. Hay cuatro dianas de 500 HP, una pared fina,
+proyectiles visibles, destellos, impactos y sonidos originales sintetizados.
+
+| Acción | Control |
+|---|---|
+| Disparar | Clic izquierdo; mantener en MP5, AK-47 y M4A1 |
+| Recargar | R |
+| Ataque cuerpo a cuerpo | Clic derecho; alcance 1,4, arco frontal |
+| Seleccionar arma principal | 1 |
+| Seleccionar secundaria | 2 |
+| Seleccionar cuchillo | 3; clic izquierdo para atacar |
+| Probar M1911 / Desert Eagle / MP5 / Escopeta | F1 / F2 / F3 / F4 |
+| Probar AK-47 / M4A1 / Francotirador | F5 / F6 / F7 |
+| Reiniciar dianas | T |
+
+**F1-F7 y T son controles de diagnóstico exclusivos de WeaponsTest**, no compras ni controles de partida.
+Seleccionar repetidamente el mismo arma no rellena su cargador. Cambiar a otra arma de la misma ranura
+la sustituye para facilitar las pruebas. Reiniciar Play repone el inventario inicial.
+No hay arma principal hasta conceder una con F3-F7. Una ranura vacía no puede seleccionarse.
+
+| Arma | Daño por proyectil | Cargador | RPM | Precio configurado |
+|---|---:|---:|---:|---:|
+| M1911 | 25 | 12 | 300 | 0 |
+| Desert Eagle | 60 | 7 | 180 | 1500 |
+| MP5 | 20 | 30 | 800 | 2000 |
+| Escopeta | 15 x 8 | 8 | 75 | 2500 |
+| AK-47 | 35 | 30 | 600 | 3000 |
+| M4A1 | 30 | 30 | 750 | 3500 |
+| Francotirador | 120 | 5 | 50 | 5000 |
+
+Los precios son datos; la economía corresponde a la Fase 11.
+La recarga transfiere munición de reserva al terminar. Cambiar arma o usar el cuchillo la cancela.
+No hay munición negativa ni fuego amigo. Proyectiles y cuchillo comprueban paredes.
+Los datos configurables están en **Assets/Generated/Data/Weapons/**.
 
 ## Comprobaciones automáticas en Unity
+
 Fuera de Play:
-- **Tools > Zombie Survival > Validate Phase 2**: velocidades, diagonal, frenada, esquiva, cooldown, pared fina y triggers en escenas físicas aisladas. Entra y sale automáticamente de Play Mode; lanza una excepción si falla.
-- **Tools > Zombie Survival > Validate Generator Idempotence**: genera dos veces y compara rutas y SHA256 de los recursos. Debe conservar contenido y GUID.
 
-Estas comprobaciones no sustituyen la prueba manual de entrada real y cámara.
-Los resultados realmente ejecutados y las limitaciones están en Documentation/TEST_RESULTS.md.
+- **Tools > Zombie Survival > Validate Phase 2**: movimiento, esquiva, colisiones y rotación en escenas físicas aisladas.
+- **Tools > Zombie Survival > Validate Phase 3**: catálogo, munición, cadencia, recarga, cambio,
+  escopeta, impactos, paredes, fuego amigo, rango, reutilización de proyectiles y cuchillo.
+  También carga WeaponsTest para probar arranque, disparo, recarga y límites de cámara.
+- **Tools > Zombie Survival > Validate Generator Idempotence**: dos generaciones con comparación de rutas y SHA256.
 
-## Organización
-- Assets/Scripts/Core: servicios, estados, bootstrap, carga asíncrona y configuración general.
-- Assets/Scripts/Player: controlador físico, entrada local, cámara y configuración de movimiento.
+Las validaciones de las fases entran y salen automáticamente de Play Mode cuando se lanzan fuera de Play.
+Validate Phase 3 carga WeaponsTest durante su ejecución; ejecutarla fuera de Play para conservar
+la escena del editor al terminar. Evitar iniciarla durante una sesión manual de juego que se quiera conservar.
+Su informe está en Temp/phase3-results.txt y las evidencias de esta entrega en Documentation/.
+
+Pruebas manuales recomendadas: apuntar mientras se camina, vaciar y recargar cada arma, escuchar sus sonidos,
+comprobar retroceso/dispersión, disparar junto a paredes y atacar dianas con el cuchillo.
+Probar también la cámara en 16:9 y 4:3. Estas comprobaciones perceptivas no se presentan como ya realizadas.
+
+## Organización y alcance
+
+- Assets/Scripts/Core: bootstrap, servicios, estados, carga asíncrona y configuración general.
+- Assets/Scripts/Player: movimiento, entrada, cámara y órdenes locales de combate.
+- Assets/Scripts/Weapons: datos, estado por arma, inventario, disparos, proyectiles, efectos y dianas.
 - Assets/Editor: generación y validación.
-- Documentation: herramientas de IA, prompts, diario, decisiones, incidencias, pruebas y exposición.
+- Assets/Generated: recursos producidos por el generador y versionados con sus .meta.
+- Documentation: registro académico y evidencia real de las pruebas.
 
-La entrada local está separada de la simulación para facilitar la futura autoridad host-client.
-El jugador actual es una prueba de un solo usuario. Multijugador, armas, zombis y generación procedural
-se implementarán en sus fases; no están verificados ni disponibles todavía.
+La configuración compartida no contiene munición mutable. El combate expone órdenes y una puerta
+de autoridad para integrarse con el host en la Fase 6; el funcionamiento actual es local.
+Las dianas son instrumentos de prueba estáticos. Zombis, mapas procedurales, networking, compras
+y reglas competitivas se implementarán en sus fases correspondientes.
