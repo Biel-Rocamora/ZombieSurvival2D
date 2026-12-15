@@ -9,13 +9,15 @@ namespace ZombieSurvival.Networking
         public bool sprint, dodge, fire, reload, melee;
         public int slot = -1;
     }
-    [Serializable] public sealed class MapHandshake { public int protocol = 3, seed, width, height; public string checksum, session; }
+    [Serializable] public sealed class MapHandshake { public int protocol = 4, seed, width, height; public string checksum, session; }
     [Serializable] public sealed class MapChunk { public int index, total; public string session, data; }
     [Serializable] public sealed class PlayerSnapshot
     {
         public ulong id;
         public int number, health, ammo, reserve, slot, kills, coins;
         public string name, sessionId;
+        public string primary, secondary;
+        public ZombieSurvival.Player.UpgradeLevels upgrades;
         public Vector2 position;
         public float angle, reload, respawn;
         public bool ready;

@@ -1,0 +1,6 @@
+PASS: generated resource catalog, seven master prices and preserved GUID on repeated generation
+PASS: insufficient/negative funds, unknown product, wrong authority/state/round/range/death, duplicates, replay and replacement consent; exact weapon debits
+PASS: all fifteen upgrade levels and costs, level cap, real movement 5.85 units/s, resistance, faster reload, healing/reserve caps and unchanged magazine
+PASS: projectile damage upgraded to 34 and captured at launch, immutable base damage; respawn preserves upgrades/weapon/wallet with 100 HP; replica clears previous-round weapon
+PASS: split-screen shop ownership, input suppression, marker positions, separate wallets and round reset
+PHASE 11 RULES PASSED

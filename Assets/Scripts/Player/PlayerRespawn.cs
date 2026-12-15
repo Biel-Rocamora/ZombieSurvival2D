@@ -27,7 +27,7 @@ namespace ZombieSurvival.Player
             var enemies = UnityEngine.Object.FindObjectsByType<ZombieHealth>().Where(z => !z.IsDead && z.gameObject.scene == gameObject.scene).ToArray();
             var position = candidates.OrderByDescending(p => enemies.Length == 0 ? 1000 : enemies.Min(z => Vector2.Distance(z.transform.position, p))).First();
             var body = GetComponent<Rigidbody2D>(); body.position = position; body.linearVelocity = Vector2.zero;
-            health.SetAuthority(true); health.ResetHealth(); health.Protect(2);
+            health.SetAuthority(true); health.ResetHealth(true); health.Protect(2);
             GetComponent<ZombieSurvival.Weapons.WeaponInventory>()?.EnsureRespawnAmmo(); restored?.Invoke();
         }
     }

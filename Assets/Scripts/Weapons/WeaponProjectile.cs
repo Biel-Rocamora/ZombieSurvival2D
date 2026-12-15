@@ -16,6 +16,7 @@ namespace ZombieSurvival.Weapons
         private Vector2 position;
         private float remaining;
         private bool cosmetic;
+        private int damage;
         public bool InFlight { get; private set; }
         public Vector2 Direction => direction;
 
@@ -25,6 +26,7 @@ namespace ZombieSurvival.Weapons
             cosmetic = visualOnly;
             instigator = shooter;
             weapon = data;
+            damage = Mathf.Max(1, Mathf.RoundToInt(data.damage * (shooter != null ? shooter.GetComponent<PlayerUpgrades>()?.DamageMultiplier ?? 1 : 1)));
             direction = heading.normalized;
             position = origin;
             remaining = Mathf.Max(0.1f, data.range);
@@ -47,7 +49,7 @@ namespace ZombieSurvival.Weapons
             {
                 if (Ignore(hit.collider, instigator)) continue;
                 if (!cosmetic) hit.collider.GetComponentInParent<IDamageable>()?.ReceiveDamage(
-                    new DamageInfo(instigator, Mathf.Max(1, weapon.damage), hit.point, direction, true));
+                    new DamageInfo(instigator, damage, hit.point, direction, true));
                 world.Impact(hit.point);
                 Finish();
                 return;

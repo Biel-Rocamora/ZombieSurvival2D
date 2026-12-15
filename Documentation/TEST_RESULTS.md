@@ -157,3 +157,29 @@ En los logs inspeccionados de la ejecución completa no se observaron excepcione
 Evidencias: PHASE10_RULES_TEST_RESULTS.txt, PHASE10_NETWORK_TEST_RESULTS.txt, PHASE10_ZOMBIE_REGRESSION_RESULTS.txt y PHASE10_VICTORY_REGRESSION_RESULTS.txt. Los cuatro informes individuales de la prueba de oleadas se guardan en Phase10Evidence/.
 En la prueba de red de oleadas, el host inmoviliza y elimina enemigos de la primera oleada sin sumar bajas para aislar la transición y la espera. La prueba competitiva separada usa los blancos acelerados de Fase 9; las reglas de oleadas se desactivan en ese fixture. El límite de 25 se alcanzó en la prueba de prefabs, no en la de red (máximo observado: 2).
 Se inspeccionaron los logs de la prueba de oleadas: no se observaron excepciones ni errores del juego. Continúan las advertencias de análisis de estáticos ya documentadas.
+
+## Fase 11 - 2026-12-15
+
+| Comprobación ejecutada | Resultado |
+|---|---|
+| Compilación Unity 6000.7.0f1, generación repetida de catálogo y builds Windows | Superada; GUID del catálogo conservado |
+| Precios de las siete armas, quince niveles de mejora y débitos exactos | Superada |
+| Rechazo de fondos insuficientes, importes negativos, producto desconocido, autoridad/estado/ronda/alcance/vida inválidos | Superada |
+| Propiedad, ranuras, confirmación de sustitución, nivel máximo, solicitudes duplicadas/antiguas | Superada |
+| Velocidad 5.85 unidades/s, resistencia al daño, recarga al 70 %, daño de proyectil 34 conservado desde el lanzamiento | Superada con componentes y física 2D reales |
+| Límites de salud y munición, cargador intacto al comprar reserva, rechazo con salud/reserva llenas y cuchillo | Superada |
+| Reaparición conserva mejoras, arma, dinero y bajas; 100 HP y máximo mejorado de 200 | Superada |
+| La réplica retira armas de la ronda anterior | Superada |
+| Tienda por jugador local, supresión de movimiento durante compra, monederos separados, marcadores y reinicio | Superada con mando virtual y API de apertura de tienda |
+| Cuatro procesos Windows: tres compradores remotos, MP5, cinco mejoras, munición y botiquín | Superada; saldo final 12950, salud 120 y reserva 300 en cada cliente |
+| Precio/propietario falsificados, producto desconocido y repetición en red | Rechazados o ignorados como corresponde; monedero del host permanece en 500 |
+| Regresión de armas | 14 comprobaciones superadas |
+| Regresión de zombis | 9 comprobaciones superadas |
+| Regresión de victoria/revancha en cuatro procesos | Dos rondas de 30 bajas superadas |
+| E/Y, navegación y compras con mandos físicos y varios ordenadores físicos | Pendiente de comprobación manual |
+| Balance de precios, diseño final del panel y accesibilidad | Fases posteriores |
+
+Evidencias: PHASE11_RULES_TEST_RESULTS.txt, PHASE11_NETWORK_TEST_RESULTS.txt, PHASE11_COMBAT_REGRESSION_RESULTS.txt, PHASE11_ZOMBIE_REGRESSION_RESULTS.txt y PHASE11_VICTORY_REGRESSION_RESULTS.txt. Informes individuales en Phase11Evidence/.
+El fixture de red se activa solo con --zs-shop 1: el host coloca a los compradores junto a la tienda, les concede 20000 monedas mediante una baja de prueba y les aplica 50 de daño. Desde las 20500 monedas compran productos por 7550; no se presenta esa financiación artificial como economía normal. Se comprueba tanto el snapshot como los componentes de equipo, salud y mejoras reconstruidos en cliente.
+La regresión competitiva conserva sus blancos acelerados de 1 HP y el fixture de oleadas desactivado; no mide balance o duración de una partida normal.
+Los logs inspeccionados de la prueba de compras no muestran errores o excepciones del juego. Continúan las advertencias de análisis de estáticos ya documentadas.

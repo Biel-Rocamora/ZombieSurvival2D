@@ -25,6 +25,7 @@ namespace ZombieSurvival.Player
         private void ReadControls(bool requireFocus)
         {
             if (motor == null) return;
+            if (GetComponent<ZombieSurvival.UI.PlayerShopUI>()?.IsOpen == true) { motor.SetMovementInput(Vector2.zero, false); return; }
             if ((requireFocus && !Application.isFocused) || !DeviceAvailable || !health.IsAlive) { motor.SetMovementInput(Vector2.zero, false); return; }
             Vector2 move; bool sprint, dodge, fire, melee, reload;
             var inventory = combat.Inventory;

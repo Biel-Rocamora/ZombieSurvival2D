@@ -1,7 +1,7 @@
 # Zombie Survival 2D Multiplayer
 
-Implementación incremental de las **fases 1 a 10** del punto 33 de Documentation/MASTER_PROMPT.md.
-Unity **6000.7.0f1**, URP 2D y Unity Input System. La siguiente fase es la Fase 11: economía, tiendas y mejoras.
+Implementación incremental de las **fases 1 a 11** del punto 33 de Documentation/MASTER_PROMPT.md.
+Unity **6000.7.0f1**, URP 2D y Unity Input System. La siguiente fase es la Fase 12: mapas y ambientaciones.
 
 ## Abrir y generar
 
@@ -178,6 +178,18 @@ NetworkTest y LocalTest generan oleadas: 8 enemigos al inicio y cuatro más por 
 La salud crece linealmente un 8 % de la salud base por nivel. Hay un máximo de 25 zombis vivos y diez segundos de descanso tras eliminar toda la oleada.
 Corredores desde la 3, tanques/5, tóxicos/6, explosivos/7, mezclas/8 y jefe/10 (y cada diez).
 El HUD muestra oleada, pendientes, vivos y cuenta atrás. El host controla la progresión en LAN; cada cámara local muestra el mismo estado.
-Las oleadas se detienen al ganar y comienzan de nuevo en 1 al repetir partida. Las tiendas durante el descanso llegarán en Fase 11.
+Las oleadas se detienen al ganar y comienzan de nuevo en 1 al repetir partida. Las tiendas ya permiten comprar durante el descanso (Fase 11).
 Pruebas: Tools > Zombie Survival > Validate Phase 10 Rules / Validate Phase 10 Network (four processes).
 Las escenas de diagnóstico anteriores mantienen sus pruebas individuales; las oleadas se prueban en NetworkTest y LocalTest.
+
+## Fase 11: economía, tiendas y mejoras
+Acércate al marcador naranja y pulsa E (teclado) o Y (mando). La partida continúa y puedes recibir daño mientras compras.
+Teclado: botones del panel y E/Esc para cerrar. Mando: cruceta arriba/abajo, A comprar, B/Y cerrar y LB confirmar reemplazo de arma. Cada jugador local usa su propio dispositivo; el ratón no compra en paneles de mando.
+El HUD muestra monedas y salud actual/máxima. El catálogo incluye precios, daño, cadencia, cargador y reserva.
+Una principal, una secundaria y cuchillo. Sustituir un arma requiere activar la confirmación; no hay reembolso.
+Munición: 250 monedas por reserva completa del arma equipada, sin rellenar el cargador. Botiquín: 300 por 50 HP con límite de salud máxima.
+Mejoras de salud, velocidad, daño, recarga y resistencia: tres niveles a 1000/2500/5000 monedas.
+Armas, monedas, bajas y mejoras se conservan al reaparecer; se vuelve con 100 HP y protección de dos segundos. Una partida nueva restablece equipo, mejoras y 500 monedas.
+El host valida cada transacción, ignora precio/propietario declarados por el cliente y rechaza solicitudes duplicadas o de rondas anteriores. Todos deben usar el mismo build (protocolo 4).
+Validaciones: Tools > Zombie Survival > Validate Phase 11 Rules / Validate Phase 11 Network (four processes).
+El catálogo generado es editable en Assets/Generated/Resources/ShopCatalog.asset; Generate Complete Project conserva el asset y su GUID al repetirse.

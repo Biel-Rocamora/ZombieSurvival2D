@@ -35,6 +35,7 @@ namespace ZombieSurvival.Editor
                 RegisterScenes();
                 ValidateReferences(sprite, material, wall, player);
                 WeaponProjectGenerator.Generate(player, wall, sprite, material, settings);
+                EconomyProjectGenerator.Generate(sprite);
                 SurvivalProjectGenerator.Generate(wall, sprite, material, settings);
                 ProceduralProjectGenerator.Generate(sprite, material, settings);
                 NetworkProjectGenerator.Generate(sprite, material, settings);

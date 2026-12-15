@@ -24,3 +24,6 @@ Fase 8: Unity Input System con tres mandos virtuales creados y retirados por la 
 
 2026-12-15 - Fase 10: Codex, Unity 6000.7.0f1, Play Mode, física 2D aislada y BuildPipeline Windows. El controlador de escritorio de Node devolvió «Managed execution requires a usable CODEX_CLI_PATH»; se utilizó el controlador de Unity ya disponible para importar y ejecutar las herramientas. Pruebas de reglas y prefabs superadas; el informe de red se incorpora al terminar.
 Verificación final Fase 10: dos builds Windows, tres grupos de reglas/integración, prueba de oleadas con cuatro procesos, nueve comprobaciones de zombis y dos rondas competitivas de regresión superadas.
+
+2026-12-15 - Fase 11: Codex, Unity 6000.7.0f1, generación idempotente, Play Mode, Input System con un mando virtual, física 2D aislada y BuildPipeline Windows. Catálogo, transacciones y efectos comprobados en pruebas reales; resultados de red y regresión se añaden al completar sus ejecuciones.
+Verificación final Fase 11: catálogo idempotente, cinco grupos de reglas/efectos/local, cuatro procesos de compras, regresiones de armas/zombis y dos rondas de victoria superadas. Ejecutable Windows actualizado con catálogo incluido.

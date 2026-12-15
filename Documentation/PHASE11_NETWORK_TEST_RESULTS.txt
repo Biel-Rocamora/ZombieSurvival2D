@@ -1,0 +1,142 @@
+host: {
+    "success": true,
+    "detail": "Three remote buyers; owner derived from sender, exact catalog prices, replicated purchases and no host-wallet changes",
+    "role": "host",
+    "checksum": "5d96a7e46b98357abbd825690a2bce7bf8cb3b114edca1285566be4e0cb0027b",
+    "state": {
+        "id": 0,
+        "number": 1,
+        "health": 100,
+        "ammo": 12,
+        "reserve": 60,
+        "slot": 1,
+        "kills": 0,
+        "coins": 500,
+        "name": "Shop host",
+        "sessionId": "0a686508fe524189a66f6e6e6a4871de/0",
+        "primary": "",
+        "secondary": "M1911",
+        "upgrades": {
+            "health": 0,
+            "speed": 0,
+            "damage": 0,
+            "reload": 0,
+            "resistance": 0
+        },
+        "position": {
+            "x": -28.5,
+            "y": -28.5
+        },
+        "angle": 0.0,
+        "reload": 0.0,
+        "respawn": 0.0,
+        "ready": true
+    }
+}
+client1: {
+    "success": true,
+    "detail": "Weapon, five upgrades, reserve refill and medkit replicated; unknown product and replay rejected; forged price/owner ignored",
+    "role": "client1",
+    "checksum": "5d96a7e46b98357abbd825690a2bce7bf8cb3b114edca1285566be4e0cb0027b",
+    "state": {
+        "id": 3,
+        "number": 4,
+        "health": 120,
+        "ammo": 30,
+        "reserve": 300,
+        "slot": 0,
+        "kills": 1,
+        "coins": 12950,
+        "name": "Shop client1",
+        "sessionId": "0a686508fe524189a66f6e6e6a4871de/3",
+        "primary": "MP5",
+        "secondary": "M1911",
+        "upgrades": {
+            "health": 1,
+            "speed": 1,
+            "damage": 1,
+            "reload": 1,
+            "resistance": 1
+        },
+        "position": {
+            "x": -25.699405670166016,
+            "y": -26.5
+        },
+        "angle": 0.0,
+        "reload": 0.0,
+        "respawn": 0.0,
+        "ready": true
+    }
+}
+client2: {
+    "success": true,
+    "detail": "Weapon, five upgrades, reserve refill and medkit replicated; unknown product and replay rejected; forged price/owner ignored",
+    "role": "client2",
+    "checksum": "5d96a7e46b98357abbd825690a2bce7bf8cb3b114edca1285566be4e0cb0027b",
+    "state": {
+        "id": 1,
+        "number": 2,
+        "health": 120,
+        "ammo": 30,
+        "reserve": 300,
+        "slot": 0,
+        "kills": 1,
+        "coins": 12950,
+        "name": "Shop client2",
+        "sessionId": "0a686508fe524189a66f6e6e6a4871de/1",
+        "primary": "MP5",
+        "secondary": "M1911",
+        "upgrades": {
+            "health": 1,
+            "speed": 1,
+            "damage": 1,
+            "reload": 1,
+            "resistance": 1
+        },
+        "position": {
+            "x": -27.089284896850586,
+            "y": -26.5
+        },
+        "angle": 0.0,
+        "reload": 0.0,
+        "respawn": 0.0,
+        "ready": true
+    }
+}
+client3: {
+    "success": true,
+    "detail": "Weapon, five upgrades, reserve refill and medkit replicated; unknown product and replay rejected; forged price/owner ignored",
+    "role": "client3",
+    "checksum": "5d96a7e46b98357abbd825690a2bce7bf8cb3b114edca1285566be4e0cb0027b",
+    "state": {
+        "id": 2,
+        "number": 3,
+        "health": 120,
+        "ammo": 30,
+        "reserve": 300,
+        "slot": 0,
+        "kills": 1,
+        "coins": 12950,
+        "name": "Shop client3",
+        "sessionId": "0a686508fe524189a66f6e6e6a4871de/2",
+        "primary": "MP5",
+        "secondary": "M1911",
+        "upgrades": {
+            "health": 1,
+            "speed": 1,
+            "damage": 1,
+            "reload": 1,
+            "resistance": 1
+        },
+        "position": {
+            "x": -26.394367218017578,
+            "y": -26.5
+        },
+        "angle": 0.0,
+        "reload": 0.0,
+        "respawn": 0.0,
+        "ready": true
+    }
+}
+PHASE 11 NETWORK PASSED - three remote buyers, four Windows processes, exact costs, weapon/upgrades/ammo/health replication and rejected replay/forgery
+Evidence folder: C:\ZombieSurvival2D\ZombieSurvival2D\Temp\ShopValidation-ff65a9339ee34d048c7dab76c38f1aba

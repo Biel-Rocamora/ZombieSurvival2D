@@ -70,7 +70,7 @@ namespace ZombieSurvival.Player
                 dodgeRemaining = allowed < distance ? 0 : Mathf.Max(0, dodgeRemaining - stepTime);
                 return;
             }
-            var target = movement * (running ? settings.runSpeed : settings.walkSpeed);
+            var target = movement * (running ? settings.runSpeed : settings.walkSpeed) * (GetComponent<PlayerUpgrades>()?.SpeedMultiplier ?? 1);
             var rate = movement.sqrMagnitude > 0 ? settings.acceleration : settings.deceleration;
             body.linearVelocity = Vector2.MoveTowards(body.linearVelocity, target, rate * deltaTime);
         }

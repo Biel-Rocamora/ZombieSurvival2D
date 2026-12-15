@@ -28,7 +28,7 @@ namespace ZombieSurvival.UI
             var pixels = view.pixelRect; var area = new Rect(pixels.x, Screen.height - pixels.yMax, pixels.width, pixels.height);
             var old = GUI.color; GUI.color = PlayerPalette.ForNumber(self.Number);
             GUI.Box(new Rect(area.x + 6, area.y + 6, area.width - 12, 48), "J" + self.Number + " " + self.DisplayName);
-            GUI.Label(new Rect(area.x + 12, area.y + 28, area.width - 20, 25), "HP " + self.ViewHealth + " | Mun " + self.ViewAmmo + "/" + self.ViewReserve + " | Bajas " + self.ViewKills);
+            GUI.Label(new Rect(area.x + 12, area.y + 28, area.width - 20, 25), "HP " + self.ViewHealth + "/" + self.ViewMaxHealth + " | Mun " + self.ViewAmmo + "/" + self.ViewReserve + " | Bajas " + self.ViewKills + " | $ " + self.ViewCoins);
             GUI.color = old;
             if (self.ViewHealth <= 0) GUI.Box(new Rect(area.center.x - 110, area.center.y - 20, 220, 40), "Reaparicion: " + Mathf.CeilToInt(self.RespawnRemaining) + "s");
             if (!ShowIndicators) return;

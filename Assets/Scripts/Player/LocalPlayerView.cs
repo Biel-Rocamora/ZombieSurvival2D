@@ -9,6 +9,8 @@ namespace ZombieSurvival.Player
         public string DisplayName => "Jugador " + Number;
         public Transform ViewTransform => transform;
         public int ViewHealth => GetComponent<PlayerHealth>().Health;
+        public int ViewMaxHealth => GetComponent<PlayerHealth>().MaxHealth;
+        public int ViewCoins => GetComponent<PlayerRewards>().Coins;
         public int ViewAmmo => GetComponent<WeaponInventory>().Current?.Magazine ?? 0;
         public int ViewReserve => GetComponent<WeaponInventory>().Current?.Reserve ?? 0;
         public int ViewKills => GetComponent<PlayerRewards>().Kills;

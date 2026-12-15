@@ -32,6 +32,9 @@ namespace ZombieSurvival.Player
         private ZombieSurvival.Gameplay.CompetitiveMatch match;
         private Gamepad[] activeDevices;
         private ZombieSurvival.Gameplay.WaveDirector waves;
+        private ZombieSurvival.Gameplay.ShopCatalog shopCatalog;
+        private ZombieSurvival.Gameplay.ShopService shop;
+        private int purchaseSequence;
         public ZombieSurvival.Gameplay.WaveSnapshot Wave => waves.Snapshot();
         public ZombieSurvival.Gameplay.MatchResult Result => match?.Result;
         public void Configure(MapSettings config, TilemapBuilder builder, ZombieNavigation nav, ZombieSpawner source,
@@ -41,6 +44,7 @@ namespace ZombieSurvival.Player
         {
             spawner.SetAuthority(false); projectiles.SetAuthority(false); match = new ZombieSurvival.Gameplay.CompetitiveMatch(() => Time.timeAsDouble);
             waves = new ZombieSurvival.Gameplay.WaveDirector((type, scale) => spawner.TrySpawnNext(type, scale), () => spawner.ActiveCount);
+            shopCatalog = Resources.Load<ZombieSurvival.Gameplay.ShopCatalog>("ShopCatalog"); shop = new ZombieSurvival.Gameplay.ShopService(shopCatalog);
             match.Finished += _ =>
             {
                 match.Result.mapChecksum = Map.Checksum();
@@ -58,6 +62,7 @@ namespace ZombieSurvival.Player
             { message = "Se necesitan " + required + " mandos diferentes conectados."; return false; }
             StopLocal(); Map = MapLayoutGenerator.Generate(MapSeedManager.NewSeed(), settings.width, settings.height); tilemaps.Build(Map);
             activeDevices = devices;
+            ShopMarkers.Build(transform, Map, shopCatalog);
             var grid = new NavigationGrid(Map.width, Map.height, new Vector2(-Map.width / 2f, -Map.height / 2f));
             for (var y = 0; y < Map.height; y++) for (var x = 0; x < Map.width; x++) grid.Set(x, y, Map.Open(x, y));
             navigation.UseGrid(grid); projectiles.SetAuthority(true);
@@ -66,6 +71,7 @@ namespace ZombieSurvival.Player
             for (var i = 0; i < count; i++)
             {
                 var actor = Instantiate(playerPrefab); actor.name = "Local Player " + (i + 1);
+                actor.AddComponent<PlayerUpgrades>();
                 actor.GetComponent<PlayerInputReader>().enabled = false; actor.GetComponent<PlayerCombat>().enabled = false;
                 actor.GetComponent<Rigidbody2D>().position = new SpawnPointManager(Map).PlayerPosition(i);
                 actor.GetComponent<WeaponController>().BindWorld(projectiles);
@@ -80,6 +86,12 @@ namespace ZombieSurvival.Player
                 obj.GetComponent<PlayerDirectionIndicator>().Configure(info, () => players.Cast<IPlayerViewTarget>());
                 var keyboard = UseKeyboardForFirst && i == 0;
                 actor.AddComponent<LocalPlayerInput>().Configure(camera, keyboard ? null : devices[i - (UseKeyboardForFirst ? 1 : 0)], keyboard); cameras.Add(camera);
+                var store = actor.AddComponent<PlayerShopUI>();
+                store.Configure(camera, shopCatalog, () => Running && Result == null, () => actor.GetComponent<PlayerHealth>().IsAlive,
+                    () => new SpawnPointManager(Map).ShopPositions(), () => actor.GetComponent<PlayerRewards>().Coins, () => actor.GetComponent<PlayerUpgrades>().Levels,
+                    (product, replace) => store.Feedback = shop.Buy(actor, new ZombieSurvival.Gameplay.PurchaseRequest { sequence = ++purchaseSequence, round = 1, product = product, replace = replace },
+                        1, Running && Result == null, true, new SpawnPointManager(Map).ShopPositions()).message,
+                    keyboard ? null : devices[i - (UseKeyboardForFirst ? 1 : 0)], keyboard);
                 actor.AddComponent<PlayerRespawn>().Configure(() => match.Phase == ZombieSurvival.Gameplay.MatchPhase.Playing,
                     () => Array.ConvertAll(Map.playerSpawns, cell => Map.World(cell)), () =>
                     {
@@ -97,6 +109,7 @@ namespace ZombieSurvival.Player
         {
             match?.Clear();
             waves?.Reset();
+            shop?.Reset();
             spawner.Clear(); spawner.SetAuthority(false); projectiles.SetAuthority(false);
             foreach (var actor in players) if (actor != null) { actor.gameObject.SetActive(false); Destroy(actor.gameObject); }
             players.Clear();

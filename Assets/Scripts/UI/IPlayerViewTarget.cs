@@ -7,6 +7,8 @@ namespace ZombieSurvival.UI
         int Number { get; }
         string DisplayName { get; }
         int ViewHealth { get; }
+        int ViewMaxHealth { get; }
+        int ViewCoins { get; }
         int ViewAmmo { get; }
         int ViewReserve { get; }
         int ViewKills { get; }

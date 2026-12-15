@@ -54,7 +54,7 @@ namespace ZombieSurvival.Weapons
         }
         public bool TryReload()
         {
-            if (!HasAuthority || inventory.Current == null || !inventory.Current.BeginReload()) return false;
+            if (!HasAuthority || inventory.Current == null || !inventory.Current.BeginReload(GetComponent<ZombieSurvival.Player.PlayerUpgrades>()?.ReloadMultiplier ?? 1)) return false;
             if (effects != null) effects.Reload(inventory.Current.Data);
             return true;
         }
@@ -117,7 +117,7 @@ namespace ZombieSurvival.Weapons
                 }
                 if (blocked) continue;
                 damaged.Add(target);
-                target.ReceiveDamage(new DamageInfo(gameObject, Mathf.Max(1, data.damage), point, direction.normalized));
+                target.ReceiveDamage(new DamageInfo(gameObject, Mathf.Max(1, Mathf.RoundToInt(data.damage * (GetComponent<ZombieSurvival.Player.PlayerUpgrades>()?.DamageMultiplier ?? 1))), point, direction.normalized));
                 projectileWorld.Impact(point);
             }
             if (effects != null) effects.Shot(data);

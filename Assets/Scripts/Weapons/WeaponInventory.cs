@@ -12,6 +12,18 @@ namespace ZombieSurvival.Weapons
         public WeaponSlot SelectedSlot { get; private set; } = WeaponSlot.Secondary;
         public WeaponState Current => slots[(int)SelectedSlot];
         public WeaponState Knife => slots[(int)WeaponSlot.Knife];
+        public WeaponState At(WeaponSlot slot) => slots[(int)slot];
+        public void ApplyReplica(string primary, string secondary, ZombieSurvival.Gameplay.ShopCatalog catalog)
+        {
+            if (catalog == null) return;
+            var ids = new[] { primary, secondary }; var changed = false;
+            for (var i = 0; i < ids.Length; i++)
+            {
+                var data = catalog.Weapon(ids[i]); if (slots[i]?.Data == data) continue;
+                slots[i] = data != null ? new WeaponState(data) : null; changed = true;
+            }
+            if (changed) Changed?.Invoke();
+        }
         public event Action Changed;
 
         public void Configure(WeaponData primary, WeaponData secondary, WeaponData melee)

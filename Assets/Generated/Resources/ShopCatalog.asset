@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9b85c24af4c106f44b8afdf0d9a706a7, type: 3}
+  m_Name: ShopCatalog
+  m_EditorClassIdentifier: Assembly-CSharp::ZombieSurvival.Gameplay.ShopCatalog
+  weapons:
+  - {fileID: 11400000, guid: af423953acc99254687672e5345f35d6, type: 2}
+  - {fileID: 11400000, guid: 84ddaea0680eaf34ba077491f4894dea, type: 2}
+  - {fileID: 11400000, guid: 51c1e51e769d6e2439ece95b9a8c8eb5, type: 2}
+  - {fileID: 11400000, guid: 8f9b8c33a50570e46ab32b2774d7374e, type: 2}
+  - {fileID: 11400000, guid: 82221a18793ad644a81249de736456ea, type: 2}
+  - {fileID: 11400000, guid: 2a97514e58aacb1438c93079d02fcdfb, type: 2}
+  - {fileID: 11400000, guid: ab599fbf97af07840874ca2eeb7b9e1e, type: 2}
+  marker: {fileID: -5986989983176976689, guid: f55b6fb5e9ef67148baf2d153cb6e00b, type: 3}
+  ammoPrice: 250
+  medkitPrice: 300

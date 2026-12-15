@@ -16,6 +16,9 @@ namespace ZombieSurvival.Player
         public bool IsProtected => protection > 0;
         public void Protect(float seconds) => protection = Mathf.Max(0, seconds);
         public int Health { get; private set; }
+        public int MaxHealth => GetComponent<PlayerUpgrades>()?.MaxHealth ?? maxHealth;
+        public void ApplyReplica(int value) { if (!HasAuthority) Health = Mathf.Clamp(value, 0, MaxHealth); }
+        public int Heal(int amount) { if (!HasAuthority || !IsAlive || amount <= 0) return 0; var added = Mathf.Min(amount, Mathf.Max(0, MaxHealth - Health)); Health += added; return added; }
         public bool IsAlive => Health > 0;
         public bool IsPlayer => true;
         public bool HasAuthority { get; private set; } = true;
@@ -34,7 +37,8 @@ namespace ZombieSurvival.Player
         {
             if (!HasAuthority || !IsAlive || IsProtected || damage.Amount <= 0) return;
             if (damage.Instigator != null && damage.Instigator.GetComponentInParent<PlayerHealth>() != null) return;
-            Health = Mathf.Max(0, Health - damage.Amount);
+            var resisted = Mathf.Max(1, Mathf.RoundToInt(damage.Amount * (1 - (GetComponent<PlayerUpgrades>()?.Resistance ?? 0))));
+            Health = Mathf.Max(0, Health - resisted);
             if (IsAlive) return;
             poisonTime = poisonFraction = 0;
             SetControls(false); Died?.Invoke();
@@ -55,9 +59,9 @@ namespace ZombieSurvival.Player
             var amount = Mathf.FloorToInt(poisonFraction + 0.0001f); poisonFraction -= amount;
             if (amount > 0) ReceiveDamage(new DamageInfo(poisonSource, amount, transform.position, Vector2.zero));
         }
-        public void ResetHealth()
+        public void ResetHealth(bool respawn = false)
         {
-            Health = maxHealth; poisonTime = poisonFraction = protection = 0; SetControls(true);
+            Health = respawn ? Mathf.Min(100, MaxHealth) : MaxHealth; poisonTime = poisonFraction = protection = 0; SetControls(true);
         }
         private void SetControls(bool value)
         {

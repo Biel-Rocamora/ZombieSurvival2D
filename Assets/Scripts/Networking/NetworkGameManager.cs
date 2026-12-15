@@ -34,9 +34,15 @@ namespace ZombieSurvival.Networking
         private ZombieSurvival.Gameplay.CompetitiveMatch match;
         private ZombieData validationData;
         private ZombieSurvival.Gameplay.WaveDirector waves;
+        private ZombieSurvival.Gameplay.ShopCatalog shopCatalog;
+        private ZombieSurvival.Gameplay.ShopService shop;
+        private int purchaseSequence;
+        public ZombieSurvival.Gameplay.PurchaseResult LastPurchaseResult { get; private set; }
+        public Vector2[] ShopPositions => Map != null ? new SpawnPointManager(Map).ShopPositions() : Array.Empty<Vector2>();
         public ZombieSurvival.Gameplay.WaveSnapshot Wave => session.Manager.IsServer ? waves.Snapshot() : Latest?.wave;
         public bool VictoryTestMode { get; set; }
         public bool WaveTestMode { get; set; }
+        public bool ShopTestMode { get; set; }
         public int CurrentRound => session.Manager.IsServer ? match.Round : Latest?.round ?? 0;
         public ZombieSurvival.Gameplay.MatchResult Result => session.Manager.IsServer
             ? (match.Phase == ZombieSurvival.Gameplay.MatchPhase.Finished ? match.Result : null) : (Latest != null && Latest.finished ? Latest.result : null);
@@ -60,6 +66,7 @@ namespace ZombieSurvival.Networking
         {
             match = new ZombieSurvival.Gameplay.CompetitiveMatch(() => Time.timeAsDouble); match.Finished += _ => FinishMatch();
             waves = new ZombieSurvival.Gameplay.WaveDirector((type, scale) => spawner.TrySpawnNext(type, scale), () => spawner.ActiveCount);
+            shopCatalog = Resources.Load<ZombieSurvival.Gameplay.ShopCatalog>("ShopCatalog"); shop = new ZombieSurvival.Gameplay.ShopService(shopCatalog);
             session.Bind(this); spawner.SetAuthority(false); projectiles.SetAuthority(false);
             projectiles.Launched += (shooter, data, origin, direction) =>
             {
@@ -82,6 +89,7 @@ namespace ZombieSurvival.Networking
             for (var y = 0; y < map.height; y++) for (var x = 0; x < map.width; x++) grid.Set(x, y, map.Open(x, y));
             navigation.UseGrid(grid); spawner.Configure(zombiePrefabs, navigation, new SpawnPointManager(map).ZombiePositions(), false);
             Map = map;
+            ZombieSurvival.UI.ShopMarkers.Build(transform, map, shopCatalog);
         }
         public void AddClient(ulong id, string name)
         {
@@ -128,9 +136,11 @@ namespace ZombieSurvival.Networking
                 handshake.seed = Map.seed; handshake.checksum = Map.Checksum(); Broadcast("map", JsonUtility.ToJson(handshake));
             }
             match.Begin(); projectiles.SetAuthority(true);
+            shop.Reset();
             foreach (var actor in players.Values)
             {
                 actor.GetComponent<PlayerRespawn>().Cancel();
+                actor.GetComponent<PlayerUpgrades>().ResetRound(); actor.GetComponent<ZombieSurvival.UI.PlayerShopUI>()?.Close();
                 actor.GetComponent<PlayerHealth>().SetAuthority(true); actor.GetComponent<PlayerHealth>().ResetHealth(); actor.GetComponent<PlayerInputReader>().enabled = false; actor.GetComponent<PlayerCombat>().enabled = false;
                 actor.GetComponent<WeaponInventory>().ResetLoadout(); actor.GetComponent<WeaponController>().SetAuthority(true);
                 actor.GetComponent<Rigidbody2D>().position = new SpawnPointManager(Map).PlayerPosition(actor.State.number - 1);
@@ -138,7 +148,16 @@ namespace ZombieSurvival.Networking
             IsPlaying = true; spawner.SetAuthority(true);
             spawner.Configure(zombiePrefabs, navigation, new SpawnPointManager(Map).ZombiePositions(), false);
             waves.Reset(); if (!TestMode || WaveTestMode) waves.Begin();
-            if (TestMode && !WaveTestMode)
+            if (TestMode && ShopTestMode)
+            {
+                foreach (var actor in players.Values.Where(p => p.OwnerId != 0))
+                {
+                    actor.GetComponent<Rigidbody2D>().position = ShopPositions[0] + Vector2.right * ((actor.Number - 2) * 0.4f);
+                    actor.GetComponent<PlayerRewards>().RecordKill(20000);
+                    actor.GetComponent<PlayerHealth>().ReceiveDamage(new DamageInfo(null, 50, actor.transform.position, Vector2.zero));
+                }
+            }
+            if (TestMode && !WaveTestMode && !ShopTestMode)
             {
                 foreach (var remote in players.Values.Where(p => p.OwnerId != NetworkManager.ServerClientId).OrderBy(p => p.State.number).Take(VictoryTestMode ? 1 : 4))
                 {
@@ -187,6 +206,23 @@ namespace ZombieSurvival.Networking
             if (session.Manager.IsServer) { if (LocalPlayer != null) LocalPlayer.State.ready = value; }
             else session.Send(NetworkManager.ServerClientId, "ready", value ? "1" : "0");
         }
+        public void Purchase(string product, bool replace = false) => SendPurchase(new ZombieSurvival.Gameplay.PurchaseRequest { sequence = ++purchaseSequence, round = CurrentRound, product = product, replace = replace });
+        public void SendPurchase(ZombieSurvival.Gameplay.PurchaseRequest request)
+        {
+            if (session.Manager.IsServer) ProcessPurchase(session.Manager.LocalClientId, request);
+            else session.Send(0, "purchase", JsonUtility.ToJson(request));
+        }
+        private void ProcessPurchase(ulong sender, ZombieSurvival.Gameplay.PurchaseRequest request)
+        {
+            if (!players.TryGetValue(sender, out var actor)) return;
+            var result = shop.Buy(actor.gameObject, request, match.Round, IsPlaying, session.Manager.IsServer, ShopPositions);
+            if (sender == session.Manager.LocalClientId) ApplyPurchaseResult(result);
+            else session.Send(sender, "purchaseResult", JsonUtility.ToJson(result));
+        }
+        private void ApplyPurchaseResult(ZombieSurvival.Gameplay.PurchaseResult result)
+        {
+            LastPurchaseResult = result; var ui = LocalPlayer?.GetComponent<ZombieSurvival.UI.PlayerShopUI>(); if (ui != null) ui.Feedback = result.message;
+        }
         public void Submit(NetworkInput input)
         {
             if (session.Manager.IsServer) ProcessInput(session.Manager.LocalClientId, input);
@@ -214,6 +250,7 @@ namespace ZombieSurvival.Networking
             {
                 if (!players.ContainsKey(sender)) return;
                 if (kind == "input") { try { ProcessInput(sender, JsonUtility.FromJson<NetworkInput>(json)); } catch (ArgumentException) { } }
+                if (kind == "purchase") { try { ProcessPurchase(sender, JsonUtility.FromJson<ZombieSurvival.Gameplay.PurchaseRequest>(json)); } catch (ArgumentException) { } }
                 if (kind == "ready" && !IsPlaying) players[sender].State.ready = json == "1";
                 if (kind == "lobby") ReturnToLobby();
                 if (kind == "mapRequest" && (!correctionRequests.TryGetValue(sender, out var previous) || Time.realtimeSinceStartup - previous > 2))
@@ -226,11 +263,12 @@ namespace ZombieSurvival.Networking
                 return;
             }
             if (sender != NetworkManager.ServerClientId) return;
+            if (kind == "purchaseResult") ApplyPurchaseResult(JsonUtility.FromJson<ZombieSurvival.Gameplay.PurchaseResult>(json));
             if (kind == "map")
             {
                 handshake = JsonUtility.FromJson<MapHandshake>(json);
                 Map = null; chunks = null;
-                if (handshake.protocol != 3) { notice = "Versiones de protocolo incompatibles"; session.StopSession(); return; }
+                if (handshake.protocol != 4) { notice = "Versiones de protocolo incompatibles"; session.StopSession(); return; }
                 try { ApplyMap(MapSeedManager.Reconstruct(handshake.seed, handshake.width, handshake.height, handshake.checksum)); }
                 catch (InvalidOperationException) { session.Send(0, "mapRequest", "correction"); }
             }
@@ -309,6 +347,8 @@ namespace ZombieSurvival.Networking
             view.GetComponent<PlayerCameraController>().Configure(actor.transform, new Rect(-Map.width / 2f, -Map.height / 2f, Map.width, Map.height));
             var marker = view.GetComponent<ZombieSurvival.UI.PlayerDirectionIndicator>(); if (marker == null) marker = view.gameObject.AddComponent<ZombieSurvival.UI.PlayerDirectionIndicator>();
             marker.Configure(actor, () => players.Values.Cast<ZombieSurvival.UI.IPlayerViewTarget>());
+            var store = actor.GetComponent<ZombieSurvival.UI.PlayerShopUI>(); if (store == null) store = actor.gameObject.AddComponent<ZombieSurvival.UI.PlayerShopUI>();
+            store.Configure(view, shopCatalog, () => IsPlaying, () => actor.State.health > 0, () => ShopPositions, () => actor.State.coins, () => actor.State.upgrades ?? new UpgradeLevels(), Purchase);
         }
         private void Update()
         {
@@ -327,6 +367,11 @@ namespace ZombieSurvival.Networking
         private void ReadInput()
         {
             var actor = LocalPlayer; if (actor == null || !IsPlaying) return;
+            if (actor.GetComponent<ZombieSurvival.UI.PlayerShopUI>()?.IsOpen == true)
+            {
+                pending.move = Vector2.zero; pending.sprint = pending.dodge = pending.reload = pending.fire = pending.melee = false; pending.slot = -1;
+                inputTime -= Time.unscaledDeltaTime; if (inputTime <= 0) { inputTime = 0.05f; Submit(pending); } return;
+            }
             var keyboard = Keyboard.current; var mouse = Mouse.current;
             pending.move = Vector2.zero; pending.sprint = false;
             if (Application.isFocused && keyboard != null && mouse != null)
@@ -347,6 +392,7 @@ namespace ZombieSurvival.Networking
         {
             match?.Clear(); ClearZombies(); if (validationData != null) { Destroy(validationData); validationData = null; }
             waves?.Reset();
+            shop?.Reset(); LastPurchaseResult = null;
             foreach (var actor in players.Values) if (actor != null) Destroy(actor.gameObject); players.Clear();
             foreach (var obj in zombieViews.Values) if (obj != null) Destroy(obj); zombieViews.Clear();
             foreach (var zombie in zombieIds.Keys) if (zombie != null) Destroy(zombie.gameObject); zombieIds.Clear();

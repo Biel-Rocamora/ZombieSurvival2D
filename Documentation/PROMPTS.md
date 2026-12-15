@@ -32,3 +32,5 @@ Fase 8 completada en orden tras commit de Fase 7; sin modificar la autorización
 2026-12-15 - Continuación autorizada por el usuario tras acordar priorizar fases 7, 8 y 9 con el presupuesto restante. Prompt literal: «Continua». Objetivo de Fase 9: cerrar el ciclo competitivo y volver a jugar. Se mantienen los pushes manuales y se posponen oleadas, tiendas y acabado a sus fases correspondientes.
 
 2026-12-15 - Prompt literal: «continua». Objetivo de esta iteración: Fase 10, oleadas compartidas entre local y LAN, sin adelantar compras o mejoras de Fase 11. Se sigue el apartado 16 del prompt maestro y se mantiene el push manual por el usuario.
+
+2026-12-15 - Prompt literal: «Continua». Se desarrolla la Fase 11 después del commit 45b8176. Alcance: economía, tienda y mejoras; precios y efectos del prompt maestro. Al no existir precios para consumibles en el maestro, se eligen y documentan 250 monedas por reserva completa y 300 por 50 HP. Se conserva el push manual por el usuario.

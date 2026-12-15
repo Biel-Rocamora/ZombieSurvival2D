@@ -74,3 +74,9 @@ Validate Phase 10 Network (four processes) compila Windows y ejecuta cuatro part
 El fixture inmoviliza zombis y elimina los de la primera oleada en el host sin atribuir bajas; no verifica combate humano ni IA en esta ejecución.
 El límite de 25 y el escalado del jefe se comprueban además con prefabs reales en una escena de física aislada; la progresión 1-20 se comprueba sobre las reglas compartidas.
 La prueba entre varios ordenadores y la medición de rendimiento con cuatro jugadores humanos siguen pendientes.
+
+## Fase 11 - Compras
+Protocolo 4. El cliente envía producto, secuencia, ronda y confirmación de sustitución; el propietario procede del remitente y el precio del catálogo del host.
+Se requiere partida activa, jugador vivo, autoridad, fondos, ranura/nivel válido y una tienda a 2.5 unidades. El descanso no es la única ventana de compra; el combate continúa.
+Validate Phase 11 Network ejecuta tres compradores remotos más host. El fixture posiciona y financia a los clientes exclusivamente con --zs-shop 1: compra MP5, cinco mejoras de nivel 1, reserva y botiquín, y comprueba 12950 monedas finales desde 20500. También intenta precio/propietario falsificados, producto desconocido y repetición. El host conserva sus 500 monedas.
+No se activa esa financiación al iniciar el ejecutable normalmente. La economía normal usa recompensas por bajas.
