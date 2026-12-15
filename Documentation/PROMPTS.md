@@ -30,3 +30,5 @@ Se continúa únicamente con Fase 6, multijugador para dos jugadores. No se real
 Fase 8 completada en orden tras commit de Fase 7; sin modificar la autorización de push manual.
 
 2026-12-15 - Continuación autorizada por el usuario tras acordar priorizar fases 7, 8 y 9 con el presupuesto restante. Prompt literal: «Continua». Objetivo de Fase 9: cerrar el ciclo competitivo y volver a jugar. Se mantienen los pushes manuales y se posponen oleadas, tiendas y acabado a sus fases correspondientes.
+
+2026-12-15 - Prompt literal: «continua». Objetivo de esta iteración: Fase 10, oleadas compartidas entre local y LAN, sin adelantar compras o mejoras de Fase 11. Se sigue el apartado 16 del prompt maestro y se mantiene el push manual por el usuario.

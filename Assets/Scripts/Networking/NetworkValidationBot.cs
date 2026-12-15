@@ -33,6 +33,7 @@ namespace ZombieSurvival.Networking
             victory = Arg("--zs-victory") == "1"; game.VictoryTestMode = victory;
             if (victory) deadline = Time.realtimeSinceStartup + 100;
             var port = ushort.Parse(Arg("--zs-port") ?? "7788");
+            if (Arg("--zs-waves") == "1") { game.gameObject.AddComponent<NetworkWaveValidationBot>().Configure(game, role, folder, peers, port); enabled = false; return; }
             if (!game.Session.StartSession(role == "host", "127.0.0.1", port, "Test " + role)) Finish(false, "StartSession failed");
         }
         private void Update()

@@ -9,12 +9,13 @@ namespace ZombieSurvival.Zombies
         [SerializeField] private ZombieData data;
         public ZombieData Data => data;
         public int Health { get; private set; }
+        public int MaxHealth { get; private set; }
         public bool IsDead { get; private set; }
         public bool IsPlayer => false;
         public bool HasAuthority { get; private set; } = true;
         public event Action<ZombieHealth, DamageInfo> Died;
         private void Awake() { if (data != null) Configure(data); }
-        public void Configure(ZombieData value) { data = value; Health = value.health; IsDead = false; }
+        public void Configure(ZombieData value, float multiplier = 1) { data = value; MaxHealth = Mathf.Max(1, Mathf.RoundToInt(value.health * Mathf.Max(1, multiplier))); Health = MaxHealth; IsDead = false; }
         public void SetAuthority(bool value) => HasAuthority = value;
         public void ReceiveDamage(DamageInfo damage)
         {

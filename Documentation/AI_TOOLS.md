@@ -21,3 +21,6 @@ Fase 7: Unity, Roslyn y cinco procesos Windows para verificar cuatro participant
 Fase 8: Unity Input System con tres mandos virtuales creados y retirados por la prueba; validación en Play Mode.
 
 2026-12-15 - Fase 9: Codex, Roslyn, Unity Play Mode, BuildPipeline y procesos Windows independientes. Se añaden reglas puras verificables y bots optativos para dos rondas de 30 bajas. Los resultados ejecutados se registran en TEST_RESULTS.md.
+
+2026-12-15 - Fase 10: Codex, Unity 6000.7.0f1, Play Mode, física 2D aislada y BuildPipeline Windows. El controlador de escritorio de Node devolvió «Managed execution requires a usable CODEX_CLI_PATH»; se utilizó el controlador de Unity ya disponible para importar y ejecutar las herramientas. Pruebas de reglas y prefabs superadas; el informe de red se incorpora al terminar.
+Verificación final Fase 10: dos builds Windows, tres grupos de reglas/integración, prueba de oleadas con cuatro procesos, nueve comprobaciones de zombis y dos rondas competitivas de regresión superadas.

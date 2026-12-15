@@ -1,0 +1,156 @@
+host: {
+    "success": true,
+    "twoPlayers": true,
+    "serverInput": true,
+    "serverKill": true,
+    "moved": false,
+    "uniqueActors": true,
+    "peerCount": 4,
+    "role": "host",
+    "detail": "Two complete 30-kill rounds, frozen results received by all peers and replay completed",
+    "checksum": "3d212cb76a2589a142dddd286aa162cc1c84f1dd90f13ae74288a8b14d23f56a"
+}
+client1: {
+    "success": true,
+    "twoPlayers": true,
+    "serverInput": false,
+    "serverKill": false,
+    "moved": true,
+    "uniqueActors": true,
+    "peerCount": 4,
+    "role": "client1",
+    "detail": "Two authoritative 30-kill results received; lobby and new map replay verified",
+    "checksum": "3d212cb76a2589a142dddd286aa162cc1c84f1dd90f13ae74288a8b14d23f56a"
+}
+client2: {
+    "success": true,
+    "twoPlayers": false,
+    "serverInput": false,
+    "serverKill": false,
+    "moved": true,
+    "uniqueActors": true,
+    "peerCount": 4,
+    "role": "client2",
+    "detail": "Two authoritative 30-kill results received; lobby and new map replay verified",
+    "checksum": "3d212cb76a2589a142dddd286aa162cc1c84f1dd90f13ae74288a8b14d23f56a"
+}
+client3: {
+    "success": true,
+    "twoPlayers": false,
+    "serverInput": false,
+    "serverKill": false,
+    "moved": true,
+    "uniqueActors": true,
+    "peerCount": 4,
+    "role": "client3",
+    "detail": "Two authoritative 30-kill results received; lobby and new map replay verified",
+    "checksum": "3d212cb76a2589a142dddd286aa162cc1c84f1dd90f13ae74288a8b14d23f56a"
+}
+ROUND 1 same result on all four peers (timestamp tolerance 0.000001s): {
+    "round": 1,
+    "winnerId": 1,
+    "winnerName": "Test client1",
+    "mapChecksum": "5d96a7e46b98357abbd825690a2bce7bf8cb3b114edca1285566be4e0cb0027b",
+    "elapsed": 11.052402628968254,
+    "standings": [
+        {
+            "id": 1,
+            "number": 2,
+            "kills": 30,
+            "damage": 30,
+            "shots": 30,
+            "coins": 3500,
+            "name": "Test client1",
+            "accuracy": 100.0,
+            "lastKillTime": 11.052402628968254
+        },
+        {
+            "id": 0,
+            "number": 1,
+            "kills": 0,
+            "damage": 0,
+            "shots": 0,
+            "coins": 500,
+            "name": "Test host",
+            "accuracy": 0.0,
+            "lastKillTime": -1.0
+        },
+        {
+            "id": 2,
+            "number": 3,
+            "kills": 0,
+            "damage": 0,
+            "shots": 0,
+            "coins": 500,
+            "name": "Test client2",
+            "accuracy": 0.0,
+            "lastKillTime": -1.0
+        },
+        {
+            "id": 3,
+            "number": 4,
+            "kills": 0,
+            "damage": 0,
+            "shots": 0,
+            "coins": 500,
+            "name": "Test client3",
+            "accuracy": 0.0,
+            "lastKillTime": -1.0
+        }
+    ]
+}
+ROUND 2 same result on all four peers (timestamp tolerance 0.000001s): {
+    "round": 2,
+    "winnerId": 1,
+    "winnerName": "Test client1",
+    "mapChecksum": "3d212cb76a2589a142dddd286aa162cc1c84f1dd90f13ae74288a8b14d23f56a",
+    "elapsed": 11.084600248015873,
+    "standings": [
+        {
+            "id": 1,
+            "number": 2,
+            "kills": 30,
+            "damage": 30,
+            "shots": 30,
+            "coins": 3500,
+            "name": "Test client1",
+            "accuracy": 100.0,
+            "lastKillTime": 11.084600248015873
+        },
+        {
+            "id": 0,
+            "number": 1,
+            "kills": 0,
+            "damage": 0,
+            "shots": 0,
+            "coins": 500,
+            "name": "Test host",
+            "accuracy": 0.0,
+            "lastKillTime": -1.0
+        },
+        {
+            "id": 2,
+            "number": 3,
+            "kills": 0,
+            "damage": 0,
+            "shots": 0,
+            "coins": 500,
+            "name": "Test client2",
+            "accuracy": 0.0,
+            "lastKillTime": -1.0
+        },
+        {
+            "id": 3,
+            "number": 4,
+            "kills": 0,
+            "damage": 0,
+            "shots": 0,
+            "coins": 500,
+            "name": "Test client3",
+            "accuracy": 0.0,
+            "lastKillTime": -1.0
+        }
+    ]
+}
+PHASE 9 NETWORK PASSED - 60 actual projectile kills across two rounds; four independent Windows processes
+Evidence folder: C:\ZombieSurvival2D\ZombieSurvival2D\Temp\VictoryValidation-42456944e2864864b1664a229c9137d5

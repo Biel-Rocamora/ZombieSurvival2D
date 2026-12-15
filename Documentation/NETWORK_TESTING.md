@@ -67,3 +67,10 @@ El ganador se determina exclusivamente en el host al validar la baja número 30.
 Tras el resultado, cualquier participante puede pedir volver a la sala; se requiere que todos vuelvan a estar preparados antes de iniciar otra ronda.
 El host genera otra semilla al iniciar la revancha y los clientes reconstruyen el nuevo mapa.
 La interfaz de resultados y el HUD son funcionales provisionales; el acabado visual corresponde a fases posteriores.
+
+## Fase 10 - Oleadas autoritativas
+Los cuatro jugadores reciben número, total, generados, vivos y descanso en cada snapshot del host. Protocolo 3: deben usar el mismo build actualizado.
+Validate Phase 10 Network (four processes) compila Windows y ejecuta cuatro participantes: observa oleada 1 de ocho, la espera real de diez segundos y oleada 2 de doce con zombis normales de 108 HP.
+El fixture inmoviliza zombis y elimina los de la primera oleada en el host sin atribuir bajas; no verifica combate humano ni IA en esta ejecución.
+El límite de 25 y el escalado del jefe se comprueban además con prefabs reales en una escena de física aislada; la progresión 1-20 se comprueba sobre las reglas compartidas.
+La prueba entre varios ordenadores y la medición de rendimiento con cuatro jugadores humanos siguen pendientes.

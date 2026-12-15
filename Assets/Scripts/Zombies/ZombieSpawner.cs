@@ -41,17 +41,17 @@ namespace ZombieSurvival.Zombies
             timer -= Time.deltaTime;
             if (timer <= 0) { timer = 2; TrySpawnNext(0); }
         }
-        public bool TrySpawnNext(int type)
+        public bool TrySpawnNext(int type, float healthMultiplier = 1)
         {
             if (spawnPoints == null || spawnPoints.Length == 0) return false;
             for (var i = 0; i < spawnPoints.Length; i++)
             {
                 var point = spawnPoints[nextPoint++ % spawnPoints.Length];
-                if (TrySpawn(type, point) != null) return true;
+                if (TrySpawn(type, point, healthMultiplier) != null) return true;
             }
             return false;
         }
-        public ZombieAI TrySpawn(int type, Vector2 point)
+        public ZombieAI TrySpawn(int type, Vector2 point, float healthMultiplier = 1)
         {
             if (!HasAuthority || ActiveCount >= limit || navigation?.Grid == null || !navigation.Grid.Walkable(point) ||
                 prefabs == null || type < 0 || type >= prefabs.Length || prefabs[type] == null) return null;
@@ -61,6 +61,7 @@ namespace ZombieSurvival.Zombies
             gameObject.scene.GetPhysicsScene2D().OverlapCircle(point, 0.4f, filter, overlaps);
             if (overlaps.Count > 0) return null;
             var instance = Instantiate(prefabs[type], point, Quaternion.identity, transform);
+            instance.GetComponent<ZombieHealth>().Configure(instance.GetComponent<ZombieHealth>().Data, healthMultiplier);
             var ai = instance.GetComponent<ZombieAI>(); ai.Configure(navigation); ai.SetAuthority(HasAuthority);
             spawned.Add(ai); return ai;
         }

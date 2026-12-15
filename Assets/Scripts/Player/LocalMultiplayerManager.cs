@@ -31,6 +31,8 @@ namespace ZombieSurvival.Player
         public bool UseKeyboardForFirst = true;
         private ZombieSurvival.Gameplay.CompetitiveMatch match;
         private Gamepad[] activeDevices;
+        private ZombieSurvival.Gameplay.WaveDirector waves;
+        public ZombieSurvival.Gameplay.WaveSnapshot Wave => waves.Snapshot();
         public ZombieSurvival.Gameplay.MatchResult Result => match?.Result;
         public void Configure(MapSettings config, TilemapBuilder builder, ZombieNavigation nav, ZombieSpawner source,
             ProjectileWorld world, GameObject prefab, GameObject[] types, Camera menu)
@@ -38,10 +40,12 @@ namespace ZombieSurvival.Player
         private void Awake()
         {
             spawner.SetAuthority(false); projectiles.SetAuthority(false); match = new ZombieSurvival.Gameplay.CompetitiveMatch(() => Time.timeAsDouble);
+            waves = new ZombieSurvival.Gameplay.WaveDirector((type, scale) => spawner.TrySpawnNext(type, scale), () => spawner.ActiveCount);
             match.Finished += _ =>
             {
                 match.Result.mapChecksum = Map.Checksum();
                 spawner.SetAuthority(false); projectiles.SetAuthority(false);
+                waves.Stop();
                 foreach (var zombie in UnityEngine.Object.FindObjectsByType<ZombieAI>()) if (zombie.gameObject.scene == navigation.gameObject.scene) zombie.SetAuthority(false);
                 foreach (var actor in players) { actor.GetComponent<PlayerController2D>().enabled = false; actor.GetComponent<LocalPlayerInput>().enabled = false; actor.GetComponent<WeaponController>().SetAuthority(false); actor.GetComponent<WeaponController>().enabled = false; actor.GetComponent<PlayerHealth>().SetAuthority(false); }
             };
@@ -84,19 +88,23 @@ namespace ZombieSurvival.Player
                         camera.GetComponent<PlayerCameraController>().SnapToTarget();
                     });
             }
-            spawner.Configure(zombiePrefabs, navigation, new SpawnPointManager(Map).ZombiePositions(), zombies); spawner.SetAuthority(zombies);
+            spawner.Configure(zombiePrefabs, navigation, new SpawnPointManager(Map).ZombiePositions(), false); spawner.SetAuthority(zombies);
             match.Begin();
+            if (zombies) waves.Begin();
             return true;
         }
         public void StopLocal()
         {
             match?.Clear();
+            waves?.Reset();
             spawner.Clear(); spawner.SetAuthority(false); projectiles.SetAuthority(false);
             foreach (var actor in players) if (actor != null) { actor.gameObject.SetActive(false); Destroy(actor.gameObject); }
             players.Clear();
             foreach (var camera in cameras) if (camera != null) { camera.gameObject.SetActive(false); Destroy(camera.gameObject); }
             cameras.Clear(); menuCamera.enabled = true; menuCamera.GetComponent<AudioListener>().enabled = true;
         }
+        public void SimulateWaves(float seconds) { if (Running && match.Phase == ZombieSurvival.Gameplay.MatchPhase.Playing) waves.Tick(seconds); }
+        private void Update() => SimulateWaves(Time.deltaTime);
         private void OnGUI()
         {
             if (Running && Result != null) { VictoryScreenUI.Draw(Result, StopLocal, () => StartLocal(players.Count, activeDevices)); return; }
@@ -111,6 +119,10 @@ namespace ZombieSurvival.Player
             }
             else
             {
+                if (Wave.running) foreach (var camera in cameras)
+                {
+                    var area = camera.pixelRect; GUI.Box(new Rect(area.x + 8, Screen.height - area.yMax + 59, Mathf.Min(430, area.width - 16), 24), Wave.Label);
+                }
                 if (Keyboard.current != null && Keyboard.current.tabKey.isPressed) VictoryScreenUI.DrawStandings(match.Standings());
                 GUILayout.BeginArea(new Rect(10, Screen.height - 42, Screen.width - 20, 38), GUI.skin.box); GUILayout.BeginHorizontal();
                 if (GUILayout.Button("Indicadores")) foreach (var camera in cameras) { var marker = camera.GetComponent<PlayerDirectionIndicator>(); marker.ShowIndicators = !marker.ShowIndicators; }

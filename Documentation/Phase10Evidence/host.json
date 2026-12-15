@@ -1,0 +1,11 @@
+{
+    "success": true,
+    "firstWave": true,
+    "restSeen": true,
+    "secondHealth": true,
+    "identities": true,
+    "maxActive": 2,
+    "role": "host",
+    "detail": "Wave 1 (8), ten-second rest, wave 2 (12), normal HP 108 and wave state replicated",
+    "checksum": "5d96a7e46b98357abbd825690a2bce7bf8cb3b114edca1285566be4e0cb0027b"
+}

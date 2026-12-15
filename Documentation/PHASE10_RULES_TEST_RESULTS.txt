@@ -1,0 +1,4 @@
+PASS: waves 1-20, exact budgets, unlocks, boss every ten, ten-second rests, blocked retries, cap 25, stop and replay
+PASS: real prefabs in isolated 2D physics scene; 25 active cap, slot reuse, normal 108 HP, boss 2580 HP, unchanged assets and authority gate
+PASS: local match starts waves, victory freezes progression, lobby/replay reset and no-zombie fixture remains isolated
+PHASE 10 RULES PASSED

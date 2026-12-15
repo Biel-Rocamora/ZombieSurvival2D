@@ -9,7 +9,7 @@ namespace ZombieSurvival.Networking
         public bool sprint, dodge, fire, reload, melee;
         public int slot = -1;
     }
-    [Serializable] public sealed class MapHandshake { public int protocol = 2, seed, width, height; public string checksum, session; }
+    [Serializable] public sealed class MapHandshake { public int protocol = 3, seed, width, height; public string checksum, session; }
     [Serializable] public sealed class MapChunk { public int index, total; public string session, data; }
     [Serializable] public sealed class PlayerSnapshot
     {
@@ -25,6 +25,7 @@ namespace ZombieSurvival.Networking
     {
         public int sequence, round;
         public bool playing, finished;
+        public ZombieSurvival.Gameplay.WaveSnapshot wave;
         public ZombieSurvival.Gameplay.MatchResult result;
         public ZombieSurvival.Gameplay.PlayerResult[] standings;
         public PlayerSnapshot[] players;

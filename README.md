@@ -1,7 +1,7 @@
 # Zombie Survival 2D Multiplayer
 
-Implementación incremental de las **fases 1 a 9** del punto 33 de Documentation/MASTER_PROMPT.md.
-Unity **6000.7.0f1**, URP 2D y Unity Input System. La siguiente fase es la Fase 10: oleadas.
+Implementación incremental de las **fases 1 a 10** del punto 33 de Documentation/MASTER_PROMPT.md.
+Unity **6000.7.0f1**, URP 2D y Unity Input System. La siguiente fase es la Fase 11: economía, tiendas y mejoras.
 
 ## Abrir y generar
 
@@ -172,3 +172,12 @@ En local, VOLVER A JUGAR conserva los dispositivos y crea otra partida.
 Validaciones repetibles: Tools > Zombie Survival > Validate Phase 9 Rules / Validate Phase 9 Network (two rounds).
 La prueba de red usa cuatro procesos en el mismo ordenador y blancos de 1 HP exclusivos del modo de verificación para acelerar 60 bajas reales; los zombis normales del juego mantienen 100 HP.
 Las pruebas entre ordenadores físicos y con mandos físicos siguen pendientes.
+
+## Fase 10: oleadas
+NetworkTest y LocalTest generan oleadas: 8 enemigos al inicio y cuatro más por nivel.
+La salud crece linealmente un 8 % de la salud base por nivel. Hay un máximo de 25 zombis vivos y diez segundos de descanso tras eliminar toda la oleada.
+Corredores desde la 3, tanques/5, tóxicos/6, explosivos/7, mezclas/8 y jefe/10 (y cada diez).
+El HUD muestra oleada, pendientes, vivos y cuenta atrás. El host controla la progresión en LAN; cada cámara local muestra el mismo estado.
+Las oleadas se detienen al ganar y comienzan de nuevo en 1 al repetir partida. Las tiendas durante el descanso llegarán en Fase 11.
+Pruebas: Tools > Zombie Survival > Validate Phase 10 Rules / Validate Phase 10 Network (four processes).
+Las escenas de diagnóstico anteriores mantienen sus pruebas individuales; las oleadas se prueban en NetworkTest y LocalTest.

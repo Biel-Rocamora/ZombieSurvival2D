@@ -139,3 +139,21 @@ La segunda ejecución completó ambas rondas con éxito en los cuatro bots; el c
 La prueba de red usa blancos inmóviles de 1 HP creados exclusivamente con --zs-victory 1, con daño, proyectiles, recarga y recompensas reales. Los assets normales mantienen sus valores. No es una medición de duración de una partida normal.
 Evidencias: PHASE9_RULES_TEST_RESULTS.txt, PHASE9_NETWORK_TEST_RESULTS.txt, PHASE9_COMBAT_REGRESSION_RESULTS.txt, PHASE9_LOCAL_REGRESSION_RESULTS.txt y Phase9Evidence/.
 En los logs inspeccionados de la ejecución completa no se observaron excepciones del juego. Unity mantiene advertencias de análisis de estáticos UAL0010/UAL0013 ya existentes; no son errores de compilación.
+
+## Fase 10 - 2026-12-15
+
+| Comprobación ejecutada | Resultado |
+|---|---|
+| Compilación Unity 6000.7.0f1 y builds Windows | Superada |
+| Reglas hasta oleada 20: presupuestos, tipos, jefes, pausas, reintentos, cap, parada y reinicio | Superada |
+| Escena física aislada con prefabs: 25 vivos, rechazo del 26, reutilización de hueco y autoridad | Superada |
+| Normal de oleada 2: 108 HP; jefe de oleada 10: 2580 HP; datos base intactos | Superada |
+| Inicio local, parada por victoria, vuelta a sala, reinicio y aislamiento de pruebas sin zombis | Superada |
+| Cuatro procesos Windows: oleada 1 de 8, descanso real de 10 s y oleada 2 de 12 con 108 HP | Superada por UDP/loopback |
+| Regresión de zombis: catálogo, A*, persecución, ataques, toxicidad, explosión, baja/recompensa única y apariciones | 9 comprobaciones superadas |
+| Regresión competitiva: dos rondas de 30 bajas, resultados compartidos y otro mapa | Superada de nuevo en cuatro procesos |
+| Varios ordenadores físicos, rendimiento con 25 enemigos y balance con personas | Pendiente |
+
+Evidencias: PHASE10_RULES_TEST_RESULTS.txt, PHASE10_NETWORK_TEST_RESULTS.txt, PHASE10_ZOMBIE_REGRESSION_RESULTS.txt y PHASE10_VICTORY_REGRESSION_RESULTS.txt. Los cuatro informes individuales de la prueba de oleadas se guardan en Phase10Evidence/.
+En la prueba de red de oleadas, el host inmoviliza y elimina enemigos de la primera oleada sin sumar bajas para aislar la transición y la espera. La prueba competitiva separada usa los blancos acelerados de Fase 9; las reglas de oleadas se desactivan en ese fixture. El límite de 25 se alcanzó en la prueba de prefabs, no en la de red (máximo observado: 2).
+Se inspeccionaron los logs de la prueba de oleadas: no se observaron excepciones ni errores del juego. Continúan las advertencias de análisis de estáticos ya documentadas.
