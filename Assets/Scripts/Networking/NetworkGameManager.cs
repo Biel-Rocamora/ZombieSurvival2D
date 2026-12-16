@@ -368,7 +368,7 @@ namespace ZombieSurvival.Networking
                 if (IsPlaying && (!TestMode || WaveTestMode)) waves.Tick(Time.deltaTime);
                 foreach (var actor in players.Values) if (!IsPlaying || Time.realtimeSinceStartup - actor.LastInput > 0.25f) actor.GetComponent<PlayerController2D>().SetMovementInput(Vector2.zero, false);
                 snapshotTime -= Time.unscaledDeltaTime;
-                if (snapshotTime <= 0) { snapshotTime = 0.1f; Latest = Capture(); Broadcast("snapshot", JsonUtility.ToJson(Latest)); }
+                if (snapshotTime <= 0) { snapshotTime = 1f / (ZombieSurvival.UI.SettingsUI.Data?.synchronizationHz ?? 10); Latest = Capture(); Broadcast("snapshot", JsonUtility.ToJson(Latest)); }
             }
             if (!TestMode) ReadInput();
         }
@@ -384,12 +384,12 @@ namespace ZombieSurvival.Networking
             pending.move = Vector2.zero; pending.sprint = false;
             if (Application.isFocused && keyboard != null && mouse != null)
             {
-                pending.move = new Vector2((keyboard.dKey.isPressed ? 1 : 0) - (keyboard.aKey.isPressed ? 1 : 0), (keyboard.wKey.isPressed ? 1 : 0) - (keyboard.sKey.isPressed ? 1 : 0));
-                pending.sprint = keyboard.leftShiftKey.isPressed || keyboard.rightShiftKey.isPressed;
-                pending.dodge |= keyboard.spaceKey.wasPressedThisFrame; pending.reload |= keyboard.rKey.wasPressedThisFrame;
-                pending.fire |= mouse.leftButton.wasPressedThisFrame || (mouse.leftButton.isPressed && actor.GetComponent<WeaponInventory>().Current?.Data.automatic == true);
-                pending.melee |= mouse.rightButton.wasPressedThisFrame;
-                if (keyboard.digit1Key.wasPressedThisFrame) pending.slot = 0; if (keyboard.digit2Key.wasPressedThisFrame) pending.slot = 1; if (keyboard.digit3Key.wasPressedThisFrame) pending.slot = 2;
+                pending.move = AccessibleInput.Move;
+                pending.sprint = AccessibleInput.Sprint;
+                pending.dodge |= AccessibleInput.Dodge; pending.reload |= AccessibleInput.Reload;
+                pending.fire |= AccessibleInput.Fire(actor.GetComponent<WeaponInventory>().Current?.Data.automatic == true);
+                pending.melee |= AccessibleInput.Melee;
+                if (AccessibleInput.Primary) pending.slot = 0; if (AccessibleInput.Secondary) pending.slot = 1; if (AccessibleInput.Knife) pending.slot = 2;
                 var ray = view.ScreenPointToRay(mouse.position.ReadValue()); var plane = new Plane(Vector3.forward, actor.transform.position);
                 if (plane.Raycast(ray, out var distance)) { var aim = ray.GetPoint(distance) - actor.transform.position; pending.angle = Mathf.Atan2(aim.y, aim.x) * Mathf.Rad2Deg - 90; }
             }
@@ -414,7 +414,7 @@ namespace ZombieSurvival.Networking
             if (IsPlaying)
             {
                 if (Wave != null && Wave.running) GUI.Box(new Rect(10, 65, 430, 25), Wave.Label);
-                if (Keyboard.current != null && Keyboard.current.tabKey.isPressed) ZombieSurvival.UI.VictoryScreenUI.DrawStandings(Latest?.standings);
+                if (AccessibleInput.Standings) ZombieSurvival.UI.VictoryScreenUI.DrawStandings(Latest?.standings);
                 GUILayout.BeginArea(new Rect(10, Screen.height - 45, 450, 40), GUI.skin.box); GUILayout.BeginHorizontal();
                 if (GUILayout.Button("Indicadores")) { var marker = view.GetComponent<ZombieSurvival.UI.PlayerDirectionIndicator>(); if (marker != null) marker.ShowIndicators = !marker.ShowIndicators; }
                 if (GUILayout.Button("Distancias")) { var marker = view.GetComponent<ZombieSurvival.UI.PlayerDirectionIndicator>(); if (marker != null) marker.ShowDistances = !marker.ShowDistances; }

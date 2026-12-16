@@ -18,6 +18,7 @@ namespace ZombieSurvival.Presentation
         private readonly float[] life = new float[192], duration = new float[192];
         private readonly AudioSource[] voices = new AudioSource[24];
         private AudioSource music;
+        private Camera[] cameraBuffer = new Camera[8];
         private int particleIndex, voiceIndex;
         private string resultId;
         public int EventCount { get; private set; }
@@ -69,6 +70,7 @@ namespace ZombieSurvival.Presentation
                 foreach (var actor in UnityEngine.Object.FindObjectsByType<ActorPresentation>())
                     if (actor.gameObject.scene == gameObject.scene && Vector2.Distance(actor.transform.position, message.position) < 0.6f)
                         actor.Trigger(message.cue == Cue.Hurt ? ActorPose.Hurt : message.cue == Cue.Attack ? ActorPose.Fire : ActorPose.Spawn, 0.18f);
+            if (SettingsUI.Data?.reducedEffects == true) return;
             var color = message.cue == Cue.Heal || message.cue == Cue.Spawn ? new Color(0.12f, 1, 0.65f) : message.cue == Cue.Hurt ? new Color(0.85f, 0.03f, 0.25f) : new Color(1, 0.6f, 0.12f);
             var count = message.cue == Cue.Explosion ? 28 : message.cue == Cue.Hurt ? 9 : message.cue == Cue.Impact ? 5 : message.cue == Cue.Shot ? 4 : message.cue == Cue.Heal || message.cue == Cue.Spawn ? 12 : 0;
             for (var i = 0; i < count; i++)
@@ -93,10 +95,14 @@ namespace ZombieSurvival.Presentation
             var index = (int)cue; if (index >= library.sounds.Length || library.sounds[index] == null) return;
             var settings = SettingsUI.Data; var gain = settings?.effectsVolume ?? 0.8f;
             var distance = float.MaxValue; var pan = 0f;
-            foreach (var camera in Camera.allCameras) if (camera.enabled && camera.orthographic)
+            if (cameraBuffer.Length < Camera.allCamerasCount) cameraBuffer = new Camera[Camera.allCamerasCount];
+            var cameraCount = Camera.GetAllCameras(cameraBuffer);
+            for (var c = 0; c < cameraCount; c++)
+            { var camera = cameraBuffer[c]; if (camera.enabled && camera.orthographic)
             {
                 var d = Vector2.Distance(camera.transform.position, point);
                 if (d < distance) { distance = d; pan = Mathf.Clamp((point.x - camera.transform.position.x) / 12, -0.75f, 0.75f); }
+            }
             }
             var ui = cue == Cue.Button || cue == Cue.Victory || cue == Cue.Defeat;
             var volume = gain * (ui ? 0.6f : Mathf.Clamp01(1 - distance / 24) * (cue == Cue.Step ? 0.17f : 0.5f));

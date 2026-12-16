@@ -1,0 +1,5 @@
+PASS: invalid/non-finite values and unknown keys repaired; synchronization bounded
+PASS: remapped combat/standings controls, release, shop/combat binding persistence
+PASS: virtual gamepad remapping and persistence
+PASS: save/reload; virtual keyboard remapped diagonal, old-key rejection and release; adjustable normalized aiming
+PHASE 15 SETTINGS AND INPUT PASSED (partial phase validation)

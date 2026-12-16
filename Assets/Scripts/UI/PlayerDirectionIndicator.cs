@@ -54,13 +54,19 @@ namespace ZombieSurvival.UI
                     var direction = new Vector2((point.x - 0.5f) * area.width, -(point.y - 0.5f) * area.height);
                     if (point.z < 0) direction = -direction;
                     var edge = EdgePoint(area, direction);
-                    var offset = (index++ - (targets.Length - 1) * 0.5f) * 24;
+                    var offset = (index - (targets.Length - 1) * 0.5f) * 24;
                     edge += Mathf.Abs(direction.x) > Mathf.Abs(direction.y) ? new Vector2(0, offset) : new Vector2(offset, 0);
                     edge.x = Mathf.Clamp(edge.x, area.xMin + 25, area.xMax - 25); edge.y = Mathf.Clamp(edge.y, area.yMin + 125, area.yMax - 32);
                     EnsureArrow(); var matrix = GUI.matrix;
                     GUIUtility.RotateAroundPivot(Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg + 90, edge);
                     GUI.DrawTexture(new Rect(edge.x - 8, edge.y - 8, 16, 16), arrow); GUI.matrix = matrix;
-                    DrawLabel(area, edge + new Vector2(0, 15), label);
+                    var arrowColor = GUI.color; GUI.color = Color.white;
+                    GUI.Label(new Rect(edge.x + 8, edge.y - 8, 24, 18), "J" + target.Number, NeonUI.Small);
+                    var row = new Rect(area.x + 8, area.yMax - 8 - (targets.Length - index++) * 20, Mathf.Min(230, area.width - 16), 20);
+                    NeonUI.Fill(row, new Color(0.015f, 0.025f, 0.04f, 0.96f));
+                    NeonUI.Fill(new Rect(row.x, row.y, 3, row.height), arrowColor);
+                    GUI.color = SettingsUI.Data?.highContrast == true ? Color.white : arrowColor;
+                    GUI.Label(new Rect(row.x + 6, row.y, row.width - 8, row.height), label, NeonUI.Small);
                 }
             }
             GUI.color = old;

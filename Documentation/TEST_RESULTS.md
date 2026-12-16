@@ -250,3 +250,27 @@ Evidencias: PHASE14_PRESENTATION_TEST_RESULTS.txt, PHASE14_NETWORK_TEST_RESULTS.
 El host produjo 413 efectos locales. Los clientes produjeron 393/392/394, incluidos 180 eventos remotos cada uno. Los procesos batch verifican recepción y activación del pool; no generan audio físico ni demuestran render de píxeles en sus ventanas sin gráficos. La captura de editor verifica por separado el aspecto de los efectos.
 El primer intento de red pasó combate pero falló la presentación por una referencia a la escena persistente; no se presenta como éxito de efectos. Los dos informes iniciales de recursos fallidos se conservan. Tras regenerar Single y reparar referencias, las comprobaciones completas pasan.
 La prueba de red usa objetivos de 1 HP para acelerar 90 bajas por proyectiles y no mide balance de una partida normal. Los perfiles de prueba son temporales y los niveles de AudioListener se restauran. No se modificó el volumen o silencio del sistema para intentar escuchar.
+
+## 2026-12-16 - Fase 15, primer bloque
+Compilacion estatica de Assembly-CSharp y Assembly-CSharp-Editor superada (0 errores). Registro: PHASE15_STATIC_BUILD_RESULTS.txt. git diff --check sin errores.
+Prueba preparada: Tools > Zombie Survival > Validate Phase 15 Settings and Input. Comprueba reparacion de opciones invalidas, limites, persistencia, teclado virtual reasignado y sensibilidad. Escribe Temp/phase15-settings-results.txt. NO EJECUTADA en esta sesion: acceso al editor por escritorio agotado; lanzamiento terminal sin log. Las pruebas runtime, la inspeccion visual y la medicion de rendimiento de cuatro jugadores siguen pendientes. No se declara Fase 15 superada.
+
+## 2026-12-16 - Fase 15, resultados de cierre
+
+| Grupo | Resultado | Evidencia |
+| --- | --- | --- |
+| Opciones, persistencia, valores invalidos, teclado y mando virtual | Superado | PHASE15_SETTINGS_RESULTS.txt |
+| Navegacion con mando, slider y retorno; captura cancelable con B | Superado | PHASE15_PLAY_RESULTS.txt |
+| Tienda con apertura reasignada a A: abrir, comprar sin cerrar y cerrar con B | Superado | PHASE15_PLAY_RESULTS.txt |
+| Cuatro camaras, 25 enemigos vivos, reduccion de FX y salida A* reutilizable | Superado | PHASE15_PLAY_RESULTS.txt |
+| Regresion de zombis | Superado | PHASE15_ZOMBIE_REGRESSION_RESULTS.txt |
+| Regresion local 2/3/4 y aislamiento de dispositivos | Superado | PHASE15_LOCAL_REGRESSION_RESULTS.txt |
+| Regresion de interfaz, pausa, historial, resultados y retorno | Superado | PHASE15_UI_REGRESSION_RESULTS.txt |
+| Cuatro procesos, tres temas/rondas y 180 eventos remotos por cliente | Superado | PHASE15_NETWORK_REGRESSION_RESULTS.txt |
+
+La bateria completa termino con PHASE 15 SUITE PASSED a partir de las 15:56. Despues de dos ajustes de interaccion en menus/tienda se repitio la prueba dirigida, que termino a las 16:01:28 con exito; no se repitio networking por cambios exclusivos de interfaz.
+Ultima medicion del editor: i5-11400H / RTX 3050 Laptop, cuatro vistas y 25 enemigos vivos; 686 frames durante ocho segundos, media 11,67 ms y percentil 95 de 16,53 ms, 434 busquedas A*. Son jugadores quietos: no se certifica el objetivo de 60 FPS en el ejecutable durante una partida completa ni en otros equipos.
+Capturas revisadas en Phase15Evidence: opciones ampliadas, cuatro vistas con etiquetas separadas e interfaz de regresion. Se conservaron los intentos fallidos/interrumpidos; las capturas historicas de Phase13 se restauraron tras archivar las nuevas en su carpeta propia.
+Quedan para la comprobacion final del proyecto: LAN entre ordenadores diferentes, mandos fisicos y rendimiento del ejecutable durante combate completo. Relay por codigo sigue pendiente de configurar servicios.
+
+Build Windows final de Fase 15 superado despues de los ajustes de interfaz; MainMenu/NetworkTest/LocalTest incluidos, DLL actualizada el 16-12-2026 a las 16:02:16. PHASE15_BUILD_RESULTS.txt conserva resultado nativo, duracion y SHA256. La red se verifico antes de los ultimos ajustes exclusivos de interfaz; estos se verificaron despues mediante la prueba dirigida de menu/tienda. No se afirma que la Fase 16 ni las pruebas en equipos fisicos esten completadas.

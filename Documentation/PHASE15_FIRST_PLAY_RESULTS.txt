@@ -1,0 +1,4 @@
+PASS: virtual gamepad navigates to options, adjusts slider and returns using B
+PHASE 15 MENUS AND PERFORMANCE FAILED: System.InvalidOperationException: Stress session lost actors
+  at ZombieSurvival.Editor.PhaseFifteenPlayValidation.Run () [0x007ad] in C:\ZombieSurvival2D\ZombieSurvival2D\Assets\Editor\PhaseFifteenPlayValidation.cs:71
+Exception: InvalidOperationException: Stress session lost actors

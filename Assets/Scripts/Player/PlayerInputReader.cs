@@ -44,8 +44,8 @@ namespace ZombieSurvival.Player
                 controller.SetMovementInput(Vector2.zero, false);
                 return;
             }
-            controller.SetMovementInput(move.ReadValue<Vector2>(), sprint.IsPressed());
-            if (dodge.WasPressedThisFrame()) controller.RequestDodge();
+            controller.SetMovementInput(AccessibleInput.Move, AccessibleInput.Sprint);
+            if (AccessibleInput.Dodge) controller.RequestDodge();
         }
         private void FixedUpdate()
         {

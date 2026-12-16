@@ -11,13 +11,16 @@ namespace ZombieSurvival.Zombies
         private ZombieHealth health;
         private ZombieNavigation navigation;
         private List<Vector2> path = new List<Vector2>();
-        private int waypoint;
+        private int waypoint, scheduleSlot;
+        private static int nextSchedule;
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] private static void ResetSchedule() => nextSchedule = 0;
         private float repath, attackCooldown, corpseTime = 0.4f;
         public bool HasAuthority { get; private set; } = true;
         public PlayerHealth Target { get; private set; }
         private readonly List<RaycastHit2D> sweep = new List<RaycastHit2D>(8);
         private void Awake()
         {
+            scheduleSlot = nextSchedule++ % 5;
             body = GetComponent<Rigidbody2D>(); health = GetComponent<ZombieHealth>();
             body.gravityScale = 0; body.constraints = RigidbodyConstraints2D.FreezeRotation;
             body.collisionDetectionMode = CollisionDetectionMode2D.Continuous; body.interpolation = RigidbodyInterpolation2D.Interpolate;
@@ -46,7 +49,7 @@ namespace ZombieSurvival.Zombies
                 var distance = ((Vector2)player.transform.position - body.position).sqrMagnitude;
                 if (distance < best) { best = distance; nearest = player; }
             }
-            if (nearest != Target) { Target = nearest; repath = 0; }
+            if (nearest != Target) { Target = nearest; path.Clear(); waypoint = 0; repath = scheduleSlot * 0.02f; }
             if (Target == null) { body.linearVelocity = Vector2.zero; return; }
             var targetPosition = Target.GetComponent<Rigidbody2D>() != null ? Target.GetComponent<Rigidbody2D>().position : (Vector2)Target.transform.position;
             if (Vector2.Distance(body.position, targetPosition) <= data.attackRange && navigation.ClearLine(body.position, targetPosition))
@@ -65,7 +68,7 @@ namespace ZombieSurvival.Zombies
             }
             if (repath <= 0)
             {
-                path = navigation.Grid.FindPath(body.position, targetPosition); waypoint = 0; repath = 0.5f;
+                path = navigation.Grid.FindPath(body.position, targetPosition, path); waypoint = 0; repath = 0.5f;
             }
             while (waypoint < path.Count && Vector2.Distance(body.position, path[waypoint]) < 0.12f) waypoint++;
             var sameCell = navigation.Grid.Cell(body.position) == navigation.Grid.Cell(targetPosition);

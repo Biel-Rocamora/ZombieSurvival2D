@@ -38,16 +38,23 @@ namespace ZombieSurvival.UI
             skin.button.fixedHeight = compact ? 26 : 38; skin.button.margin.top = skin.button.margin.bottom = compact ? 2 : 4;
             skin.button.fontSize = skin.label.fontSize = skin.textField.fontSize = skin.toggle.fontSize = compact ? 14 : 17;
             Title.fontSize = compact ? 26 : 38; Subtitle.fontSize = compact ? 16 : 21;
+            var scale = SettingsUI.Data?.interfaceScale ?? 1;
+            skin.button.fontSize = skin.label.fontSize = skin.textField.fontSize = skin.toggle.fontSize = Mathf.RoundToInt((compact ? 14 : 17) * scale);
+            skin.button.fixedHeight *= scale; skin.toggle.fixedHeight = 32 * scale; skin.textField.fixedHeight = 36 * scale;
+            Small.padding.top = Small.padding.bottom = 0; Small.fontSize = Mathf.RoundToInt(13 * scale); Muted.fontSize = Mathf.RoundToInt(14 * scale);
+            Muted.normal.textColor = SettingsUI.Data?.highContrast == true ? Color.white : new Color(0.63f, 0.73f, 0.81f);
+            Subtitle.normal.textColor = SettingsUI.Data?.highContrast == true ? Color.white : Pink;
             GUI.skin = skin; return new Restore(() => GUI.skin = old);
         }
         private sealed class Restore : IDisposable { private readonly Action action; public Restore(Action value) => action = value; public void Dispose() => action(); }
-        public static bool Button(string label, params GUILayoutOption[] options) { var clicked = GUILayout.Button(label, options); if (clicked) ClickSound(); return clicked; }
+        public static bool Button(string label, params GUILayoutOption[] options) { var clicked = MenuNavigation.Button(label, options); if (clicked) ClickSound(); return clicked; }
         public static bool Button(Rect rect, string label) { var clicked = GUI.Button(rect, label); if (clicked) ClickSound(); return clicked; }
         private static void ClickSound() { var system = Presentation.PresentationSystem.For(UnityEngine.SceneManagement.SceneManager.GetActiveScene()); if (system != null) system.Play(new Presentation.VisualEvent { cue = Presentation.Cue.Button }); }
         public static void Fill(Rect area, Color color) { var old = GUI.color; GUI.color = color; GUI.DrawTexture(area, Texture2D.whiteTexture); GUI.color = old; }
         public static void Background(float time)
         {
             Fill(new Rect(0, 0, Screen.width, Screen.height), Ink);
+            if (SettingsUI.Data?.reducedEffects == true) time = 0;
             for (var i = 0; i < 16; i++)
             {
                 var w = Screen.width / 12f; var x = i * w - time * 3 % w; var h = 100 + (i * 73 % 250);

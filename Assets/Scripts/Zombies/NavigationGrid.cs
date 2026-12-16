@@ -11,11 +11,16 @@ namespace ZombieSurvival.Zombies
         public readonly Vector2 Origin;
         public readonly float CellSize;
         private readonly bool[] open;
+        private readonly int[] cost, parent;
+        private readonly bool[] closed;
+        private readonly MinHeap queue = new MinHeap();
+        private static readonly int[] dx = { 1, 0, -1, 0 }, dy = { 0, 1, 0, -1 };
+        public int SearchCount { get; private set; }
         public NavigationGrid(int width, int height, Vector2 origin, float cellSize = 1)
         {
             if (width < 1 || height < 1 || cellSize <= 0) throw new ArgumentOutOfRangeException();
             Width = width; Height = height; Origin = origin; CellSize = cellSize;
-            open = new bool[width * height];
+            open = new bool[width * height]; cost = new int[open.Length]; parent = new int[open.Length]; closed = new bool[open.Length];
         }
         public bool Walkable(int x, int y) => x >= 0 && y >= 0 && x < Width && y < Height && open[y * Width + x];
         public void Set(int x, int y, bool value) => open[y * Width + x] = value;
@@ -27,15 +32,16 @@ namespace ZombieSurvival.Zombies
         }
         public bool Walkable(Vector2 position) { var p = Cell(position); return Walkable(p.x, p.y); }
         public List<Vector2> FindPath(Vector2 from, Vector2 to)
+            => FindPath(from, to, new List<Vector2>());
+        // Synchronous main-thread queries reuse workspace; each caller owns its output.
+        public List<Vector2> FindPath(Vector2 from, Vector2 to, List<Vector2> result)
         {
+            SearchCount++; result.Clear(); queue.Clear();
             var start = Cell(from); var goal = Cell(to);
-            var result = new List<Vector2>();
             if (!Walkable(start.x, start.y) || !Walkable(goal.x, goal.y)) return result;
             var source = start.y * Width + start.x; var destination = goal.y * Width + goal.x;
-            var cost = new int[open.Length]; var parent = new int[open.Length]; var closed = new bool[open.Length];
-            for (var i = 0; i < cost.Length; i++) { cost[i] = int.MaxValue; parent[i] = -1; }
-            var queue = new MinHeap(); cost[source] = 0; queue.Push(source, Heuristic(source, destination));
-            var dx = new[] { 1, 0, -1, 0 }; var dy = new[] { 0, 1, 0, -1 };
+            for (var i = 0; i < cost.Length; i++) { cost[i] = int.MaxValue; parent[i] = -1; closed[i] = false; }
+            cost[source] = 0; queue.Push(source, Heuristic(source, destination));
             while (queue.Count > 0)
             {
                 var cell = queue.Pop();
@@ -63,6 +69,7 @@ namespace ZombieSurvival.Zombies
         {
             private readonly List<(int cell, int priority)> heap = new List<(int, int)>();
             public int Count => heap.Count;
+            public void Clear() => heap.Clear();
             public void Push(int cell, int priority)
             {
                 heap.Add((cell, priority)); var i = heap.Count - 1;

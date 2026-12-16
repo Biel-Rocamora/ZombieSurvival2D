@@ -38,3 +38,9 @@ Fase 8 completada en orden tras commit de Fase 7; sin modificar la autorización
 2026-12-15 - Prompt literal: «continua». Objetivo: Fase 12 tras el commit c22b1f2, ciudad abandonada, hospital infectado y base militar. Se comparten generación y reglas, con selección de tema en LAN/local y escena de recorrido individual. Ante la caída del controlador de escritorio se solicitó refrescar Unity; respuesta del usuario: «He pulsado Ctrl+R en Unity». No se adelantan los menús finales ni las animaciones.
 2026-12-15 - Prompt literal: «continua». Se desarrolla Fase 13 tras 2c4ecf2: menú principal, sala, HUD, tienda y victoria con estética oscura/neón, opciones persistentes, historial y créditos. La conexión online expone IP directa y el estado real de Relay; no se configura un servicio externo ni se presenta Relay como operativo. Fase 14 no iniciada.
 2026-12-16 - Prompt literal: «Continua». Se desarrolla Fase 14 tras 250f3a8: recursos originales de audio/animación, eventos cosméticos locales y autoritativos, pooling y pruebas. Se mantienen los cambios del usuario fuera del commit y el push manual.
+
+## 2026-12-16 - Continuacion
+Usuario: «Continua donde te quedaste». Se inspecciona el repositorio real: Fase 14 cerrada en 54dc4ef. Se inicia el primer bloque de accesibilidad/optimizacion de Fase 15 y se documenta el bloqueo de acceso a Unity sin inventar resultados.
+
+## 2026-12-16 - Continuacion de Fase 15
+Usuario: «Continua». Se completa el bloque de controles de combate/tienda/clasificacion y botones de mando, navegacion sin teclado en menus, indicadores legibles y reutilizacion/escalonado de A*. Se recupera el acceso al editor, se ejecutan pruebas reales de entrada e interfaz y se miden cuatro vistas con 25 enemigos vivos. Se conservan fallos de pruebas y su correccion. La bateria incluye zombis, local, interfaz y cuatro procesos de red. No se realiza push.

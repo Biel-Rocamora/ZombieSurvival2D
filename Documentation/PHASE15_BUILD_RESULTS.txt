@@ -1,0 +1,7 @@
+FINAL WINDOWS DEVELOPMENT BUILD PASSED
+Unity 6000.7.0f1; MainMenu, NetworkTest, LocalTest
+Native BuildPlayer reports success; duration 26.772 seconds
+Assembly-CSharp.dll SHA256: addc9534ee7a2febaa38bce8a078111ce701bbb210af76b193c7bb2d1f592444
+Last native player-build record:
+{"success": true, "type": "PlayerBuildInfo", "version": 2, "phase": "Immediate", "time": 1797433347579, "processId": 26460, "steps": [{"description": "Call PrepareForBuild callbacks", "duration": 63}, {"description": "Call internal build started callbacks", "duration": 0}, {"description": "Preprocess Player", "duration": 1218}, {"description": "Save scenes before build", "duration": 1}, {"description": "Prepare For Build", "duration": 7}, {"description": "ProducePlayerScriptAssemblies", "duration": 8789}, {"description": "Verify Build setup", "duration": 1051}, {"description": "Prepare assets for target platform", "duration": 0}, {"description": "Prepare splash screen", "duration": 1}, {"description": "Run script only build", "duration": 58}, {"description": "Build scripts DLLs", "duration": 135}, {"description": "Postprocess built player", "duration": 14657}, {"description": "Call Post-Process callbacks", "duration": 792}], "duration": 26772}
+LAN build PASSED

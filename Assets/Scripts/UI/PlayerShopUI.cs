@@ -37,7 +37,7 @@ namespace ZombieSurvival.UI
             if (!playing() || !alive() || !ShopService.Near(gameObject, shops())) { Close(); return; }
             if (MainMenuUI.InputBlocked) return;
             if (!Application.isFocused) return;
-            var toggle = keyboard ? Keyboard.current?.eKey.wasPressedThisFrame == true : pad != null && pad.added && pad.buttonNorth.wasPressedThisFrame;
+            var toggle = keyboard ? AccessibleInput.Interact : pad != null && pad.added && (IsOpen ? pad.buttonNorth.wasPressedThisFrame : AccessibleInput.Pad(pad, SettingsUI.Data?.padInteract, "buttonNorth").wasPressedThisFrame);
             if (toggle) { if (IsOpen) Close(); else TryOpen(); return; }
             if (!IsOpen) return;
             if ((keyboard && MainMenuUI.Instance == null && Keyboard.current?.escapeKey.wasPressedThisFrame == true) || (!keyboard && pad?.buttonEast.wasPressedThisFrame == true)) { Close(); return; }
@@ -59,7 +59,7 @@ namespace ZombieSurvival.UI
             var pixels = view.pixelRect; var area = new Rect(pixels.x, Screen.height - pixels.yMax, pixels.width, pixels.height);
             if (!IsOpen)
             {
-                if (alive() && ShopService.Near(gameObject, shops())) GUI.Box(new Rect(area.x + 8, area.yMax - 80, Mathf.Min(300, area.width - 16), 28), keyboard ? "E: TIENDA" : "Y: TIENDA"); return;
+                if (alive() && ShopService.Near(gameObject, shops())) GUI.Box(new Rect(area.x + 8, area.yMax - 80, Mathf.Min(300, area.width - 16), 28), keyboard ? (SettingsUI.Data?.interactKey ?? "E") + ": TIENDA" : SettingsUI.PadLabel(SettingsUI.Data?.padInteract ?? "buttonNorth") + ": TIENDA"); return;
             }
             GUI.depth = -10;
             GUI.BeginGroup(area);
@@ -82,7 +82,7 @@ namespace ZombieSurvival.UI
             }
             GUILayout.EndScrollView();
             GUILayout.EndArea();
-            if (NeonUI.Button(new Rect(16, top + height - 34, area.width - 32, 26), keyboard ? "CERRAR (E / Esc)" : "CERRAR (Y / B)")) Close();
+            if (NeonUI.Button(new Rect(16, top + height - 34, area.width - 32, 26), keyboard ? "CERRAR (" + (SettingsUI.Data?.interactKey ?? "E") + " / Esc)" : "CERRAR (Y / B)")) Close();
             GUI.enabled = oldEnabled; GUI.EndGroup();
         }
     }

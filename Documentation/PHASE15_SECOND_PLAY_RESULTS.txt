@@ -1,0 +1,3 @@
+PHASE 15 MENUS AND PERFORMANCE FAILED: System.InvalidOperationException: Gamepad did not navigate Home to Settings
+  at ZombieSurvival.Editor.PhaseFifteenPlayValidation.Run () [0x002d0] in C:\ZombieSurvival2D\ZombieSurvival2D\Assets\Editor\PhaseFifteenPlayValidation.cs:50
+Exception: InvalidOperationException: Gamepad did not navigate Home to Settings

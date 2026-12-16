@@ -47,7 +47,7 @@ namespace ZombieSurvival.UI
             if (IsVerification && SceneManager.GetActiveScene().name == "MainMenu") { SceneManager.LoadScene("NetworkTest"); return; }
             if (!IsVerification) SettingsUI.Apply(true);
         }
-        public void Navigate(MenuPage page) { Page = page; scroll = Vector2.zero; }
+        public void Navigate(MenuPage page) { SettingsUI.CancelCapture(); MenuNavigation.Reset(); Page = page; scroll = Vector2.zero; }
         public void Pause(bool value)
         {
             if (Paused == value) return;
@@ -79,8 +79,14 @@ namespace ZombieSurvival.UI
         }
         private void Update()
         {
+            if (!InGame || Paused) MenuNavigation.Sample();
+            if (Gamepad.all.Any(p => p.buttonEast.wasPressedThisFrame))
+            {
+                if (SettingsUI.CapturingBinding) SettingsUI.CancelCapture();
+                else if (!InGame || Paused) Back();
+            }
             if (pendingPage.HasValue && network != null) { Navigate(pendingPage.Value); pendingPage = null; }
-            if (Application.isFocused && (Keyboard.current?.escapeKey.wasPressedThisFrame == true || Gamepad.all.Any(p => p.startButton.wasPressedThisFrame)))
+            if (!SettingsUI.CapturingBinding && Application.isFocused && (Keyboard.current?.escapeKey.wasPressedThisFrame == true || Gamepad.all.Any(p => p.startButton.wasPressedThisFrame)))
             {
                 Back();
             }
@@ -96,6 +102,7 @@ namespace ZombieSurvival.UI
         private void OnGUI()
         {
             if (IsVerification) return;
+            using var navigation = MenuNavigation.Begin();
             DrawCount++;
             GUI.depth = -100;
             using (NeonUI.Use())
@@ -105,8 +112,8 @@ namespace ZombieSurvival.UI
                     network != null ? network.Session.Manager.IsServer ? (Action)(() => { network.ReturnToLobby(); network.Ready(true); }) : null : () => local.Replay(), MainMenu); return; }
                 if (InGame && !Paused)
                 {
-                    if (network != null) { GameplayHUD.Wave(Camera.main, network.Wave); if (Keyboard.current?.tabKey.isPressed == true) VictoryScreenUI.DrawStandings(network.Latest?.standings); }
-                    else { foreach (var camera in local.Cameras) GameplayHUD.Wave(camera, local.Wave); if (Keyboard.current?.tabKey.isPressed == true) VictoryScreenUI.DrawStandings(local.Standings()); }
+                    if (network != null) { GameplayHUD.Wave(Camera.main, network.Wave); if (AccessibleInput.Standings) VictoryScreenUI.DrawStandings(network.Latest?.standings); }
+                    else { foreach (var camera in local.Cameras) GameplayHUD.Wave(camera, local.Wave); if (AccessibleInput.Standings) VictoryScreenUI.DrawStandings(local.Standings()); }
                     if (NeonUI.Button(new Rect(Screen.width - 132, Screen.height - 42, 124, 34), "ESC · MENÚ")) Pause(true); return;
                 }
                 NeonUI.Background(Time.unscaledTime);

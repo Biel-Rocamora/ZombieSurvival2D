@@ -32,12 +32,12 @@ namespace ZombieSurvival.Player
             if (!Application.isFocused || !controller.HasAuthority) return;
             var manager = GameManager.Instance;
             if (manager != null && manager.State.Current != GameState.Playing) return;
-            if (primary.WasPressedThisFrame()) inventory.Select(WeaponSlot.Primary);
-            if (secondary.WasPressedThisFrame()) inventory.Select(WeaponSlot.Secondary);
-            if (knife.WasPressedThisFrame()) inventory.Select(WeaponSlot.Knife);
-            if (reload.WasPressedThisFrame()) controller.TryReload();
-            if (melee.WasPressedThisFrame()) controller.TryMelee();
-            if (fire.WasPressedThisFrame() || (fire.IsPressed() && inventory.Current?.Data.automatic == true))
+            if (AccessibleInput.Primary) inventory.Select(WeaponSlot.Primary);
+            if (AccessibleInput.Secondary) inventory.Select(WeaponSlot.Secondary);
+            if (AccessibleInput.Knife) inventory.Select(WeaponSlot.Knife);
+            if (AccessibleInput.Reload) controller.TryReload();
+            if (AccessibleInput.Melee) controller.TryMelee();
+            if (AccessibleInput.Fire(inventory.Current?.Data.automatic == true))
                 controller.TryFire();
         }
     }

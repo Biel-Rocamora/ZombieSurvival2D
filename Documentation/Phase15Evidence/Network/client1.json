@@ -1,0 +1,15 @@
+{
+    "success": true,
+    "twoPlayers": true,
+    "serverInput": false,
+    "serverKill": false,
+    "moved": true,
+    "uniqueActors": true,
+    "peerCount": 4,
+    "visualEvents": 180,
+    "localEffects": 388,
+    "renderedRemoteEffects": 180,
+    "role": "client1",
+    "detail": "3 authoritative 30-kill results received; lobby and new map replay verified",
+    "checksum": "0dcee5512d924a2bfc80df455ee05187f9891c1f57fb72398373d0e606de4461"
+}

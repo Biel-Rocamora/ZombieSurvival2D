@@ -13,15 +13,15 @@ namespace ZombieSurvival.UI
         private static string portText;
         private static int localCount = 2;
         public static bool ValidEndpoint(string address, string port) => IPAddress.TryParse(address, out _) && ushort.TryParse(port, out var value) && value > 0;
-        private static void Themes(System.Action<MapTheme> set, MapTheme value) => set((MapTheme)GUILayout.Toolbar((int)value, new[] { "CIUDAD", "HOSPITAL", "BASE MILITAR" }));
+        private static void Themes(System.Action<MapTheme> set, MapTheme value) => set((MapTheme)MenuNavigation.Toolbar((int)value, new[] { "CIUDAD", "HOSPITAL", "BASE MILITAR" }));
         public static void DrawConnection(NetworkGameManager game, bool online)
         {
             var data = SettingsUI.Data; portText = portText ?? data.port.ToString();
             GUILayout.Label(online ? "CONEXIÓN ONLINE" : "RED LOCAL", NeonUI.Title);
             GUILayout.Label(online ? "Conexión directa por IP pública. Relay por código requiere configurar los servicios de Unity; aún no está disponible. El anfitrión necesita conectividad UDP en el puerto elegido." : "Conecta equipos en la misma red. Usa la IP local del anfitrión y el mismo puerto UDP.", NeonUI.Muted);
-            GUILayout.Label("Nombre"); data.playerName = GUILayout.TextField(data.playerName, 20);
-            GUILayout.Label("IP del anfitrión"); data.address = GUILayout.TextField(data.address, 64);
-            GUILayout.Label("Puerto UDP"); portText = GUILayout.TextField(portText, 5);
+            GUILayout.Label("Nombre"); data.playerName = MenuNavigation.TextField(data.playerName, 20);
+            GUILayout.Label("IP del anfitrión"); data.address = MenuNavigation.TextField(data.address, 64);
+            GUILayout.Label("Puerto UDP"); portText = MenuNavigation.TextField(portText, 5);
             GUILayout.Label("Ambientación al crear sala", NeonUI.Subtitle); Themes(v => game.SelectedTheme = v, game.SelectedTheme);
             var valid = ValidEndpoint(data.address, portText); GUI.enabled = valid;
             if (NeonUI.Button("CREAR PARTIDA")) Connect(game, true); if (NeonUI.Button("UNIRSE A PARTIDA")) Connect(game, false); GUI.enabled = true;
@@ -58,8 +58,8 @@ namespace ZombieSurvival.UI
         public static void DrawLocal(LocalMultiplayerManager game, System.Action back)
         {
             GUILayout.Label("PANTALLA DIVIDIDA", NeonUI.Title); Themes(v => game.SelectedTheme = v, game.SelectedTheme);
-            localCount = GUILayout.Toolbar(localCount - 2, new[] { "2 JUGADORES", "3 JUGADORES", "4 JUGADORES" }) + 2;
-            game.UseKeyboardForFirst = GUILayout.Toggle(game.UseKeyboardForFirst, "J1 con teclado y ratón");
+            localCount = MenuNavigation.Toolbar(localCount - 2, new[] { "2 JUGADORES", "3 JUGADORES", "4 JUGADORES" }) + 2;
+            game.UseKeyboardForFirst = MenuNavigation.Toggle(game.UseKeyboardForFirst, "J1 con teclado y ratón");
             var required = localCount - (game.UseKeyboardForFirst ? 1 : 0);
             GUILayout.Label("Mandos detectados: " + Gamepad.all.Count + " · Necesarios: " + required, NeonUI.Subtitle);
             GUILayout.Label("WASD mover · Shift correr · Espacio esquivar · R recargar · E tienda\nMando: sticks mover/apuntar · RT disparar · A esquivar · X recargar · Y tienda · Start pausa", NeonUI.Muted);

@@ -1,0 +1,10 @@
+Menu step 0: selected=1, count=7, pad=True, draws=358
+Menu step 1: selected=2, count=7, pad=True, draws=502
+Menu step 2: selected=3, count=7, pad=True, draws=648
+Submit: selected=0, count=34, pad=True, page=Settings
+PASS: virtual gamepad navigates to options, adjusts slider and returns using B
+MEASURED EDITOR ONLY: 11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz / NVIDIA GeForce RTX 3050 Laptop GPU; four views, 25 live enemies; 686 frames; mean 11,67 ms; p95 16,53 ms; searches 434
+This is an editor diagnostic with idle players, not proof of 60 FPS in the standalone build or four separate computers.
+PASS: controller B cancels keyboard capture; remapped A opens shop, A purchases without closing and B closes
+PASS: four-player/25-enemy editor stress; reduced FX keeps events; reusable shortest-path output and invalid-path reset
+PHASE 15 MENUS AND PERFORMANCE PASSED
