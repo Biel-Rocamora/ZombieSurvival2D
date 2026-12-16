@@ -28,6 +28,9 @@ namespace ZombieSurvival.Player
         public IReadOnlyList<Camera> Cameras => cameras;
         public MapDescription Map { get; private set; }
         public bool Running => players.Count > 0;
+        public string Message => message;
+        public ZombieSurvival.Gameplay.PlayerResult[] Standings() => match.Standings();
+        public bool Replay() => StartLocal(players.Count, activeDevices);
         public bool UseKeyboardForFirst = true;
         public MapTheme SelectedTheme { get; set; }
         private ZombieSurvival.Gameplay.CompetitiveMatch match;
@@ -122,6 +125,7 @@ namespace ZombieSurvival.Player
         private void Update() => SimulateWaves(Time.deltaTime);
         private void OnGUI()
         {
+            if (MainMenuUI.Instance != null) return;
             if (Running && Result != null) { VictoryScreenUI.Draw(Result, StopLocal, () => StartLocal(players.Count, activeDevices)); return; }
             if (!Running)
             {

@@ -15,7 +15,9 @@ namespace ZombieSurvival.Editor
         public static void Build()
         {
             var result = BuildPipeline.BuildPlayer(new BuildPlayerOptions {
-                scenes = System.IO.File.Exists(CompleteProjectGenerator.Root + "/Scenes/LocalTest.unity")
+                scenes = System.IO.File.Exists(CompleteProjectGenerator.Root + "/Scenes/MainMenu.unity")
+                    ? new[] { CompleteProjectGenerator.Root + "/Scenes/MainMenu.unity", CompleteProjectGenerator.Root + "/Scenes/NetworkTest.unity", CompleteProjectGenerator.Root + "/Scenes/LocalTest.unity" }
+                    : System.IO.File.Exists(CompleteProjectGenerator.Root + "/Scenes/LocalTest.unity")
                     ? new[] { CompleteProjectGenerator.Root + "/Scenes/NetworkTest.unity", CompleteProjectGenerator.Root + "/Scenes/LocalTest.unity" }
                     : new[] { CompleteProjectGenerator.Root + "/Scenes/NetworkTest.unity" }, target = BuildTarget.StandaloneWindows64,
                 locationPathName = "Builds/LAN/ZombieSurvival2D.exe", options = BuildOptions.Development });

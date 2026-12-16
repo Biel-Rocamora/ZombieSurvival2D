@@ -138,11 +138,11 @@ namespace ZombieSurvival.Editor
         }
         internal static bool Equivalent(MatchResult a, MatchResult b)
         {
-            if (a.theme != b.theme || a.round != b.round || a.winnerId != b.winnerId || a.winnerName != b.winnerName || a.mapChecksum != b.mapChecksum || Math.Abs(a.elapsed - b.elapsed) > 0.000001 || a.standings.Length != b.standings.Length) return false;
+            if (a.id != b.id || a.theme != b.theme || a.round != b.round || a.winnerId != b.winnerId || a.winnerName != b.winnerName || a.mapChecksum != b.mapChecksum || Math.Abs(a.elapsed - b.elapsed) > 0.000001 || a.standings.Length != b.standings.Length) return false;
             for (var i = 0; i < a.standings.Length; i++)
             {
                 var x = a.standings[i]; var y = b.standings[i];
-                if (x.id != y.id || x.number != y.number || x.name != y.name || x.kills != y.kills || x.damage != y.damage || x.shots != y.shots || x.coins != y.coins || x.accuracy != y.accuracy || Math.Abs(x.lastKillTime - y.lastKillTime) > 0.000001) return false;
+                if (x.id != y.id || x.number != y.number || x.name != y.name || x.kills != y.kills || x.deaths != y.deaths || x.damage != y.damage || x.shots != y.shots || x.coins != y.coins || x.accuracy != y.accuracy || Math.Abs(x.lastKillTime - y.lastKillTime) > 0.000001) return false;
             }
             return true;
         }

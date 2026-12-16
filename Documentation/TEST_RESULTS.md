@@ -203,3 +203,27 @@ Evidencias principales: PHASE12_RULES_TEST_RESULTS.txt, PHASE12_NETWORK_TEST_RES
 Regresión adicional de mapas: PHASE12_MAP_REGRESSION_RESULTS.txt supera cien semillas, A*, tamaños/semillas extremas, JSON/corrección, generación física, autoridad, dos regeneraciones y aparición automática de zombis. Se conservan por separado el primer fallo de espera y el intento interrumpido.
 Regresión adicional de tiendas: PHASE12_SHOP_REGRESSION_RESULTS.txt supera compras con cuatro procesos Windows y tres compradores remotos; costes exactos, equipo/mejoras/munición/salud replicados y rechazo de repetición/falsificación. Se guarda el JSON individual en Phase12Evidence/shops/. Logs inspeccionados sin excepciones/errores del juego.
 La compilación estática final también supera todos los scripts: advertencia CS1701 propia del ensamblado del comprobador y CS4014 ya existentes en limpiezas de las validaciones 10/11. Build Windows actualizado en Builds/LAN/. Las modificaciones temporales de preloadedAssets generadas durante pruebas se restauran al estado inicial.
+## Fase 13 — 2026-12-16
+
+| Comprobación | Resultado |
+| --- | --- |
+| Generación de MainMenu repetida y orden del build | Superada; GUID conservado y menú como primera escena |
+| Perfil de opciones aislado | Guardado/recarga, límites, nombre normalizado y recuperación de JSON corrupto superados |
+| Dirección/puerto | IP inválida, puerto 0 y 65536 rechazados; IP/puerto válidos aceptados |
+| Menú principal, opciones, estadísticas y créditos | OnGUI renderiza las cuatro páginas sin errores |
+| Ruta LAN desde menú y creación de host | Superada con sala real, ID de 8 caracteres y bloqueo de inicio con un solo jugador |
+| Regreso al menú desde red | Superado; NetworkSessionManager persistente retirado |
+| Pausa | Local detiene el reloj y bloquea mando virtual; red mantiene el reloj y bloquea entrada local |
+| Tienda y Escape | Se abre cerca del marcador; volver cierra tienda sin abrir pausa |
+| Resultados e historial | Una muerte autoritativa registrada, dos participantes locales guardados y duplicados rechazados |
+| Revancha y regreso al menú | Superados; muertes reiniciadas y reloj restaurado |
+| Regresión de pantalla dividida | Dos/tres/cuatro participantes, viewports e indicadores, asignación de mandos virtuales y desconexión superados |
+| Regresión Windows desde MainMenu | Cuatro procesos, tres temas/rondas, 90 bajas aceleradas y resultados iguales en los cuatro participantes |
+| Revisión visual | Cinco capturas reales: menú, sala, HUD local, tienda y victoria; formato compacto y cierre fijo de tienda revisados |
+| Mandos físicos, LAN física y conexión WAN directa | Pendientes de prueba manual |
+| Relay por código | Pendiente de configuración de servicios; se indica en el menú |
+
+Informes: PHASE13_INTERFACE_TEST_RESULTS.txt, PHASE13_LOCAL_REGRESSION_RESULTS.txt y PHASE13_NETWORK_REGRESSION_RESULTS.txt. Datos originales en Phase13Evidence/ y capturas en InterfacePreviews/. Se conserva la primera validación y la siguiente revisión visual por separado. La regresión de red reutiliza el comprobador de Fase 12 con el build de Fase 13: de ahí su etiqueta interna PHASE 12 NETWORK PASSED. Los bots saltan desde la primera escena MainMenu a NetworkTest, mientras el usuario entra por el menú.
+Las capturas de victoria de las pruebas locales usan registros de bajas otorgados por la API para verificar interfaz e historial; no se presentan como una partida humana ni como impactos de proyectil. La regresión de cuatro procesos sí usa 90 bajas por proyectiles y objetivos acelerados de 1 HP. No mide balance ni conectividad entre ordenadores físicos.
+Los perfiles reales y el modo de pantalla del usuario no se modifican por la validación: SaveManager usa una ruta temporal exclusiva en el editor. Los ajustes de volumen y reloj se restauran al terminar.
+Compilación Windows final tras los ajustes visuales: LAN build PASSED, registrada en PHASE13_BUILD_RESULTS.txt. No se repite la prueba de combate después de esos ajustes de tamaños/orden de dibujo; las reglas de autoridad y networking permanecen iguales a las de la regresión superada.

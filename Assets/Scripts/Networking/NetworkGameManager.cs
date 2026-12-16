@@ -44,6 +44,8 @@ namespace ZombieSurvival.Networking
         public bool WaveTestMode { get; set; }
         public bool ShopTestMode { get; set; }
         public MapTheme SelectedTheme { get; set; }
+        public string Notice => notice;
+        public string RoomCode => handshake?.session?.Substring(0, 8) ?? "Recibiendo…";
         public int CurrentRound => session.Manager.IsServer ? match.Round : Latest?.round ?? 0;
         public ZombieSurvival.Gameplay.MatchResult Result => session.Manager.IsServer
             ? (match.Phase == ZombieSurvival.Gameplay.MatchPhase.Finished ? match.Result : null) : (Latest != null && Latest.finished ? Latest.result : null);
@@ -369,7 +371,7 @@ namespace ZombieSurvival.Networking
         private void ReadInput()
         {
             var actor = LocalPlayer; if (actor == null || !IsPlaying) return;
-            if (actor.GetComponent<ZombieSurvival.UI.PlayerShopUI>()?.IsOpen == true)
+            if (ZombieSurvival.UI.MainMenuUI.InputBlocked || actor.GetComponent<ZombieSurvival.UI.PlayerShopUI>()?.IsOpen == true)
             {
                 pending.move = Vector2.zero; pending.sprint = pending.dodge = pending.reload = pending.fire = pending.melee = false; pending.slot = -1;
                 inputTime -= Time.unscaledDeltaTime; if (inputTime <= 0) { inputTime = 0.05f; Submit(pending); } return;
@@ -403,7 +405,7 @@ namespace ZombieSurvival.Networking
         }
         private void OnGUI()
         {
-            if (TestMode) return;
+            if (TestMode || ZombieSurvival.UI.MainMenuUI.Instance != null) return;
             if (Result != null) { ZombieSurvival.UI.VictoryScreenUI.Draw(Result, ReturnToLobby, session.Manager.IsServer ? (Action)(() => { ReturnToLobby(); Ready(true); }) : null); return; }
             if (IsPlaying)
             {

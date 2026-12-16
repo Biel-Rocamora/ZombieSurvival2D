@@ -35,11 +35,12 @@ namespace ZombieSurvival.UI
         {
             if (view == null || playing == null) return;
             if (!playing() || !alive() || !ShopService.Near(gameObject, shops())) { Close(); return; }
+            if (MainMenuUI.InputBlocked) return;
             if (!Application.isFocused) return;
             var toggle = keyboard ? Keyboard.current?.eKey.wasPressedThisFrame == true : pad != null && pad.added && pad.buttonNorth.wasPressedThisFrame;
             if (toggle) { if (IsOpen) Close(); else TryOpen(); return; }
             if (!IsOpen) return;
-            if ((keyboard && Keyboard.current?.escapeKey.wasPressedThisFrame == true) || (!keyboard && pad?.buttonEast.wasPressedThisFrame == true)) { Close(); return; }
+            if ((keyboard && MainMenuUI.Instance == null && Keyboard.current?.escapeKey.wasPressedThisFrame == true) || (!keyboard && pad?.buttonEast.wasPressedThisFrame == true)) { Close(); return; }
             if (!keyboard && pad != null && pad.added)
             {
                 var products = catalog.Products(levels()).ToArray();
@@ -47,25 +48,30 @@ namespace ZombieSurvival.UI
                 if (pad.dpad.down.wasPressedThisFrame) selected = (selected + 1) % products.Length;
                 if (pad.leftShoulder.wasPressedThisFrame) replace = !replace;
                 if (pad.buttonSouth.wasPressedThisFrame) Buy(products[selected].id, replace);
-                scroll.y = selected * 65;
+                scroll.y = 90 + selected * 65;
             }
         }
         private void OnGUI()
         {
+            if (MainMenuUI.InputBlocked) return;
+            using var theme = NeonUI.Use();
             if (view == null || catalog == null || playing == null || !playing()) return;
             var pixels = view.pixelRect; var area = new Rect(pixels.x, Screen.height - pixels.yMax, pixels.width, pixels.height);
             if (!IsOpen)
             {
                 if (alive() && ShopService.Near(gameObject, shops())) GUI.Box(new Rect(area.x + 8, area.yMax - 80, Mathf.Min(300, area.width - 16), 28), keyboard ? "E: TIENDA" : "Y: TIENDA"); return;
             }
+            GUI.depth = -10;
             GUI.BeginGroup(area);
             var oldEnabled = GUI.enabled; GUI.enabled = oldEnabled && keyboard;
-            var height = Mathf.Max(150, area.height - 155);
-            GUILayout.BeginArea(new Rect(8, 78, area.width - 16, height), GUI.skin.box);
+            var top = area.height < 320 ? 8 : 112;
+            var height = area.height - top - 12;
+            GUI.Box(new Rect(8, top, area.width - 16, height), GUIContent.none);
+            GUILayout.BeginArea(new Rect(16, top + 8, area.width - 32, Mathf.Max(24, height - 48)));
+            scroll = GUILayout.BeginScrollView(scroll);
             GUILayout.Label("TIENDA | Monedas " + coins() + (keyboard ? "" : " | A: comprar"));
             replace = GUILayout.Toggle(replace, "Confirmar reemplazo de arma (LB)");
             GUILayout.Label(Feedback);
-            scroll = GUILayout.BeginScrollView(scroll, GUILayout.Height(Mathf.Max(40, height - 108)));
             var rows = catalog.Products(levels()).ToArray();
             for (var i = 0; i < rows.Length; i++)
             {
@@ -75,8 +81,9 @@ namespace ZombieSurvival.UI
                 GUI.backgroundColor = old; GUILayout.Label(product.detail, GUILayout.Height(30));
             }
             GUILayout.EndScrollView();
-            if (GUILayout.Button(keyboard ? "CERRAR (E / Esc)" : "CERRAR (Y / B)")) Close();
-            GUILayout.EndArea(); GUI.enabled = oldEnabled; GUI.EndGroup();
+            GUILayout.EndArea();
+            if (GUI.Button(new Rect(16, top + height - 34, area.width - 32, 26), keyboard ? "CERRAR (E / Esc)" : "CERRAR (Y / B)")) Close();
+            GUI.enabled = oldEnabled; GUI.EndGroup();
         }
     }
 }

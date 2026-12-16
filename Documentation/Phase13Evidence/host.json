@@ -1,0 +1,12 @@
+{
+    "success": true,
+    "twoPlayers": false,
+    "serverInput": true,
+    "serverKill": true,
+    "moved": false,
+    "uniqueActors": true,
+    "peerCount": 4,
+    "role": "host",
+    "detail": "3 complete 30-kill rounds, frozen results received by all peers and replay completed",
+    "checksum": "0dcee5512d924a2bfc80df455ee05187f9891c1f57fb72398373d0e606de4461"
+}

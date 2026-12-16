@@ -1,0 +1,14 @@
+Fase 13 - Windows x64 - 2026-12-16
+Build final tras revisión compacta de menú, HUD y tienda.
+Escenas: MainMenu, NetworkTest, LocalTest
+Evidencia textual del editor:
+Asset Pipeline Refresh (id=0d86dd543897f324ba8194867725088c): Total: 0.248 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+Refreshing native plugins compatible for Editor in 15.69 ms, found 6 plugins.
+Asset Pipeline Refresh (id=53a816545fe02094e9f490fc60007ef4): Total: 0.190 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+##utp:{"success":true,"type":"PlayerBuildInfo","version":2,"phase":"Immediate","time":1797429358965,"processId":26460,"steps":[{"description":"Call PrepareForBuild callbacks","duration":65},{"description":"Call internal build started callbacks","duration":0},{"description":"Preprocess Player","duration":2351},{"description":"Save scenes before build","duration":1},{"description":"Prepare For Build","duration":9},{"description":"ProducePlayerScriptAssemblies","duration":36831},{"description":"Verify Build setup","duration":1053},{"description":"Prepare assets for target platform","duration":3},{"description":"Prepare splash screen","duration":8},{"description":"Run script only build","duration":69},{"description":"Build scripts DLLs","duration":133},{"description":"Postprocess built player","duration":21681},{"description":"Call Post-Process callbacks","duration":861}],"duration":63065}
+Serialization during BuildPlayer: 883.61 ms / 5718.5 KB (read 19.25 ms / 3331.5 KB, write 864.36 ms / 2387.0 KB)
+LAN build PASSED
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[])

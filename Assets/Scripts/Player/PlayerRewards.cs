@@ -6,6 +6,10 @@ namespace ZombieSurvival.Player
     public sealed class PlayerRewards : MonoBehaviour
     {
         public int Kills { get; private set; }
+        public int Deaths { get; private set; }
+        private void OnEnable() { var hp = GetComponent<PlayerHealth>(); if (hp != null) hp.Died += RecordDeath; }
+        private void OnDisable() { var hp = GetComponent<PlayerHealth>(); if (hp != null) hp.Died -= RecordDeath; }
+        private void RecordDeath() { if (!Locked) Deaths++; }
         public int Coins { get; private set; } = 500;
         public int DamageDealt { get; private set; }
         public int Shots { get; private set; }
@@ -17,6 +21,6 @@ namespace ZombieSurvival.Player
         public void RecordKill(int reward) { if (Locked) return; Kills++; Coins += Mathf.Max(0, reward); KillRecorded?.Invoke(); }
         public void RecordDamage(int amount, bool projectile) { if (Locked) return; DamageDealt += Mathf.Max(0, amount); if (projectile && amount > 0) Hits++; }
         public void RecordShot(int count) { if (Locked) return; Shots++; Projectiles += Mathf.Max(1, count); }
-        public void ResetRound() { Kills = DamageDealt = Shots = Projectiles = Hits = 0; Coins = 500; Locked = false; }
+        public void ResetRound() { Kills = Deaths = DamageDealt = Shots = Projectiles = Hits = 0; Coins = 500; Locked = false; }
     }
 }

@@ -1,7 +1,7 @@
 # Zombie Survival 2D Multiplayer
 
-Implementación incremental de las **fases 1 a 12** del punto 33 de Documentation/MASTER_PROMPT.md.
-Unity **6000.7.0f1**, URP 2D y Unity Input System. La siguiente fase es la Fase 13: interfaces y menús.
+Implementación incremental de las **fases 1 a 13** del punto 33 de Documentation/MASTER_PROMPT.md.
+Unity **6000.7.0f1**, URP 2D y Unity Input System. La siguiente fase es la Fase 14: sonidos, animaciones y efectos.
 
 ## Abrir y generar
 
@@ -201,3 +201,13 @@ Para inspeccionarlos: abrir Assets/Generated/Scenes/EnvironmentTest.unity y puls
 Los objetos bloquean su huella real en física y navegación; las posiciones reservadas de jugadores, zombis y tiendas siguen accesibles. Tema, habitaciones y objetos forman parte del checksum y de la reconstrucción en clientes (formato de mapa 2, protocolo 5).
 Pruebas repetibles: Tools > Zombie Survival > Validate Phase 12 Rules and Art / Validate Phase 12 Network (three themes).
 Las capturas reales están en Documentation/EnvironmentPreviews/. Personajes, animaciones y efectos siguen pendientes de la Fase 14; la interfaz definitiva corresponde a la Fase 13.
+
+## Fase 13: interfaz y menús
+La entrada del juego es Assets/Generated/Scenes/MainMenu.unity. Generate Complete Project la crea y conserva su GUID. El build Windows arranca en este menú; los modos de validación explícitos saltan a NetworkTest.
+El menú ofrece conexión online directa por IP, LAN, pantalla dividida, opciones, estadísticas, créditos y salir. El fondo original incluye edificios, luces, siluetas de zombis y niebla en movimiento. Los paneles permiten desplazarse si no caben en la ventana.
+La sala muestra participantes, host, estado preparado, tema actual y siguiente, e ID de sesión copiable. El ID es diagnóstico: para unirse se introduce IP y puerto; Relay por código sigue pendiente de configurar servicios. Se exigen de 2 a 4 jugadores preparados.
+Esc o Start abre el menú de pausa. En local detiene a todos; en red la partida continúa y solo se bloquean tus controles: sigues siendo vulnerable. Escape cierra primero una tienda abierta. Abandonar pide confirmación y limpia la conexión antes de volver al menú.
+Opciones: volumen general, pantalla completa, indicadores, distancias y nombre. GUARDAR OPCIONES las conserva entre ejecuciones. Los JSON se guardan en la subcarpeta Profile de Application.persistentDataPath, con copia .bak al reemplazarlos.
+El HUD incluye salud, arma, munición, recarga, monedas, bajas, objetivo y oleada por cámara. Tab muestra la clasificación. Victoria muestra también muertes, daño, disparos, precisión y duración, con regreso a sala, revancha y menú principal.
+El historial conserva hasta 100 participaciones terminadas del equipo, sin duplicar la misma ronda/jugador. En LAN se registra solo al participante del proceso; en local, a cada participante. Una partida abandonada no cuenta como terminada.
+Validación repetible: Tools > Zombie Survival > Validate Phase 13 Interfaces. Usa un perfil temporal y mando virtual sin tocar tus partidas guardadas. La navegación completa con mandos y los ajustes ampliados de accesibilidad corresponden a Fase 15.

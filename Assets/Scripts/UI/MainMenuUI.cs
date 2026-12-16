@@ -1,0 +1,170 @@
+using System;
+using System.Linq;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
+using ZombieSurvival.Networking;
+using ZombieSurvival.Persistence;
+using ZombieSurvival.Player;
+namespace ZombieSurvival.UI
+{
+    public enum MenuPage { Home, Lan, Online, Settings, Statistics, Credits }
+    [DefaultExecutionOrder(1000)] public sealed class MainMenuUI : MonoBehaviour
+    {
+        public static MainMenuUI Instance { get; private set; }
+        public static bool InputBlocked => Instance != null && Instance.Paused;
+        public MenuPage Page { get; private set; }
+        public bool Paused { get; private set; }
+        public int DrawCount { get; private set; }
+        private NetworkGameManager network;
+        private LocalMultiplayerManager local;
+        private Vector2 scroll;
+        private string recorded;
+        private float previousScale = 1;
+        private bool confirmLeave;
+        public bool InGame => network != null ? network.IsPlaying : local != null && local.Running && local.Result == null;
+        public static bool IsVerification => Environment.GetCommandLineArgs().Contains("--zs-role");
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] private static void Reset() { Instance = null; pendingPage = null; }
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)] private static void Register() { SceneManager.sceneLoaded -= Loaded; SceneManager.sceneLoaded += Loaded; }
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)] private static void Initial() => Install();
+        private static void Loaded(Scene scene, LoadSceneMode mode) { if (mode == LoadSceneMode.Single) Install(); }
+        private static void Install()
+        {
+            if (IsVerification) return;
+            var name = SceneManager.GetActiveScene().name;
+            if (name != "MainMenu" && name != "NetworkTest" && name != "LocalTest") return;
+            if (UnityEngine.Object.FindAnyObjectByType<MainMenuUI>() == null) new GameObject("Application interface").AddComponent<MainMenuUI>();
+        }
+        private void Awake()
+        {
+            if (IsVerification) return;
+            Instance = this; SettingsUI.Load();
+            network = UnityEngine.Object.FindAnyObjectByType<NetworkGameManager>(); local = UnityEngine.Object.FindAnyObjectByType<LocalMultiplayerManager>();
+            Page = network != null ? MenuPage.Lan : MenuPage.Home;
+        }
+        private void Start()
+        {
+            if (IsVerification && SceneManager.GetActiveScene().name == "MainMenu") { SceneManager.LoadScene("NetworkTest"); return; }
+            if (!IsVerification) SettingsUI.Apply(true);
+        }
+        public void Navigate(MenuPage page) { Page = page; scroll = Vector2.zero; }
+        public void Pause(bool value)
+        {
+            if (Paused == value) return;
+            Paused = value; confirmLeave = false; Navigate(MenuPage.Home);
+            if (value) { previousScale = Time.timeScale; if (local != null) Time.timeScale = 0; }
+            else if (local != null) Time.timeScale = previousScale;
+        }
+        public void OpenNetwork(bool online)
+        {
+            var next = online ? MenuPage.Online : MenuPage.Lan;
+            if (network != null) { Navigate(next); return; }
+            pendingPage = next; SceneManager.LoadScene("NetworkTest");
+        }
+        private static MenuPage? pendingPage;
+        private void CloseSession() { if (network == null) return; network.Session.StopSession(); Destroy(network.Session.gameObject); }
+        public void OpenLocal() { Pause(false); CloseSession(); SceneManager.LoadScene("LocalTest"); }
+        public void MainMenu()
+        {
+            Pause(false); CloseSession(); local?.StopLocal(); SceneManager.LoadScene("MainMenu");
+        }
+        private void OnDestroy() { if (Paused && local != null) Time.timeScale = previousScale; if (Instance == this) Instance = null; }
+        public void Back()
+        {
+            var store = UnityEngine.Object.FindObjectsByType<PlayerShopUI>().FirstOrDefault(s => s.IsOpen);
+            if (store != null) store.Close();
+            else if (Paused && Page == MenuPage.Settings) Navigate(MenuPage.Home);
+            else if (InGame || Paused) Pause(!Paused);
+            else if (Page != MenuPage.Home && (network == null || !network.Session.Manager.IsListening)) Navigate(MenuPage.Home);
+        }
+        private void Update()
+        {
+            if (pendingPage.HasValue && network != null) { Navigate(pendingPage.Value); pendingPage = null; }
+            if (Application.isFocused && (Keyboard.current?.escapeKey.wasPressedThisFrame == true || Gamepad.all.Any(p => p.startButton.wasPressedThisFrame)))
+            {
+                Back();
+            }
+            var result = network != null ? network.Result : local != null ? local.Result : null;
+            if (result != null && recorded != result.id)
+            {
+                recorded = result.id;
+                if (network != null && network.LocalPlayer != null) SaveManager.Record(result, network.LocalPlayer.Number);
+                else if (local != null) foreach (var actor in local.Players) SaveManager.Record(result, actor.Number);
+                if (Paused) Pause(false);
+            }
+        }
+        private void OnGUI()
+        {
+            if (IsVerification) return;
+            DrawCount++;
+            GUI.depth = -100;
+            using (NeonUI.Use())
+            {
+                var result = network != null ? network.Result : local != null ? local.Result : null;
+                if (result != null) { VictoryScreenUI.Draw(result, network != null ? network.ReturnToLobby : (Action)local.StopLocal,
+                    network != null ? network.Session.Manager.IsServer ? (Action)(() => { network.ReturnToLobby(); network.Ready(true); }) : null : () => local.Replay(), MainMenu); return; }
+                if (InGame && !Paused)
+                {
+                    if (network != null) { GameplayHUD.Wave(Camera.main, network.Wave); if (Keyboard.current?.tabKey.isPressed == true) VictoryScreenUI.DrawStandings(network.Latest?.standings); }
+                    else { foreach (var camera in local.Cameras) GameplayHUD.Wave(camera, local.Wave); if (Keyboard.current?.tabKey.isPressed == true) VictoryScreenUI.DrawStandings(local.Standings()); }
+                    if (GUI.Button(new Rect(Screen.width - 132, Screen.height - 42, 124, 34), "ESC · MENÚ")) Pause(true); return;
+                }
+                NeonUI.Background(Time.unscaledTime);
+                var width = Mathf.Min(800, Screen.width - 32); var height = Mathf.Min(700, Screen.height - 36);
+                GUILayout.BeginArea(new Rect((Screen.width - width) / 2, (Screen.height - height) / 2, width, height), GUI.skin.box);
+                scroll = GUILayout.BeginScrollView(scroll);
+                if (Paused)
+                {
+                    GUILayout.Label("PAUSA", NeonUI.Title); GUILayout.Label(network != null ? "La partida en red continúa. Tu jugador sigue siendo vulnerable." : "Partida local detenida para todos los jugadores.", NeonUI.Muted);
+                    if (Page == MenuPage.Settings) { SettingsUI.Draw(); if (GUILayout.Button("VOLVER")) Navigate(MenuPage.Home); }
+                    else { if (GUILayout.Button("CONTINUAR")) Pause(false); if (GUILayout.Button("OPCIONES")) Navigate(MenuPage.Settings); LeaveButton(); }
+                }
+                else if (network != null && network.Session.Manager.IsListening) LobbyUI.Draw(network, () => confirmLeave = true);
+                else if (local != null) LobbyUI.DrawLocal(local, MainMenu);
+                else DrawPage();
+                if (confirmLeave)
+                {
+                    GUILayout.Label("¿Abandonar la sesión? Si eres anfitrión se cerrará para todos.", NeonUI.Subtitle);
+                    if (GUILayout.Button("CONFIRMAR · MENÚ PRINCIPAL")) MainMenu(); if (GUILayout.Button("CANCELAR")) confirmLeave = false;
+                }
+                GUILayout.EndScrollView(); GUILayout.EndArea();
+                GUI.Label(new Rect(18, Screen.height - 28, Screen.width - 36, 24), "ZOMBIE SURVIVAL 2D  /  2–4 JUGADORES  /  30 BAJAS PARA GANAR", NeonUI.Small);
+            }
+        }
+        private void LeaveButton() { if (GUILayout.Button("MENÚ PRINCIPAL")) confirmLeave = true; }
+        private void DrawPage()
+        {
+            if (network != null && (Page == MenuPage.Lan || Page == MenuPage.Online)) { LobbyUI.DrawConnection(network, Page == MenuPage.Online); if (GUILayout.Button("MENÚ PRINCIPAL")) MainMenu(); return; }
+            if (Page == MenuPage.Home)
+            {
+                GUILayout.Label("ZOMBIE\nSURVIVAL", NeonUI.Title); GUILayout.Label("SOBREVIVE. COMPITE. LLEGA A 30.", NeonUI.Subtitle); GUILayout.Space(Screen.height < 600 ? 6 : 14);
+                if (GUILayout.Button("JUGAR ONLINE")) OpenNetwork(true); if (GUILayout.Button("JUGAR EN RED LOCAL")) OpenNetwork(false);
+                if (GUILayout.Button("PANTALLA DIVIDIDA")) OpenLocal(); if (GUILayout.Button("OPCIONES")) Navigate(MenuPage.Settings);
+                if (GUILayout.Button("ESTADÍSTICAS")) Navigate(MenuPage.Statistics); if (GUILayout.Button("CRÉDITOS")) Navigate(MenuPage.Credits);
+                if (GUILayout.Button("SALIR")) { if (Application.isEditor) quitMessage = "En Unity, detén Play para salir."; else Application.Quit(); }
+                if (!string.IsNullOrEmpty(quitMessage)) GUILayout.Label(quitMessage, NeonUI.Muted);
+            }
+            else
+            {
+                if (Page == MenuPage.Settings) { GUILayout.Label("OPCIONES", NeonUI.Title); SettingsUI.Draw(); }
+                if (Page == MenuPage.Statistics) DrawHistory();
+                if (Page == MenuPage.Credits)
+                {
+                    GUILayout.Label("CRÉDITOS", NeonUI.Title); GUILayout.Label("Zombie Survival 2D Multiplayer", NeonUI.Subtitle);
+                    GUILayout.Label("Proyecto académico · Biel Rocamora\nDesarrollo asistido por OpenAI Codex.\nMotor Unity 6 · Universal Render Pipeline · Unity Transport / Netcode for GameObjects.\nArte de entornos original generado por C#.\nInspiración estética: acción cenital oscura y neón. Sin recursos extraídos de Hotline Miami.");
+                    GUILayout.Label("Proceso, herramientas y decisiones documentados en Documentation/.", NeonUI.Muted);
+                }
+                if (GUILayout.Button("VOLVER")) Navigate(MenuPage.Home);
+            }
+        }
+        private string quitMessage = "";
+        private static void DrawHistory()
+        {
+            GUILayout.Label("ESTADÍSTICAS", NeonUI.Title); var matches = SaveManager.Read<MatchHistory>("history.json").matches ?? Array.Empty<SavedMatch>();
+            GUILayout.Label("Historial de participantes de este equipo · hasta 100 registros", NeonUI.Muted);
+            GUILayout.Label(matches.Length + " participaciones · " + matches.Count(m => m.won) + " victorias · " + matches.Sum(m => m.kills) + " bajas", NeonUI.Subtitle);
+            if (matches.Length == 0) GUILayout.Label("Completa una partida para registrar tus resultados.");
+            foreach (var m in matches) GUILayout.Label("J" + m.number + " · " + m.theme + " · " + (m.won ? "VICTORIA" : "FIN") + " · " + m.kills + " bajas / " + m.deaths + " muertes · " + m.accuracy.ToString("0") + "% · " + m.seconds.ToString("0") + "s");
+        }
+    }
+}

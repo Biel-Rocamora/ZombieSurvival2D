@@ -8,13 +8,14 @@ namespace ZombieSurvival.Gameplay
     [Serializable] public sealed class PlayerResult
     {
         public ulong id;
-        public int number, kills, damage, shots, coins;
+        public int number, kills, deaths, damage, shots, coins;
         public string name;
         public float accuracy;
         public double lastKillTime;
     }
     [Serializable] public sealed class MatchResult
     {
+        public string id;
         public int round;
         public ulong winnerId;
         public string winnerName;
@@ -60,12 +61,12 @@ namespace ZombieSurvival.Gameplay
             if (entry.stats.Kills < TargetKills) return;
             Phase = MatchPhase.Finished;
             foreach (var item in entries.Values) item.stats.Locked = true;
-            Result = new MatchResult { round = Round, winnerId = entry.id, winnerName = entry.name, elapsed = Math.Max(0, clock() - start), standings = Standings() };
+            Result = new MatchResult { id = Guid.NewGuid().ToString("N"), round = Round, winnerId = entry.id, winnerName = entry.name, elapsed = Math.Max(0, clock() - start), standings = Standings() };
             Finished?.Invoke(Result);
         }
         public PlayerResult[] Standings() => entries.Values.OrderByDescending(e => e.stats.Kills).ThenByDescending(e => e.stats.DamageDealt)
             .ThenBy(e => e.time).ThenBy(e => e.order).ThenBy(e => e.number).Select(e => new PlayerResult {
-                id = e.id, number = e.number, name = e.name, kills = e.stats.Kills, damage = e.stats.DamageDealt, shots = e.stats.Shots,
+                id = e.id, number = e.number, name = e.name, kills = e.stats.Kills, deaths = e.stats.Deaths, damage = e.stats.DamageDealt, shots = e.stats.Shots,
                 coins = e.stats.Coins, accuracy = e.stats.Projectiles > 0 ? Math.Min(100, 100f * e.stats.Hits / e.stats.Projectiles) : 0,
                 lastKillTime = e.time == double.MaxValue ? -1 : e.time }).ToArray();
         public void ToLobby()
