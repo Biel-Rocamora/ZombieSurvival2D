@@ -22,8 +22,10 @@ namespace ZombieSurvival.Zombies
             if (!HasAuthority || IsDead || data == null || damage.Amount <= 0) return;
             if (damage.Instigator != null) damage.Instigator.GetComponentInParent<PlayerRewards>()?.RecordDamage(Mathf.Min(Health, damage.Amount), damage.IsProjectile);
             Health = Mathf.Max(0, Health - damage.Amount);
+            Presentation.PresentationSystem.Emit(gameObject, Presentation.Cue.Hurt, transform.position);
             if (Health > 0) return;
             IsDead = true;
+            Presentation.PresentationSystem.Emit(gameObject, Presentation.Cue.Death, transform.position);
             if (damage.Instigator != null) damage.Instigator.GetComponentInParent<PlayerRewards>()?.RecordKill(data.reward);
             Died?.Invoke(this, damage);
         }

@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 6396026255064805035}
   - component: {fileID: 440942522606841806}
   - component: {fileID: 1956127597041760918}
+  - component: {fileID: 3979404677973991423}
   m_Layer: 0
   m_Name: ZombieNormal
   m_TagString: Untagged
@@ -124,6 +125,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fd68addae0a76414697bcd025f641e89, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ZombieSurvival.Zombies.ZombieAI
+--- !u!114 &3979404677973991423
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 52576062389321405}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fe3503260b7d22479c6f31a700bc672, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ZombieSurvival.Presentation.ActorPresentation
 --- !u!1 &1132917295363376737
 GameObject:
   m_ObjectHideFlags: 0

@@ -41,6 +41,9 @@ namespace ZombieSurvival.UI
             GUI.skin = skin; return new Restore(() => GUI.skin = old);
         }
         private sealed class Restore : IDisposable { private readonly Action action; public Restore(Action value) => action = value; public void Dispose() => action(); }
+        public static bool Button(string label, params GUILayoutOption[] options) { var clicked = GUILayout.Button(label, options); if (clicked) ClickSound(); return clicked; }
+        public static bool Button(Rect rect, string label) { var clicked = GUI.Button(rect, label); if (clicked) ClickSound(); return clicked; }
+        private static void ClickSound() { var system = Presentation.PresentationSystem.For(UnityEngine.SceneManagement.SceneManager.GetActiveScene()); if (system != null) system.Play(new Presentation.VisualEvent { cue = Presentation.Cue.Button }); }
         public static void Fill(Rect area, Color color) { var old = GUI.color; GUI.color = color; GUI.DrawTexture(area, Texture2D.whiteTexture); GUI.color = old; }
         public static void Background(float time)
         {

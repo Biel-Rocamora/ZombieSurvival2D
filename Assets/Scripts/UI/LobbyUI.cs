@@ -24,7 +24,7 @@ namespace ZombieSurvival.UI
             GUILayout.Label("Puerto UDP"); portText = GUILayout.TextField(portText, 5);
             GUILayout.Label("Ambientación al crear sala", NeonUI.Subtitle); Themes(v => game.SelectedTheme = v, game.SelectedTheme);
             var valid = ValidEndpoint(data.address, portText); GUI.enabled = valid;
-            if (GUILayout.Button("CREAR PARTIDA")) Connect(game, true); if (GUILayout.Button("UNIRSE A PARTIDA")) Connect(game, false); GUI.enabled = true;
+            if (NeonUI.Button("CREAR PARTIDA")) Connect(game, true); if (NeonUI.Button("UNIRSE A PARTIDA")) Connect(game, false); GUI.enabled = true;
             if (!valid) GUILayout.Label("Introduce una dirección IP válida y un puerto entre 1 y 65535.", NeonUI.Muted);
             GUILayout.Label(game.Session.Status + " " + game.Notice, NeonUI.Muted);
         }
@@ -41,19 +41,19 @@ namespace ZombieSurvival.UI
             GUILayout.Label("Sala de " + (host != null ? host.State.name : "anfitrión") + " · " + game.Players.Count + "/4", NeonUI.Subtitle);
             GUILayout.Label("ID de sesión: " + game.RoomCode + " · " + game.Session.Status, NeonUI.Muted);
             GUILayout.Label("Este ID identifica la sesión; para unirse se usa la IP y el puerto.", NeonUI.Muted);
-            if (GUILayout.Button("COPIAR ID DE SESIÓN")) GUIUtility.systemCopyBuffer = game.RoomCode;
+            if (NeonUI.Button("COPIAR ID DE SESIÓN")) GUIUtility.systemCopyBuffer = game.RoomCode;
             foreach (var actor in game.Players.Values.OrderBy(p => p.Number)) GUILayout.Label("J" + actor.Number + "  " + actor.State.name + "  /  " + (actor.State.ready ? "✓ PREPARADO" : "ESPERANDO") + (actor.OwnerId == 0 ? "  [HOST]" : ""));
             if (game.Session.Manager.IsServer) Themes(v => game.SelectedTheme = v, game.SelectedTheme);
             GUILayout.Label("Mapa actual: " + (game.Map != null ? MapThemeLibrary.Name(game.Map.theme) + " · Semilla " + game.Map.seed : "Recibiendo mapa…"), NeonUI.Muted);
             if (game.Session.Manager.IsServer) GUILayout.Label("Siguiente partida: " + MapThemeLibrary.Name(game.SelectedTheme), NeonUI.Subtitle);
-            if (game.LocalPlayer != null && GUILayout.Button(game.LocalPlayer.State.ready ? "CANCELAR PREPARADO" : "ESTOY PREPARADO")) game.Ready(!game.LocalPlayer.State.ready);
+            if (game.LocalPlayer != null && NeonUI.Button(game.LocalPlayer.State.ready ? "CANCELAR PREPARADO" : "ESTOY PREPARADO")) game.Ready(!game.LocalPlayer.State.ready);
             if (game.Session.Manager.IsServer)
             {
                 GUI.enabled = game.Players.Count >= 2 && game.Players.Values.All(p => p.State.ready);
-                if (GUILayout.Button("INICIAR PARTIDA")) game.TryStartMatch(); GUI.enabled = true;
+                if (NeonUI.Button("INICIAR PARTIDA")) game.TryStartMatch(); GUI.enabled = true;
                 GUILayout.Label("Se necesitan entre 2 y 4 jugadores, todos preparados.", NeonUI.Muted);
             }
-            GUILayout.Label(game.Notice, NeonUI.Muted); if (GUILayout.Button("ABANDONAR SALA")) leave();
+            GUILayout.Label(game.Notice, NeonUI.Muted); if (NeonUI.Button("ABANDONAR SALA")) leave();
         }
         public static void DrawLocal(LocalMultiplayerManager game, System.Action back)
         {
@@ -64,8 +64,8 @@ namespace ZombieSurvival.UI
             GUILayout.Label("Mandos detectados: " + Gamepad.all.Count + " · Necesarios: " + required, NeonUI.Subtitle);
             GUILayout.Label("WASD mover · Shift correr · Espacio esquivar · R recargar · E tienda\nMando: sticks mover/apuntar · RT disparar · A esquivar · X recargar · Y tienda · Start pausa", NeonUI.Muted);
             GUILayout.Label(game.Message, NeonUI.Muted); GUI.enabled = Gamepad.all.Count >= required;
-            if (GUILayout.Button("INICIAR PARTIDA LOCAL")) game.StartLocal(localCount); GUI.enabled = true;
-            if (GUILayout.Button("MENÚ PRINCIPAL")) back();
+            if (NeonUI.Button("INICIAR PARTIDA LOCAL")) game.StartLocal(localCount); GUI.enabled = true;
+            if (NeonUI.Button("MENÚ PRINCIPAL")) back();
         }
     }
 }

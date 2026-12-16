@@ -77,12 +77,12 @@ namespace ZombieSurvival.UI
             {
                 var product = rows[i]; var old = GUI.backgroundColor;
                 if (!keyboard && selected == i) GUI.backgroundColor = Color.yellow;
-                if (GUILayout.Button(product.label + " | " + product.price + " monedas", GUILayout.Height(26))) Buy(product.id, replace);
+                if (NeonUI.Button(product.label + " | " + product.price + " monedas", GUILayout.Height(26))) Buy(product.id, replace);
                 GUI.backgroundColor = old; GUILayout.Label(product.detail, GUILayout.Height(30));
             }
             GUILayout.EndScrollView();
             GUILayout.EndArea();
-            if (GUI.Button(new Rect(16, top + height - 34, area.width - 32, 26), keyboard ? "CERRAR (E / Esc)" : "CERRAR (Y / B)")) Close();
+            if (NeonUI.Button(new Rect(16, top + height - 34, area.width - 32, 26), keyboard ? "CERRAR (E / Esc)" : "CERRAR (Y / B)")) Close();
             GUI.enabled = oldEnabled; GUI.EndGroup();
         }
     }

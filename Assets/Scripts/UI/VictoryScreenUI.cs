@@ -33,9 +33,9 @@ namespace ZombieSurvival.UI
                     GUILayout.Space(8); GUILayout.Label("J" + row.number + " · " + row.name + (row.id == result.winnerId ? "  /  VICTORIA" : ""), NeonUI.Subtitle);
                     GUILayout.Label(row.kills + " bajas · " + row.deaths + " muertes · Daño " + row.damage + " · " + row.shots + " disparos · Precisión " + row.accuracy.ToString("0.0") + "% · $ " + row.coins, NeonUI.Small);
                 }
-                GUILayout.Space(14); if (replay != null && GUILayout.Button("VOLVER A JUGAR")) replay();
-                if (lobby != null && GUILayout.Button("VOLVER A LA SALA")) lobby();
-                if (menu != null && GUILayout.Button("MENÚ PRINCIPAL")) menu();
+                GUILayout.Space(14); if (replay != null && NeonUI.Button("VOLVER A JUGAR")) replay();
+                if (lobby != null && NeonUI.Button("VOLVER A LA SALA")) lobby();
+                if (menu != null && NeonUI.Button("MENÚ PRINCIPAL")) menu();
                 GUILayout.EndScrollView(); GUILayout.EndArea();
             }
         }

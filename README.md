@@ -1,7 +1,7 @@
 # Zombie Survival 2D Multiplayer
 
-Implementación incremental de las **fases 1 a 13** del punto 33 de Documentation/MASTER_PROMPT.md.
-Unity **6000.7.0f1**, URP 2D y Unity Input System. La siguiente fase es la Fase 14: sonidos, animaciones y efectos.
+Implementación incremental de las **fases 1 a 14** del punto 33 de Documentation/MASTER_PROMPT.md.
+Unity **6000.7.0f1**, URP 2D y Unity Input System. La siguiente fase es la Fase 15: accesibilidad y optimización.
 
 ## Abrir y generar
 
@@ -190,7 +190,7 @@ Una principal, una secundaria y cuchillo. Sustituir un arma requiere activar la 
 Munición: 250 monedas por reserva completa del arma equipada, sin rellenar el cargador. Botiquín: 300 por 50 HP con límite de salud máxima.
 Mejoras de salud, velocidad, daño, recarga y resistencia: tres niveles a 1000/2500/5000 monedas.
 Armas, monedas, bajas y mejoras se conservan al reaparecer; se vuelve con 100 HP y protección de dos segundos. Una partida nueva restablece equipo, mejoras y 500 monedas.
-El host valida cada transacción, ignora precio/propietario declarados por el cliente y rechaza solicitudes duplicadas o de rondas anteriores. Todos deben usar el mismo build (protocolo 5 desde Fase 12).
+El host valida cada transacción, ignora precio/propietario declarados por el cliente y rechaza solicitudes duplicadas o de rondas anteriores. Todos deben usar el mismo build (protocolo 6 desde Fase 14).
 Validaciones: Tools > Zombie Survival > Validate Phase 11 Rules / Validate Phase 11 Network (four processes).
 El catálogo generado es editable en Assets/Generated/Resources/ShopCatalog.asset; Generate Complete Project conserva el asset y su GUID al repetirse.
 
@@ -211,3 +211,9 @@ Opciones: volumen general, pantalla completa, indicadores, distancias y nombre. 
 El HUD incluye salud, arma, munición, recarga, monedas, bajas, objetivo y oleada por cámara. Tab muestra la clasificación. Victoria muestra también muertes, daño, disparos, precisión y duración, con regreso a sala, revancha y menú principal.
 El historial conserva hasta 100 participaciones terminadas del equipo, sin duplicar la misma ronda/jugador. En LAN se registra solo al participante del proceso; en local, a cada participante. Una partida abandonada no cuenta como terminada.
 Validación repetible: Tools > Zombie Survival > Validate Phase 13 Interfaces. Usa un perfil temporal y mando virtual sin tocar tus partidas guardadas. La navegación completa con mandos y los ajustes ampliados de accesibilidad corresponden a Fase 15.
+## Fase 14: audio, animación y efectos
+Los jugadores y seis variantes de zombi usan pixel art original de 32 píxeles y animación por estados: idle, caminar/correr, apuntar, disparar, recargar, recibir daño, morir, reaparecer y esquivar. La orientación sigue la rotación cenital del personaje. Los zombis comparten ciclo y conservan sus colores.
+Hay música original sintetizada de menú/combate y efectos de disparos, recargas, pasos, gruñidos, ataques, explosiones, compras, botones y resultados. OPCIONES permite ajustar general, música y efectos por separado; los ajustes anteriores se migran conservando el volumen general.
+Destellos, casquillos, impactos, sangre estilizada, humo, halos de luz, curación y reaparición se dibujan mediante un pool fijo de 192 sprites y 24 voces por escena. Son efectos cosméticos y no cambian daño, inventario ni puntuación. El host replica los eventos de daño/ataque/muerte/explosión/curación/compra (protocolo 6); los proyectiles ya replicados generan sus efectos de disparo/impacto. Todos deben usar el nuevo build.
+Para revisarlos: abrir Assets/Generated/Scenes/PresentationTest.unity y pulsar Play. Los botones de la esquina superior derecha muestran destello/casquillo, daño, curación y explosión/humo sin modificar la salud por sí mismos. Los controles de combate normales siguen disponibles.
+Validate Phase 14 Network FX (four processes) compila y verifica tres rondas y 180 eventos remotos por cliente. Validate Phase 14 Presentation comprueba recursos, migración de audio, estados, eventos reales y mil explosiones sin aumentar el pool. Los WAV/PNG originales están en Assets/Generated/Presentation/; la biblioteca editable es Assets/Generated/Resources/PresentationLibrary.asset. Se conservan GUIDs al repetir Generate Complete Project.

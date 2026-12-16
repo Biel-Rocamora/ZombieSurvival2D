@@ -1,0 +1,10 @@
+Fase 14 - Windows x64 - 2026-12-16
+Build actualizado con protocolo 6 y WorldScene corregida.
+MainMenu, NetworkTest, LocalTest; cuatro procesos y FX verificados después de este build.
+Asset Pipeline Refresh (id=03935f6ff4e98b14eb018f0330dce037): Total: 0.138 seconds - Initiated by StopAssetImportingV2(NoUpdateAssetOptions)
+##utp:{"success":true,"type":"PlayerBuildInfo","version":2,"phase":"Immediate","time":1797430673146,"processId":26460,"steps":[{"description":"Call PrepareForBuild callbacks","duration":69},{"description":"Call internal build started callbacks","duration":0},{"description":"Preprocess Player","duration":1277},{"description":"Save scenes before build","duration":5},{"description":"Prepare For Build","duration":15},{"description":"ProducePlayerScriptAssemblies","duration":12613},{"description":"Verify Build setup","duration":930},{"description":"Prepare assets for target platform","duration":8},{"description":"Prepare splash screen","duration":1},{"description":"Run script only build","duration":60},{"description":"Build scripts DLLs","duration":133},{"description":"Postprocess built player","duration":12780},{"description":"Call Post-Process callbacks","duration":663}],"duration":28554}
+Serialization during BuildPlayer: 303.18 ms / 5789.9 KB (read 38.60 ms / 3387.7 KB, write 264.58 ms / 2402.2 KB)
+LAN build PASSED
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)

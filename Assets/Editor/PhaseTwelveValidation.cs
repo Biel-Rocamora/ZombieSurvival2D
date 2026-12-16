@@ -130,7 +130,8 @@ namespace ZombieSurvival.Editor
         }
         private static async Task Wait(float seconds) { var end = Time.realtimeSinceStartup + seconds; while (Time.realtimeSinceStartup < end) { Require(EditorApplication.isPlaying, "Validation interrupted during preview"); await Task.Yield(); } }
         [MenuItem("Tools/Zombie Survival/Validate Phase 12 Network (three themes)")]
-        public static async void ValidateNetwork()
+        public static async void ValidateNetwork() => await RunNetwork();
+        public static async Task RunNetwork()
         {
             var folder = Path.GetFullPath("Temp/ThemeValidation-" + Guid.NewGuid().ToString("N")); Directory.CreateDirectory(folder); var processes = new List<Process>(); var report = new StringBuilder();
             try

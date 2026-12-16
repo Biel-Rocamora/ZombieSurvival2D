@@ -11,6 +11,7 @@ namespace ZombieSurvival.Weapons
         private Vector3 restPosition;
         private float kick;
         private float flashRemaining;
+        private float lastPresentation = -10;
         public void Configure(Transform visual, SpriteRenderer muzzle)
         {
             weaponVisual = visual;
@@ -27,14 +28,19 @@ namespace ZombieSurvival.Weapons
         }
         public void Shot(WeaponData data)
         {
+            if (Time.time - lastPresentation < 0.02f) return; lastPresentation = Time.time;
             kick = 0.09f;
             flashRemaining = 0.045f;
             if (flash != null) { flash.enabled = !data.IsMelee; flash.color = data.color; }
-            if (data.shotSound != null) audioSource.PlayOneShot(data.shotSound);
+            GetComponent<Presentation.ActorPresentation>()?.Trigger(Presentation.ActorPose.Fire, 0.14f);
+            Presentation.PresentationSystem.Emit(gameObject, data.IsMelee ? Presentation.Cue.Attack : Presentation.Cue.Shot, transform.position + transform.up * 0.5f, transform.up, false);
+            if (Presentation.PresentationSystem.For(gameObject.scene) == null && data.shotSound != null) audioSource.PlayOneShot(data.shotSound);
         }
         public void Reload(WeaponData data)
         {
-            if (data.reloadSound != null) audioSource.PlayOneShot(data.reloadSound, 0.7f);
+            GetComponent<Presentation.ActorPresentation>()?.Trigger(Presentation.ActorPose.Reload, data.reloadSeconds);
+            Presentation.PresentationSystem.Emit(gameObject, Presentation.Cue.Reload, transform.position, replicate: false);
+            if (Presentation.PresentationSystem.For(gameObject.scene) == null && data.reloadSound != null) audioSource.PlayOneShot(data.reloadSound, 0.7f);
         }
         public void Equip(WeaponData data)
         {

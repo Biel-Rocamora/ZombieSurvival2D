@@ -105,6 +105,7 @@ GameObject:
   - component: {fileID: 5140407010943238992}
   - component: {fileID: 7960673001184396594}
   - component: {fileID: 4334153047066782828}
+  - component: {fileID: 3714683476468283064}
   m_Layer: 0
   m_Name: ZombieRunner
   m_TagString: Untagged
@@ -216,3 +217,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fd68addae0a76414697bcd025f641e89, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ZombieSurvival.Zombies.ZombieAI
+--- !u!114 &3714683476468283064
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5120677528301828684}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6fe3503260b7d22479c6f31a700bc672, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::ZombieSurvival.Presentation.ActorPresentation

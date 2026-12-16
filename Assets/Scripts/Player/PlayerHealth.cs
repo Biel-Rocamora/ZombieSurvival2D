@@ -18,7 +18,7 @@ namespace ZombieSurvival.Player
         public int Health { get; private set; }
         public int MaxHealth => GetComponent<PlayerUpgrades>()?.MaxHealth ?? maxHealth;
         public void ApplyReplica(int value) { if (!HasAuthority) Health = Mathf.Clamp(value, 0, MaxHealth); }
-        public int Heal(int amount) { if (!HasAuthority || !IsAlive || amount <= 0) return 0; var added = Mathf.Min(amount, Mathf.Max(0, MaxHealth - Health)); Health += added; return added; }
+        public int Heal(int amount) { if (!HasAuthority || !IsAlive || amount <= 0) return 0; var added = Mathf.Min(amount, Mathf.Max(0, MaxHealth - Health)); Health += added; if (added > 0) Presentation.PresentationSystem.Emit(gameObject, Presentation.Cue.Heal, transform.position); return added; }
         public bool IsAlive => Health > 0;
         public bool IsPlayer => true;
         public bool HasAuthority { get; private set; } = true;
@@ -39,6 +39,7 @@ namespace ZombieSurvival.Player
             if (damage.Instigator != null && damage.Instigator.GetComponentInParent<PlayerHealth>() != null) return;
             var resisted = Mathf.Max(1, Mathf.RoundToInt(damage.Amount * (1 - (GetComponent<PlayerUpgrades>()?.Resistance ?? 0))));
             Health = Mathf.Max(0, Health - resisted);
+            Presentation.PresentationSystem.Emit(gameObject, Presentation.Cue.Hurt, transform.position);
             if (IsAlive) return;
             poisonTime = poisonFraction = 0;
             SetControls(false); Died?.Invoke();

@@ -75,6 +75,7 @@ namespace ZombieSurvival.Gameplay
             else if (product.upgrade.HasValue) upgrades.Advance(product.upgrade.Value);
             else if (request.product == "ammo") inventory.Current.AddReserve(inventory.Current.Data.maxReserve);
             else health.Heal(50);
+            Presentation.PresentationSystem.Emit(actor, Presentation.Cue.Purchase, actor.transform.position);
             result.success = true; result.message = "Comprado: " + product.label; return result;
         }
     }

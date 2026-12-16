@@ -125,7 +125,7 @@ namespace ZombieSurvival.Networking
         {
             var report = new Report { success = success, detail = detail, role = role, checksum = game.Map?.Checksum(), twoPlayers = game.HadTwoPlayers,
                 serverInput = game.ClientInputSeen, serverKill = game.ClientKillSeen, moved = moved, peerCount = game.MaxObservedPlayers,
-                uniqueActors = uniqueActorsSeen };
+                uniqueActors = uniqueActorsSeen, visualEvents = game.ReceivedVisualEvents, localEffects = Presentation.PresentationSystem.For(game.WorldScene)?.EventCount ?? 0, renderedRemoteEffects = Presentation.PresentationSystem.For(game.WorldScene)?.RemoteEventCount ?? 0 };
             File.WriteAllText(Path.Combine(folder, role + ".json"), JsonUtility.ToJson(report, true));
         }
         private void Finish(bool success, string detail) { Write(success, detail); enabled = false; Application.Quit(success ? 0 : 1); }
@@ -133,6 +133,7 @@ namespace ZombieSurvival.Networking
         {
             public bool success, twoPlayers, serverInput, serverKill, moved, uniqueActors;
             public int peerCount;
+            public int visualEvents, localEffects, renderedRemoteEffects;
             public string role, detail, checksum;
         }
     }

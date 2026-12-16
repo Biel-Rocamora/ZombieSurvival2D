@@ -54,6 +54,7 @@ namespace ZombieSurvival.Zombies
                 body.linearVelocity = Vector2.zero;
                 if (attackCooldown > 0) return;
                 attackCooldown = Mathf.Max(0.1f, data.attackInterval);
+                Presentation.PresentationSystem.Emit(gameObject, Presentation.Cue.Attack, transform.position);
                 if (data.kind == ZombieKind.Explosive) health.ReceiveDamage(new DamageInfo(null, int.MaxValue, body.position, Vector2.zero));
                 else
                 {
@@ -84,6 +85,7 @@ namespace ZombieSurvival.Zombies
             body.linearVelocity = Vector2.zero; body.simulated = false; GetComponent<CircleCollider2D>().enabled = false;
             var renderer = GetComponentInChildren<SpriteRenderer>(); if (renderer != null) renderer.color = Color.gray;
             if (health.Data.kind != ZombieKind.Explosive || navigation == null) return;
+            Presentation.PresentationSystem.Emit(gameObject, Presentation.Cue.Explosion, transform.position);
             foreach (var player in PlayerHealth.Active)
                 if (player != null && player.IsAlive && player.gameObject.scene == gameObject.scene &&
                     Vector2.Distance(body.position, player.transform.position) <= health.Data.explosionRadius &&

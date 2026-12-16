@@ -227,3 +227,26 @@ Informes: PHASE13_INTERFACE_TEST_RESULTS.txt, PHASE13_LOCAL_REGRESSION_RESULTS.t
 Las capturas de victoria de las pruebas locales usan registros de bajas otorgados por la API para verificar interfaz e historial; no se presentan como una partida humana ni como impactos de proyectil. La regresión de cuatro procesos sí usa 90 bajas por proyectiles y objetivos acelerados de 1 HP. No mide balance ni conectividad entre ordenadores físicos.
 Los perfiles reales y el modo de pantalla del usuario no se modifican por la validación: SaveManager usa una ruta temporal exclusiva en el editor. Los ajustes de volumen y reloj se restauran al terminar.
 Compilación Windows final tras los ajustes visuales: LAN build PASSED, registrada en PHASE13_BUILD_RESULTS.txt. No se repite la prueba de combate después de esos ajustes de tamaños/orden de dibujo; las reglas de autoridad y networking permanecen iguales a las de la regresión superada.
+## Fase 14 — 2026-12-16
+
+| Comprobación | Resultado |
+| --- | --- |
+| Generador repetido | GUIDs conservados, nueve prefabs con presentación |
+| Audio original | 17 WAV mono: muestras finitas, no silenciosas y sin recorte digital; dos bucles de 8 segundos |
+| Sprites y estados | 40 frames 32x32, dos familias y diez estados comprobados |
+| Pool | Mil explosiones sin aumentar los 192 sprites ni las 24 voces; todas las partículas expiran |
+| Eventos de juego | Daño, curación, disparo y recarga reales activan presentación |
+| Opciones de audio | Migración de versión 1 a 2 y persistencia de música/efectos independientes superadas |
+| Datos cosméticos inválidos | Posición NaN rechazada por el receptor de presentación |
+| Reproducción en Unity | AudioSource activo y captura visual revisada; no equivale a verificar altavoces |
+| Cuatro procesos Windows | Tres rondas, tres temas y 90 bajas aceleradas; mapas y resultados iguales |
+| Efectos remotos | Cada cliente procesa 180 eventos del servidor; coincide con mensajes recibidos |
+| Regresión de menús/tienda/pausa/historial | Fase 13 superada con la presentación integrada |
+| Regresión de zombis | Nueve grupos de comprobaciones superados, incluidos veneno, explosión y recompensa única |
+| Escucha por altavoces/auriculares | Pendiente de comprobación manual; la captura de sistema requiere un modelo con entrada de audio y no está disponible en esta sesión |
+| LAN y mandos físicos | Pendientes de prueba manual |
+
+Evidencias: PHASE14_PRESENTATION_TEST_RESULTS.txt, PHASE14_NETWORK_TEST_RESULTS.txt, PHASE14_UI_REGRESSION_RESULTS.txt y PHASE14_ZOMBIE_REGRESSION_RESULTS.txt. Datos originales en Phase14Evidence/; captura de Unity en PresentationPreviews/Effects.png. El informe de red conserva también la etiqueta del comprobador de Fase 12 reutilizado, y añade PHASE 14 NETWORK FX PASSED.
+El host produjo 413 efectos locales. Los clientes produjeron 393/392/394, incluidos 180 eventos remotos cada uno. Los procesos batch verifican recepción y activación del pool; no generan audio físico ni demuestran render de píxeles en sus ventanas sin gráficos. La captura de editor verifica por separado el aspecto de los efectos.
+El primer intento de red pasó combate pero falló la presentación por una referencia a la escena persistente; no se presenta como éxito de efectos. Los dos informes iniciales de recursos fallidos se conservan. Tras regenerar Single y reparar referencias, las comprobaciones completas pasan.
+La prueba de red usa objetivos de 1 HP para acelerar 90 bajas por proyectiles y no mide balance de una partida normal. Los perfiles de prueba son temporales y los niveles de AudioListener se restauran. No se modificó el volumen o silencio del sistema para intentar escuchar.

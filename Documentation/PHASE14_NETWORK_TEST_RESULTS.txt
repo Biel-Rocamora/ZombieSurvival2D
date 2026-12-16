@@ -1,0 +1,70 @@
+host: {
+    "success": true,
+    "twoPlayers": true,
+    "serverInput": true,
+    "serverKill": true,
+    "moved": false,
+    "uniqueActors": true,
+    "peerCount": 4,
+    "visualEvents": 0,
+    "localEffects": 413,
+    "renderedRemoteEffects": 0,
+    "role": "host",
+    "detail": "3 complete 30-kill rounds, frozen results received by all peers and replay completed",
+    "checksum": "0dcee5512d924a2bfc80df455ee05187f9891c1f57fb72398373d0e606de4461"
+}
+client1: {
+    "success": true,
+    "twoPlayers": true,
+    "serverInput": false,
+    "serverKill": false,
+    "moved": true,
+    "uniqueActors": true,
+    "peerCount": 4,
+    "visualEvents": 180,
+    "localEffects": 393,
+    "renderedRemoteEffects": 180,
+    "role": "client1",
+    "detail": "3 authoritative 30-kill results received; lobby and new map replay verified",
+    "checksum": "0dcee5512d924a2bfc80df455ee05187f9891c1f57fb72398373d0e606de4461"
+}
+client2: {
+    "success": true,
+    "twoPlayers": false,
+    "serverInput": false,
+    "serverKill": false,
+    "moved": true,
+    "uniqueActors": true,
+    "peerCount": 4,
+    "visualEvents": 180,
+    "localEffects": 392,
+    "renderedRemoteEffects": 180,
+    "role": "client2",
+    "detail": "3 authoritative 30-kill results received; lobby and new map replay verified",
+    "checksum": "0dcee5512d924a2bfc80df455ee05187f9891c1f57fb72398373d0e606de4461"
+}
+client3: {
+    "success": true,
+    "twoPlayers": false,
+    "serverInput": false,
+    "serverKill": false,
+    "moved": true,
+    "uniqueActors": true,
+    "peerCount": 4,
+    "visualEvents": 180,
+    "localEffects": 394,
+    "renderedRemoteEffects": 180,
+    "role": "client3",
+    "detail": "3 authoritative 30-kill results received; lobby and new map replay verified",
+    "checksum": "0dcee5512d924a2bfc80df455ee05187f9891c1f57fb72398373d0e606de4461"
+}
+ROUND 1 | City | 1ab7de873960807922081491c41392cff94d2a29e820995b3e589c7d7086b183 | same authoritative result on all four peers
+ROUND 2 | Hospital | 8f3cc2ad6138de575c0b376c410d18d80041385d3fcba062e85a1a98d5a25a9d | same authoritative result on all four peers
+ROUND 3 | Military | 0dcee5512d924a2bfc80df455ee05187f9891c1f57fb72398373d0e606de4461 | same authoritative result on all four peers
+PHASE 12 NETWORK PASSED - three themes, four Windows processes, 90 projectile kills, same maps/results, lobby and replay
+Evidence folder: C:\ZombieSurvival2D\ZombieSurvival2D\Temp\ThemeValidation-cc98336d3dce4af496f8d8185f22512d
+host: localEffects=413, server FX processed=0, messages received=0
+client1: localEffects=393, server FX processed=180, messages received=180
+client2: localEffects=392, server FX processed=180, messages received=180
+client3: localEffects=394, server FX processed=180, messages received=180
+PHASE 14 NETWORK FX PASSED

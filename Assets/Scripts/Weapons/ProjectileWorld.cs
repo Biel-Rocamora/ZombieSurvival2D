@@ -84,6 +84,7 @@ namespace ZombieSurvival.Weapons
         }
         public void Impact(Vector2 point)
         {
+            Presentation.PresentationSystem.Emit(gameObject, Presentation.Cue.Impact, point, replicate: false);
             if (impactSprite == null) return;
             var index = impactIndex++ % impacts.Length;
             if (impacts[index] == null)

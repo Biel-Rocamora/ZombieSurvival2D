@@ -45,6 +45,9 @@ namespace ZombieSurvival.Networking
         public bool ShopTestMode { get; set; }
         public MapTheme SelectedTheme { get; set; }
         public string Notice => notice;
+        public int ReceivedVisualEvents { get; private set; }
+        public UnityEngine.SceneManagement.Scene WorldScene => navigation.gameObject.scene;
+        public void SendVisual(Presentation.VisualEvent message) => Broadcast("fx", JsonUtility.ToJson(message));
         public string RoomCode => handshake?.session?.Substring(0, 8) ?? "Recibiendo…";
         public int CurrentRound => session.Manager.IsServer ? match.Round : Latest?.round ?? 0;
         public ZombieSurvival.Gameplay.MatchResult Result => session.Manager.IsServer
@@ -267,12 +270,13 @@ namespace ZombieSurvival.Networking
                 return;
             }
             if (sender != NetworkManager.ServerClientId) return;
+            if (kind == "fx") { Presentation.PresentationSystem.For(WorldScene)?.Receive(JsonUtility.FromJson<Presentation.VisualEvent>(json)); ReceivedVisualEvents++; }
             if (kind == "purchaseResult") ApplyPurchaseResult(JsonUtility.FromJson<ZombieSurvival.Gameplay.PurchaseResult>(json));
             if (kind == "map")
             {
                 handshake = JsonUtility.FromJson<MapHandshake>(json);
                 Map = null; chunks = null;
-                if (handshake.protocol != 5) { notice = "Versiones de protocolo incompatibles"; session.StopSession(); return; }
+                if (handshake.protocol != 6) { notice = "Versiones de protocolo incompatibles"; session.StopSession(); return; }
                 try { ApplyMap(MapSeedManager.Reconstruct(handshake.seed, handshake.width, handshake.height, handshake.checksum, theme: handshake.theme)); }
                 catch (InvalidOperationException) { session.Send(0, "mapRequest", "correction"); }
             }

@@ -107,7 +107,7 @@ namespace ZombieSurvival.UI
                 {
                     if (network != null) { GameplayHUD.Wave(Camera.main, network.Wave); if (Keyboard.current?.tabKey.isPressed == true) VictoryScreenUI.DrawStandings(network.Latest?.standings); }
                     else { foreach (var camera in local.Cameras) GameplayHUD.Wave(camera, local.Wave); if (Keyboard.current?.tabKey.isPressed == true) VictoryScreenUI.DrawStandings(local.Standings()); }
-                    if (GUI.Button(new Rect(Screen.width - 132, Screen.height - 42, 124, 34), "ESC · MENÚ")) Pause(true); return;
+                    if (NeonUI.Button(new Rect(Screen.width - 132, Screen.height - 42, 124, 34), "ESC · MENÚ")) Pause(true); return;
                 }
                 NeonUI.Background(Time.unscaledTime);
                 var width = Mathf.Min(800, Screen.width - 32); var height = Mathf.Min(700, Screen.height - 36);
@@ -116,8 +116,8 @@ namespace ZombieSurvival.UI
                 if (Paused)
                 {
                     GUILayout.Label("PAUSA", NeonUI.Title); GUILayout.Label(network != null ? "La partida en red continúa. Tu jugador sigue siendo vulnerable." : "Partida local detenida para todos los jugadores.", NeonUI.Muted);
-                    if (Page == MenuPage.Settings) { SettingsUI.Draw(); if (GUILayout.Button("VOLVER")) Navigate(MenuPage.Home); }
-                    else { if (GUILayout.Button("CONTINUAR")) Pause(false); if (GUILayout.Button("OPCIONES")) Navigate(MenuPage.Settings); LeaveButton(); }
+                    if (Page == MenuPage.Settings) { SettingsUI.Draw(); if (NeonUI.Button("VOLVER")) Navigate(MenuPage.Home); }
+                    else { if (NeonUI.Button("CONTINUAR")) Pause(false); if (NeonUI.Button("OPCIONES")) Navigate(MenuPage.Settings); LeaveButton(); }
                 }
                 else if (network != null && network.Session.Manager.IsListening) LobbyUI.Draw(network, () => confirmLeave = true);
                 else if (local != null) LobbyUI.DrawLocal(local, MainMenu);
@@ -125,23 +125,23 @@ namespace ZombieSurvival.UI
                 if (confirmLeave)
                 {
                     GUILayout.Label("¿Abandonar la sesión? Si eres anfitrión se cerrará para todos.", NeonUI.Subtitle);
-                    if (GUILayout.Button("CONFIRMAR · MENÚ PRINCIPAL")) MainMenu(); if (GUILayout.Button("CANCELAR")) confirmLeave = false;
+                    if (NeonUI.Button("CONFIRMAR · MENÚ PRINCIPAL")) MainMenu(); if (NeonUI.Button("CANCELAR")) confirmLeave = false;
                 }
                 GUILayout.EndScrollView(); GUILayout.EndArea();
                 GUI.Label(new Rect(18, Screen.height - 28, Screen.width - 36, 24), "ZOMBIE SURVIVAL 2D  /  2–4 JUGADORES  /  30 BAJAS PARA GANAR", NeonUI.Small);
             }
         }
-        private void LeaveButton() { if (GUILayout.Button("MENÚ PRINCIPAL")) confirmLeave = true; }
+        private void LeaveButton() { if (NeonUI.Button("MENÚ PRINCIPAL")) confirmLeave = true; }
         private void DrawPage()
         {
-            if (network != null && (Page == MenuPage.Lan || Page == MenuPage.Online)) { LobbyUI.DrawConnection(network, Page == MenuPage.Online); if (GUILayout.Button("MENÚ PRINCIPAL")) MainMenu(); return; }
+            if (network != null && (Page == MenuPage.Lan || Page == MenuPage.Online)) { LobbyUI.DrawConnection(network, Page == MenuPage.Online); if (NeonUI.Button("MENÚ PRINCIPAL")) MainMenu(); return; }
             if (Page == MenuPage.Home)
             {
                 GUILayout.Label("ZOMBIE\nSURVIVAL", NeonUI.Title); GUILayout.Label("SOBREVIVE. COMPITE. LLEGA A 30.", NeonUI.Subtitle); GUILayout.Space(Screen.height < 600 ? 6 : 14);
-                if (GUILayout.Button("JUGAR ONLINE")) OpenNetwork(true); if (GUILayout.Button("JUGAR EN RED LOCAL")) OpenNetwork(false);
-                if (GUILayout.Button("PANTALLA DIVIDIDA")) OpenLocal(); if (GUILayout.Button("OPCIONES")) Navigate(MenuPage.Settings);
-                if (GUILayout.Button("ESTADÍSTICAS")) Navigate(MenuPage.Statistics); if (GUILayout.Button("CRÉDITOS")) Navigate(MenuPage.Credits);
-                if (GUILayout.Button("SALIR")) { if (Application.isEditor) quitMessage = "En Unity, detén Play para salir."; else Application.Quit(); }
+                if (NeonUI.Button("JUGAR ONLINE")) OpenNetwork(true); if (NeonUI.Button("JUGAR EN RED LOCAL")) OpenNetwork(false);
+                if (NeonUI.Button("PANTALLA DIVIDIDA")) OpenLocal(); if (NeonUI.Button("OPCIONES")) Navigate(MenuPage.Settings);
+                if (NeonUI.Button("ESTADÍSTICAS")) Navigate(MenuPage.Statistics); if (NeonUI.Button("CRÉDITOS")) Navigate(MenuPage.Credits);
+                if (NeonUI.Button("SALIR")) { if (Application.isEditor) quitMessage = "En Unity, detén Play para salir."; else Application.Quit(); }
                 if (!string.IsNullOrEmpty(quitMessage)) GUILayout.Label(quitMessage, NeonUI.Muted);
             }
             else
@@ -154,7 +154,7 @@ namespace ZombieSurvival.UI
                     GUILayout.Label("Proyecto académico · Biel Rocamora\nDesarrollo asistido por OpenAI Codex.\nMotor Unity 6 · Universal Render Pipeline · Unity Transport / Netcode for GameObjects.\nArte de entornos original generado por C#.\nInspiración estética: acción cenital oscura y neón. Sin recursos extraídos de Hotline Miami.");
                     GUILayout.Label("Proceso, herramientas y decisiones documentados en Documentation/.", NeonUI.Muted);
                 }
-                if (GUILayout.Button("VOLVER")) Navigate(MenuPage.Home);
+                if (NeonUI.Button("VOLVER")) Navigate(MenuPage.Home);
             }
         }
         private string quitMessage = "";
