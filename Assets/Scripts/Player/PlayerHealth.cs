@@ -13,6 +13,7 @@ namespace ZombieSurvival.Player
         private int poisonRate;
         private GameObject poisonSource;
         private float protection;
+        public bool AllowPlayerDamage { get; set; }
         public bool IsProtected => protection > 0;
         public void Protect(float seconds) => protection = Mathf.Max(0, seconds);
         public int Health { get; private set; }
@@ -36,13 +37,16 @@ namespace ZombieSurvival.Player
         public void ReceiveDamage(DamageInfo damage)
         {
             if (!HasAuthority || !IsAlive || IsProtected || damage.Amount <= 0) return;
-            if (damage.Instigator != null && damage.Instigator.GetComponentInParent<PlayerHealth>() != null) return;
+            var attacker = damage.Instigator != null ? damage.Instigator.GetComponentInParent<PlayerHealth>() : null;
+            if (attacker != null && (attacker == this || !AllowPlayerDamage || !attacker.AllowPlayerDamage || attacker.gameObject.scene != gameObject.scene)) return;
             var resisted = Mathf.Max(1, Mathf.RoundToInt(damage.Amount * (1 - (GetComponent<PlayerUpgrades>()?.Resistance ?? 0))));
+            attacker?.GetComponent<PlayerRewards>()?.RecordDamage(Mathf.Min(Health, resisted), damage.IsProjectile);
             Health = Mathf.Max(0, Health - resisted);
             Presentation.PresentationSystem.Emit(gameObject, Presentation.Cue.Hurt, transform.position);
             if (IsAlive) return;
             poisonTime = poisonFraction = 0;
             SetControls(false); Died?.Invoke();
+            attacker?.GetComponent<PlayerRewards>()?.RecordPlayerKill(300);
         }
         public void ApplyPoison(GameObject source, int perSecond, float duration)
         {

@@ -13,7 +13,7 @@ namespace ZombieSurvival.Player
         public int ViewCoins => GetComponent<PlayerRewards>().Coins;
         public int ViewAmmo => GetComponent<WeaponInventory>().Current?.Magazine ?? 0;
         public int ViewReserve => GetComponent<WeaponInventory>().Current?.Reserve ?? 0;
-        public int ViewKills => GetComponent<PlayerRewards>().Kills;
+        public int ViewKills => GetComponent<PlayerHealth>().AllowPlayerDamage ? GetComponent<PlayerRewards>().PlayerKills : GetComponent<PlayerRewards>().Kills;
         public float RespawnRemaining => GetComponent<PlayerRespawn>()?.Remaining ?? 0;
         public void Configure(int number)
         {

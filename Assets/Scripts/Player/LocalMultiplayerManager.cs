@@ -32,6 +32,8 @@ namespace ZombieSurvival.Player
         public ZombieSurvival.Gameplay.PlayerResult[] Standings() => match.Standings();
         public bool Replay() => StartLocal(players.Count, activeDevices);
         public bool UseKeyboardForFirst = true;
+        public ZombieSurvival.Gameplay.MatchMode SelectedMode { get; set; }
+        public ZombieSurvival.Gameplay.MatchMode ActiveMode => match.Mode;
         public MapTheme SelectedTheme { get; set; }
         private ZombieSurvival.Gameplay.CompetitiveMatch match;
         private Gamepad[] activeDevices;
@@ -77,6 +79,7 @@ namespace ZombieSurvival.Player
             {
                 var actor = Instantiate(playerPrefab); actor.name = "Local Player " + (i + 1);
                 actor.AddComponent<PlayerUpgrades>();
+                actor.GetComponent<PlayerHealth>().AllowPlayerDamage = SelectedMode == ZombieSurvival.Gameplay.MatchMode.PlayerVersusPlayer;
                 actor.GetComponent<PlayerInputReader>().enabled = false; actor.GetComponent<PlayerCombat>().enabled = false;
                 actor.GetComponent<Rigidbody2D>().position = new SpawnPointManager(Map).PlayerPosition(i);
                 actor.GetComponent<WeaponController>().BindWorld(projectiles);
@@ -106,7 +109,9 @@ namespace ZombieSurvival.Player
                     });
             }
             spawner.Configure(zombiePrefabs, navigation, new SpawnPointManager(Map).ZombiePositions(), false); spawner.SetAuthority(zombies);
-            match.Begin();
+            var supplies = tilemaps.GetComponent<ZombieSurvival.Gameplay.AmmoSupplyWorld>() ?? tilemaps.gameObject.AddComponent<ZombieSurvival.Gameplay.AmmoSupplyWorld>();
+            supplies.Configure(Map, true, () => Running && Result == null, () => players.ConvertAll(p => p.gameObject));
+            match.SetMode(SelectedMode); match.Begin();
             if (zombies) waves.Begin();
             return true;
         }
@@ -143,7 +148,7 @@ namespace ZombieSurvival.Player
                 {
                     var area = camera.pixelRect; GUI.Box(new Rect(area.x + 8, Screen.height - area.yMax + 59, Mathf.Min(430, area.width - 16), 24), Wave.Label);
                 }
-                if (Keyboard.current != null && Keyboard.current.tabKey.isPressed) VictoryScreenUI.DrawStandings(match.Standings());
+                if (AccessibleInput.Standings) VictoryScreenUI.DrawStandings(match.Standings(), ActiveMode);
                 GUILayout.BeginArea(new Rect(10, Screen.height - 42, Screen.width - 20, 38), GUI.skin.box); GUILayout.BeginHorizontal();
                 if (GUILayout.Button("Indicadores")) foreach (var camera in cameras) { var marker = camera.GetComponent<PlayerDirectionIndicator>(); marker.ShowIndicators = !marker.ShowIndicators; }
                 if (GUILayout.Button("Distancias")) foreach (var camera in cameras) { var marker = camera.GetComponent<PlayerDirectionIndicator>(); marker.ShowDistances = !marker.ShowDistances; }

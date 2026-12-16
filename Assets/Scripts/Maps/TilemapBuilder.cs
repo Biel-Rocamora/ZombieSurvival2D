@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Tilemaps;
+using ZombieSurvival.Presentation;
 namespace ZombieSurvival.Maps
 {
     [RequireComponent(typeof(Grid))]
@@ -34,6 +35,10 @@ namespace ZombieSurvival.Maps
         public void Build(MapDescription map)
         {
             MapValidator.Validate(map); Initialize();
+            IllustratedArt.PrepareTiles(map.theme);
+            floors.GetComponent<TilemapRenderer>().mode = TilemapRenderer.Mode.Chunk;
+            walls.GetComponent<TilemapRenderer>().mode = TilemapRenderer.Mode.Chunk;
+            IllustratedArt.WarmActors();
             var geometry = walls.GetComponent<CompositeCollider2D>(); geometry.generationType = CompositeCollider2D.GenerationType.Manual; geometry.useDelaunayMesh = true;
             transform.position = new Vector3(-map.width / 2f, -map.height / 2f);
             floors.ClearAllTiles(); walls.ClearAllTiles();
@@ -44,10 +49,12 @@ namespace ZombieSurvival.Maps
             foreach (var prop in map.props) for (var y = 0; y < prop.height; y++) for (var x = 0; x < prop.width; x++) props[(prop.y + y) * map.width + prop.x + x] = true;
             for (var i = 0; i < ground.Length; i++)
             {
-                var variant = ((uint)i * 2654435761u ^ (uint)map.seed) % 4;
-                var surface = zones[i] == 0 ? (variant == 0 ? 1 : 0) : zones[i];
-                ground[i] = map.floors[i] || props[i] ? visual != null ? visual.floors[surface] : floorTile : null;
-                solid[i] = map.floors[i] ? null : props[i] && visual != null ? library.propCollider : visual != null ? visual.walls[variant] : wallTile;
+                var surface = zones[i] == 0 ? 0 : zones[i];
+                ground[i] = map.floors[i] || props[i] ? IllustratedArt.Floor(map.theme, surface) : null;
+                var x = i % map.width; var y = i / map.width;
+                var mask = (map.Open(x, y + 1) ? 1 : 0) | (map.Open(x + 1, y) ? 2 : 0) |
+                    (map.Open(x, y - 1) ? 4 : 0) | (map.Open(x - 1, y) ? 8 : 0);
+                solid[i] = map.floors[i] ? null : props[i] && visual != null ? library.propCollider : IllustratedArt.Wall(map.theme, mask);
             }
             var bounds = new BoundsInt(0, 0, 0, map.width, map.height, 1);
             floors.SetTilesBlock(bounds, ground); walls.SetTilesBlock(bounds, solid);
@@ -59,7 +66,7 @@ namespace ZombieSurvival.Maps
             {
                 var obj = new GameObject(visual.propNames[prop.kind], typeof(SpriteRenderer)); obj.transform.SetParent(scenery.transform, false);
                 obj.transform.localPosition = new Vector3(prop.x + prop.width * 0.5f, prop.y + prop.height * 0.5f, 0);
-                var renderer = obj.GetComponent<SpriteRenderer>(); renderer.sprite = visual.props[prop.kind]; renderer.sharedMaterial = spriteMaterial; renderer.sortingOrder = 1; PropCount++;
+                var renderer = obj.GetComponent<SpriteRenderer>(); renderer.sprite = IllustratedArt.Prop(map.theme, prop.kind); renderer.sharedMaterial = spriteMaterial; renderer.sortingOrder = 1; PropCount++;
             }
         }
     }

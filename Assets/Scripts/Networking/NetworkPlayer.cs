@@ -43,7 +43,7 @@ namespace ZombieSurvival.Networking
             State.ammo = weapon?.Magazine ?? 0; State.reserve = weapon?.Reserve ?? 0;
             State.reload = weapon?.ReloadRemaining ?? 0; State.slot = (int)GetComponent<WeaponInventory>().SelectedSlot;
             State.respawn = GetComponent<PlayerRespawn>()?.Remaining ?? 0;
-            State.kills = rewards.Kills; State.coins = rewards.Coins;
+            State.kills = GetComponent<PlayerHealth>().AllowPlayerDamage ? rewards.PlayerKills : rewards.Kills; State.coins = rewards.Coins;
             var inventory = GetComponent<WeaponInventory>(); State.primary = inventory.At(WeaponSlot.Primary)?.Data.name; State.secondary = inventory.At(WeaponSlot.Secondary)?.Data.name;
             State.upgrades = GetComponent<PlayerUpgrades>().Levels; return State;
         }

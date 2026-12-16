@@ -13,9 +13,16 @@ namespace ZombieSurvival.UI
         private static string portText;
         private static int localCount = 2;
         public static bool ValidEndpoint(string address, string port) => IPAddress.TryParse(address, out _) && ushort.TryParse(port, out var value) && value > 0;
+        private static ZombieSurvival.Gameplay.MatchMode Modes(ZombieSurvival.Gameplay.MatchMode mode)
+        {
+            GUILayout.Label("MODO DE PARTIDA", NeonUI.Subtitle);
+            var value = (ZombieSurvival.Gameplay.MatchMode)MenuNavigation.Toolbar((int)mode, new[] { "SUPERVIVENCIA", "PvP + ZOMBIS" });
+            GUILayout.Label(value == ZombieSurvival.Gameplay.MatchMode.PlayerVersusPlayer ? "Todos contra todos con zombis. Gana quien elimine a 10 jugadores. Los zombis dan monedas, no puntos PvP." : "Compite por llegar a 30 bajas de zombis. Sin fuego entre jugadores.", NeonUI.Muted); return value;
+        }
         private static void Themes(System.Action<MapTheme> set, MapTheme value) => set((MapTheme)MenuNavigation.Toolbar((int)value, new[] { "CIUDAD", "HOSPITAL", "BASE MILITAR" }));
         public static void DrawConnection(NetworkGameManager game, bool online)
         {
+            game.SelectedMode = Modes(game.SelectedMode);
             var data = SettingsUI.Data; portText = portText ?? data.port.ToString();
             GUILayout.Label(online ? "CONEXIÓN ONLINE" : "RED LOCAL", NeonUI.Title);
             GUILayout.Label(online ? "Conexión directa por IP pública. Relay por código requiere configurar los servicios de Unity; aún no está disponible. El anfitrión necesita conectividad UDP en el puerto elegido." : "Conecta equipos en la misma red. Usa la IP local del anfitrión y el mismo puerto UDP.", NeonUI.Muted);
@@ -43,6 +50,8 @@ namespace ZombieSurvival.UI
             GUILayout.Label("Este ID identifica la sesión; para unirse se usa la IP y el puerto.", NeonUI.Muted);
             if (NeonUI.Button("COPIAR ID DE SESIÓN")) GUIUtility.systemCopyBuffer = game.RoomCode;
             foreach (var actor in game.Players.Values.OrderBy(p => p.Number)) GUILayout.Label("J" + actor.Number + "  " + actor.State.name + "  /  " + (actor.State.ready ? "✓ PREPARADO" : "ESPERANDO") + (actor.OwnerId == 0 ? "  [HOST]" : ""));
+            if (game.Session.Manager.IsServer) game.SelectedMode = Modes(game.SelectedMode);
+            else GUILayout.Label(game.LobbyMode == ZombieSurvival.Gameplay.MatchMode.PlayerVersusPlayer ? "Modo: PvP + ZOMBIS" : "Modo: SUPERVIVENCIA", NeonUI.Subtitle);
             if (game.Session.Manager.IsServer) Themes(v => game.SelectedTheme = v, game.SelectedTheme);
             GUILayout.Label("Mapa actual: " + (game.Map != null ? MapThemeLibrary.Name(game.Map.theme) + " · Semilla " + game.Map.seed : "Recibiendo mapa…"), NeonUI.Muted);
             if (game.Session.Manager.IsServer) GUILayout.Label("Siguiente partida: " + MapThemeLibrary.Name(game.SelectedTheme), NeonUI.Subtitle);
@@ -58,6 +67,7 @@ namespace ZombieSurvival.UI
         public static void DrawLocal(LocalMultiplayerManager game, System.Action back)
         {
             GUILayout.Label("PANTALLA DIVIDIDA", NeonUI.Title); Themes(v => game.SelectedTheme = v, game.SelectedTheme);
+            game.SelectedMode = Modes(game.SelectedMode);
             localCount = MenuNavigation.Toolbar(localCount - 2, new[] { "2 JUGADORES", "3 JUGADORES", "4 JUGADORES" }) + 2;
             game.UseKeyboardForFirst = MenuNavigation.Toggle(game.UseKeyboardForFirst, "J1 con teclado y ratón");
             var required = localCount - (game.UseKeyboardForFirst ? 1 : 0);

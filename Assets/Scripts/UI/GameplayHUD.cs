@@ -13,10 +13,12 @@ namespace ZombieSurvival.UI
                 NeonUI.Fill(new Rect(x, y, width, 78), new Color(0.025f, 0.045f, 0.08f, 0.94f));
                 NeonUI.Fill(new Rect(x, y, 4, 78), Player.PlayerPalette.ForNumber(actor.Number));
                 var component = actor as MonoBehaviour; var inventory = component != null ? component.GetComponent<WeaponInventory>() : null;
+                var pvp = component != null && component.GetComponent<Player.PlayerHealth>()?.AllowPlayerDamage == true;
+                var goal = pvp ? 10 : 30;
                 var current = inventory?.Current; var weapon = current?.Data != null ? current.Data.displayName : "Sin arma";
-                GUI.Label(new Rect(x + 10, y + 3, width - 18, 22), "J" + actor.Number + " · " + actor.DisplayName + "   |   " + actor.ViewKills + "/30 BAJAS", NeonUI.Small);
+                GUI.Label(new Rect(x + 10, y + 3, width - 18, 22), "J" + actor.Number + " · " + actor.DisplayName + "   |   " + actor.ViewKills + "/" + goal + (pvp ? " BAJAS PvP" : " BAJAS ZOMBI"), NeonUI.Small);
                 GUI.Label(new Rect(x + 10, y + 26, width - 18, 24), "HP " + actor.ViewHealth + "/" + actor.ViewMaxHealth + "   $ " + actor.ViewCoins + "   " + weapon, NeonUI.Small);
-                GUI.Label(new Rect(x + 10, y + 49, width - 18, 24), "MUN " + actor.ViewAmmo + "/" + actor.ViewReserve + (current?.IsReloading == true ? " · RECARGANDO" : "") + "  · OBJETIVO: 30", NeonUI.Small);
+                GUI.Label(new Rect(x + 10, y + 49, width - 18, 24), "MUN " + actor.ViewAmmo + "/" + actor.ViewReserve + (current?.IsReloading == true ? " · RECARGANDO" : "") + "  · OBJETIVO: " + goal, NeonUI.Small);
                 NeonUI.Fill(new Rect(x + 10, y + 74, (width - 20) * Mathf.Clamp01((float)actor.ViewHealth / Mathf.Max(1, actor.ViewMaxHealth)), 3), NeonUI.Cyan);
             }
         }

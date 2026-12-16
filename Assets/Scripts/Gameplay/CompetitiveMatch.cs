@@ -4,6 +4,7 @@ using System.Linq;
 using ZombieSurvival.Player;
 namespace ZombieSurvival.Gameplay
 {
+    public enum MatchMode { Survival, PlayerVersusPlayer }
     public enum MatchPhase { Lobby, Playing, Finished }
     [Serializable] public sealed class PlayerResult
     {
@@ -16,7 +17,8 @@ namespace ZombieSurvival.Gameplay
     [Serializable] public sealed class MatchResult
     {
         public string id;
-        public int round;
+        public int round, goal = 30;
+        public MatchMode mode;
         public ulong winnerId;
         public string winnerName;
         public string mapChecksum;
@@ -28,7 +30,11 @@ namespace ZombieSurvival.Gameplay
     public sealed class CompetitiveMatch
     {
         public const int TargetKills = 30;
-        private sealed class Entry { public ulong id; public int number; public string name; public PlayerRewards stats; public Action handler; public double time = double.MaxValue; public long order = long.MaxValue; }
+        public MatchMode Mode { get; private set; }
+        public int Goal => Mode == MatchMode.PlayerVersusPlayer ? 10 : TargetKills;
+        public void SetMode(MatchMode mode) { if (Phase != MatchPhase.Lobby || !Enum.IsDefined(typeof(MatchMode), mode)) throw new InvalidOperationException("Mode can only change in lobby"); Mode = mode; }
+        private int Score(Entry entry) => Mode == MatchMode.PlayerVersusPlayer ? entry.stats.PlayerKills : entry.stats.Kills;
+        private sealed class Entry { public ulong id; public int number, score; public string name; public PlayerRewards stats; public Action handler; public double time = double.MaxValue; public long order = long.MaxValue; }
         private readonly Dictionary<ulong, Entry> entries = new Dictionary<ulong, Entry>();
         private readonly Func<double> clock;
         private double start;
@@ -51,22 +57,23 @@ namespace ZombieSurvival.Gameplay
         public void Begin()
         {
             if (entries.Count < 2 || Phase != MatchPhase.Lobby) throw new InvalidOperationException("Match requires a lobby and at least two players.");
-            foreach (var entry in entries.Values) { entry.stats.ResetRound(); entry.time = double.MaxValue; entry.order = long.MaxValue; }
+            foreach (var entry in entries.Values) { entry.stats.ResetRound(); entry.score = 0; entry.time = double.MaxValue; entry.order = long.MaxValue; }
             eventOrder = 0; Result = null; start = clock(); Round++; Phase = MatchPhase.Playing;
         }
         private void OnKill(Entry entry)
         {
             if (Phase != MatchPhase.Playing) return;
+            var score = Score(entry); if (score <= entry.score) return; entry.score = score;
             entry.time = Math.Max(0, clock() - start); entry.order = ++eventOrder;
-            if (entry.stats.Kills < TargetKills) return;
+            if (Score(entry) < Goal) return;
             Phase = MatchPhase.Finished;
             foreach (var item in entries.Values) item.stats.Locked = true;
-            Result = new MatchResult { id = Guid.NewGuid().ToString("N"), round = Round, winnerId = entry.id, winnerName = entry.name, elapsed = Math.Max(0, clock() - start), standings = Standings() };
+            Result = new MatchResult { id = Guid.NewGuid().ToString("N"), round = Round, mode = Mode, goal = Goal, winnerId = entry.id, winnerName = entry.name, elapsed = Math.Max(0, clock() - start), standings = Standings() };
             Finished?.Invoke(Result);
         }
-        public PlayerResult[] Standings() => entries.Values.OrderByDescending(e => e.stats.Kills).ThenByDescending(e => e.stats.DamageDealt)
+        public PlayerResult[] Standings() => entries.Values.OrderByDescending(e => Score(e)).ThenByDescending(e => e.stats.DamageDealt)
             .ThenBy(e => e.time).ThenBy(e => e.order).ThenBy(e => e.number).Select(e => new PlayerResult {
-                id = e.id, number = e.number, name = e.name, kills = e.stats.Kills, deaths = e.stats.Deaths, damage = e.stats.DamageDealt, shots = e.stats.Shots,
+                id = e.id, number = e.number, name = e.name, kills = Score(e), deaths = e.stats.Deaths, damage = e.stats.DamageDealt, shots = e.stats.Shots,
                 coins = e.stats.Coins, accuracy = e.stats.Projectiles > 0 ? Math.Min(100, 100f * e.stats.Hits / e.stats.Projectiles) : 0,
                 lastKillTime = e.time == double.MaxValue ? -1 : e.time }).ToArray();
         public void ToLobby()

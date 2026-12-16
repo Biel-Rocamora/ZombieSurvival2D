@@ -63,8 +63,9 @@ namespace ZombieSurvival.Weapons
         {
             if (collider == null) return true;
             if (shooter != null && (collider.transform == shooter.transform || collider.transform.IsChildOf(shooter.transform))) return true;
-            return collider.GetComponentInParent<PlayerController2D>() != null ||
-                collider.GetComponentInParent<IDamageable>()?.IsPlayer == true;
+            var target = collider.GetComponentInParent<PlayerHealth>();
+            if (target != null) return shooter == null || shooter.GetComponent<PlayerHealth>()?.AllowPlayerDamage != true || !target.AllowPlayerDamage;
+            return collider.GetComponentInParent<PlayerController2D>() != null || collider.GetComponentInParent<IDamageable>()?.IsPlayer == true;
         }
         public void Finish()
         {

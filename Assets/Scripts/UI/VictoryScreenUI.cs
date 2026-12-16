@@ -6,15 +6,16 @@ namespace ZombieSurvival.UI
     public static class VictoryScreenUI
     {
         private static Vector2 scroll;
-        public static void DrawStandings(PlayerResult[] rows)
+        public static void DrawStandings(PlayerResult[] rows, MatchMode mode = MatchMode.Survival)
         {
             if (rows == null) return;
             using (NeonUI.Use())
             {
                 var width = Mathf.Min(800, Screen.width - 24);
                 GUILayout.BeginArea(new Rect((Screen.width - width) / 2, 120, width, Mathf.Min(300, Screen.height - 140)), GUI.skin.box);
-                GUILayout.Label("CLASIFICACIÓN · OBJETIVO 30 BAJAS", NeonUI.Subtitle);
-                foreach (var row in rows) GUILayout.Label("J" + row.number + " " + row.name + " · " + row.kills + "/30 bajas · " + row.deaths + " muertes · Daño " + row.damage + " · $ " + row.coins);
+                var goal = mode == MatchMode.PlayerVersusPlayer ? 10 : 30;
+                GUILayout.Label("CLASIFICACIÓN · OBJETIVO " + goal + (mode == MatchMode.PlayerVersusPlayer ? " BAJAS PvP" : " BAJAS ZOMBI"), NeonUI.Subtitle);
+                foreach (var row in rows) GUILayout.Label("J" + row.number + " " + row.name + " · " + row.kills + "/" + goal + " bajas · " + row.deaths + " muertes · Daño " + row.damage + " · $ " + row.coins);
                 GUILayout.EndArea();
             }
         }
@@ -27,6 +28,7 @@ namespace ZombieSurvival.UI
                 GUILayout.BeginArea(new Rect((Screen.width - width) / 2, (Screen.height - height) / 2, width, height), GUI.skin.box);
                 scroll = GUILayout.BeginScrollView(scroll);
                 GUILayout.Label("GANADOR: " + result.winnerName, NeonUI.Title);
+                GUILayout.Label(result.mode == MatchMode.PlayerVersusPlayer ? "PvP + ZOMBIS | 10 bajas de jugadores" : "SUPERVIVENCIA | 30 bajas de zombis", NeonUI.Subtitle);
                 GUILayout.Label(Maps.MapThemeLibrary.Name(result.theme) + " · Ronda " + result.round + " · " + TimeSpan.FromSeconds(Math.Max(0, result.elapsed)).ToString(@"mm\:ss"), NeonUI.Subtitle);
                 foreach (var row in result.standings)
                 {

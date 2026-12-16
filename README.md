@@ -1,5 +1,11 @@
 # Zombie Survival 2D Multiplayer
 
+## Actualización: PvP y estilo ilustrado
+
+El anfitrión puede elegir **PvP + ZOMBIS**: todos contra todos, con victoria a diez bajas de jugadores y zombis que dan monedas. **Supervivencia** conserva sus reglas anteriores. Las tiendas tienen terminal naranja, distancia y aviso para abrir con E al acercarse. Las cajas turquesas reponen munición de reserva.
+
+La primera renovación visual sustituye los paneles repetidos por paredes continuas y dibujos suaves para personajes, armas y objetos. Consulta [PVP_AND_VISUAL_UPDATE.md](Documentation/PVP_AND_VISUAL_UPDATE.md) para controles, compatibilidad del protocolo 7 y pruebas. Los apartados de fases siguientes conservan el registro histórico; la dirección ilustrada es la elección actual del usuario.
+
 Implementación incremental de las **fases 1 a 14** del punto 33 de Documentation/MASTER_PROMPT.md.
 Unity **6000.7.0f1**, URP 2D y Unity Input System. La siguiente fase es la Fase 15: accesibilidad y optimización.
 

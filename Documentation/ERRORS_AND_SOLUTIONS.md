@@ -62,3 +62,10 @@ Fase 14 - Primera regresión de red: combate/mapas/resultados pasan, pero la com
 - Cancelar la captura de teclado con un mando necesitaba una salida explicita: B ahora cancela la captura sin salir de Opciones. Los controles internos de compra permanecen estables aunque cambie el boton de apertura de tienda.
 
 Durante la compilacion se detecto que GetInstanceID esta retirado en Unity 6000.7; la asignacion de grupos de IA se realiza mediante un ordinal reiniciado por SubsystemRegistration. La compilacion del motor y el build final pasaron tras la correccion.
+
+## 2026-12-16: tiendas, PvP y sprites ilustrados
+- El usuario confirma funcionamiento de la version anterior entre equipos LAN. La tienda solo abre cerca de sus puntos; se hace visible esta condicion con terminal naranja, distancia/direccion, etiqueta y mensaje al pulsar fuera de alcance. Se verifica la apertura por E mediante entrada virtual, ademas de la compra real.
+- La recogida inicial de municion podia consultar el transform interpolado anterior a la aparicion. Se usa la posicion fisica del Rigidbody2D simulado.
+- Las primeras capturas se tomaban antes de actualizar la presentacion y podian mostrar terreno ausente o cuerpos iniciales. La prueba espera fotogramas reales y comprueba contenido del render. El sprite ilustrado inicial tambien se asigna en Awake.
+- Los sprites de pared generados se agrupan en un atlas por tema; los colliders Grid y la superposicion fisica del borde se verifican. La primera prueba standalone de red detecto un aviso al generar contornos con texturas no legibles: el atlas conserva copia CPU y cada tile recibe un contorno rectangular explicito. No se descarta este aviso solo porque la puntuacion de red funcionara.
+- Los recursos temporales excluyen guardado en editor/build, pero permiten su descarga al quedar sin referencias; la cache comparte los dibujos durante una sesion.

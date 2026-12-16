@@ -274,3 +274,23 @@ Capturas revisadas en Phase15Evidence: opciones ampliadas, cuatro vistas con eti
 Quedan para la comprobacion final del proyecto: LAN entre ordenadores diferentes, mandos fisicos y rendimiento del ejecutable durante combate completo. Relay por codigo sigue pendiente de configurar servicios.
 
 Build Windows final de Fase 15 superado despues de los ajustes de interfaz; MainMenu/NetworkTest/LocalTest incluidos, DLL actualizada el 16-12-2026 a las 16:02:16. PHASE15_BUILD_RESULTS.txt conserva resultado nativo, duracion y SHA256. La red se verifico antes de los ultimos ajustes exclusivos de interfaz; estos se verificaron despues mediante la prueba dirigida de menu/tienda. No se afirma que la Fase 16 ni las pruebas en equipos fisicos esten completadas.
+
+## 2026-12-16: PvP, tienda y primera renovacion ilustrada
+
+| Comprobacion | Resultado | Evidencia |
+|---|---|---|
+| Compilacion estatica de runtime/editor | Cero errores; avisos de referencias/analyzers | Temp/quality-static-build.txt |
+| PvP local con cuatro jugadores y oleadas activas | Superado | QUALITY_RULES_RESULTS.txt |
+| Apertura con E, alcance y compra de botiquin | Superado; compra invalida no gasta monedas | QUALITY_RULES_RESULTS.txt |
+| Proyectil real contra rival, autolesion bloqueada, proteccion y baja unica | Superado | QUALITY_RULES_RESULTS.txt |
+| Zombis sin puntos PvP; victoria a 10, resultado congelado y reinicio | Superado | QUALITY_RULES_RESULTS.txt |
+| Regresion Supervivencia: sin fuego entre jugadores y objetivo 30 | Superado | QUALITY_RULES_RESULTS.txt |
+| Suministros autoritativos y cooldown individual | Superado | QUALITY_RULES_RESULTS.txt |
+| Tres temas ilustrados, atlas compartido y collider real de pared | Superado; capturas inspeccionadas | QUALITY_RULES_RESULTS.txt, QualityPreviews/ |
+| Build Windows MainMenu/NetworkTest/LocalTest | Superado a las 21:09:26 | QUALITY_BUILD_RESULTS.txt |
+| Cuatro procesos UDP/loopback: modo, tres compras, zombis, reaparicion y resultado identico | Superado | QUALITY_NETWORK_RESULTS.txt, QualityNetworkEvidence/ |
+| Logs finales sin aviso de contornos ni excepciones de runtime comprobadas | Superado | QualityNetworkEvidence/*.log |
+
+La prueba de red usa dano fatal preparado por el host para acelerar el final; la primera reaparicion espera los cinco segundos reales. No sustituye una partida manual entre equipos fisicos ni una medicion de rendimiento del ejecutable. El usuario ya confirmo la LAN de la version anterior; esta actualizacion necesita repetirse en sus equipos.
+La primera prueba standalone completo las reglas de red pero mostro avisos de contornos de sprites. Se conservan QUALITY_NETWORK_FIRST_ATTEMPT.txt y la evidencia temporal de ese intento. La repeticion final verifica tambien los logs y el resultado completo de todos los participantes tras corregir lectura de atlas/contorno.
+La API de contornos fue actualizada por Unity a OverridePhysicsOutline durante el build final; se conserva el comportamiento rectangular probado. La Fase 16 completa y Relay por codigo siguen pendientes.

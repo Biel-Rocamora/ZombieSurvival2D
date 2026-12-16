@@ -43,6 +43,9 @@ namespace ZombieSurvival.Networking
         public bool VictoryTestMode { get; set; }
         public bool WaveTestMode { get; set; }
         public bool ShopTestMode { get; set; }
+        public ZombieSurvival.Gameplay.MatchMode SelectedMode { get; set; }
+        public ZombieSurvival.Gameplay.MatchMode ActiveMode => session.Manager.IsServer ? match.Mode : Latest?.mode ?? ZombieSurvival.Gameplay.MatchMode.Survival;
+        public ZombieSurvival.Gameplay.MatchMode LobbyMode => session.Manager.IsServer ? SelectedMode : Latest?.nextMode ?? ZombieSurvival.Gameplay.MatchMode.Survival;
         public MapTheme SelectedTheme { get; set; }
         public string Notice => notice;
         public int ReceivedVisualEvents { get; private set; }
@@ -95,6 +98,8 @@ namespace ZombieSurvival.Networking
             for (var y = 0; y < map.height; y++) for (var x = 0; x < map.width; x++) grid.Set(x, y, map.Open(x, y));
             navigation.UseGrid(grid); spawner.Configure(zombiePrefabs, navigation, new SpawnPointManager(map).ZombiePositions(), false);
             Map = map;
+            var supplies = tilemaps.GetComponent<ZombieSurvival.Gameplay.AmmoSupplyWorld>() ?? tilemaps.gameObject.AddComponent<ZombieSurvival.Gameplay.AmmoSupplyWorld>();
+            supplies.Configure(map, session.Manager.IsServer, () => IsPlaying, () => players.Values.Select(p => p.gameObject));
             ZombieSurvival.UI.ShopMarkers.Build(transform, map, shopCatalog);
         }
         public void AddClient(ulong id, string name)
@@ -141,13 +146,13 @@ namespace ZombieSurvival.Networking
                 ApplyMap(MapLayoutGenerator.Generate(TestMode ? 12345 + match.Round : MapSeedManager.NewSeed(), settings.width, settings.height, SelectedTheme));
                 handshake.seed = Map.seed; handshake.theme = Map.theme; handshake.checksum = Map.Checksum(); Broadcast("map", JsonUtility.ToJson(handshake));
             }
-            match.Begin(); projectiles.SetAuthority(true);
-            shop.Reset();
+            match.SetMode(SelectedMode); match.Begin(); projectiles.SetAuthority(true);
+            shop.Reset(); tilemaps.GetComponent<ZombieSurvival.Gameplay.AmmoSupplyWorld>()?.ResetRound();
             foreach (var actor in players.Values)
             {
                 actor.GetComponent<PlayerRespawn>().Cancel();
                 actor.GetComponent<PlayerUpgrades>().ResetRound(); actor.GetComponent<ZombieSurvival.UI.PlayerShopUI>()?.Close();
-                actor.GetComponent<PlayerHealth>().SetAuthority(true); actor.GetComponent<PlayerHealth>().ResetHealth(); actor.GetComponent<PlayerInputReader>().enabled = false; actor.GetComponent<PlayerCombat>().enabled = false;
+                actor.GetComponent<PlayerHealth>().AllowPlayerDamage = ActiveMode == ZombieSurvival.Gameplay.MatchMode.PlayerVersusPlayer; actor.GetComponent<PlayerHealth>().SetAuthority(true); actor.GetComponent<PlayerHealth>().ResetHealth(); actor.GetComponent<PlayerInputReader>().enabled = false; actor.GetComponent<PlayerCombat>().enabled = false;
                 actor.GetComponent<WeaponInventory>().ResetLoadout(); actor.GetComponent<WeaponController>().SetAuthority(true);
                 actor.GetComponent<Rigidbody2D>().position = new SpawnPointManager(Map).PlayerPosition(actor.State.number - 1);
             }
@@ -276,7 +281,7 @@ namespace ZombieSurvival.Networking
             {
                 handshake = JsonUtility.FromJson<MapHandshake>(json);
                 Map = null; chunks = null;
-                if (handshake.protocol != 6) { notice = "Versiones de protocolo incompatibles"; session.StopSession(); return; }
+                if (handshake.protocol != 7) { notice = "Versiones de protocolo incompatibles"; session.StopSession(); return; }
                 try { ApplyMap(MapSeedManager.Reconstruct(handshake.seed, handshake.width, handshake.height, handshake.checksum, theme: handshake.theme)); }
                 catch (InvalidOperationException) { session.Send(0, "mapRequest", "correction"); }
             }
@@ -317,6 +322,7 @@ namespace ZombieSurvival.Networking
                 var first = !players.TryGetValue(data.id, out var actor);
                 if (first) { actor = CreateActor(data.id, data.number, data.name, data.sessionId, false); players.Add(data.id, actor); }
                 var teleported = first || Vector2.Distance(actor.transform.position, data.position) > 5;
+                actor.GetComponent<PlayerHealth>().AllowPlayerDamage = state.mode == ZombieSurvival.Gameplay.MatchMode.PlayerVersusPlayer;
                 actor.Apply(data, first); if (teleported && data.id == session.Manager.LocalClientId) { Follow(actor); view.GetComponent<PlayerCameraController>().SnapToTarget(); }
             }
             foreach (var id in players.Keys.Where(id => !state.players.Any(p => p.id == id)).ToArray()) { Destroy(players[id].gameObject); players.Remove(id); }
@@ -341,7 +347,7 @@ namespace ZombieSurvival.Networking
                 var body = zombie.GetComponent<Rigidbody2D>();
                 zombies.Add(new ZombieSnapshot { id = id, type = (int)zombie.Data.kind, health = zombie.Health, position = body.position, angle = body.rotation });
             }
-            var snapshot = new WorldSnapshot { sequence = ++sequence, round = match.Round, playing = IsPlaying, finished = match.Phase == ZombieSurvival.Gameplay.MatchPhase.Finished, players = players.Values.Select(p => p.Capture()).ToArray(), zombies = zombies.Take(25).ToArray(),
+            var snapshot = new WorldSnapshot { sequence = ++sequence, round = match.Round, mode = match.Mode, nextMode = SelectedMode, playing = IsPlaying, finished = match.Phase == ZombieSurvival.Gameplay.MatchPhase.Finished, players = players.Values.Select(p => p.Capture()).ToArray(), zombies = zombies.Take(25).ToArray(),
                 result = match.Phase == ZombieSurvival.Gameplay.MatchPhase.Finished ? match.Result : null, standings = match.Standings(), wave = waves.Snapshot() };
             if (snapshot.players.Any(p => p.id != 0 && p.kills > 0)) ClientKillSeen = true;
             return snapshot;
@@ -414,7 +420,7 @@ namespace ZombieSurvival.Networking
             if (IsPlaying)
             {
                 if (Wave != null && Wave.running) GUI.Box(new Rect(10, 65, 430, 25), Wave.Label);
-                if (AccessibleInput.Standings) ZombieSurvival.UI.VictoryScreenUI.DrawStandings(Latest?.standings);
+                if (AccessibleInput.Standings) ZombieSurvival.UI.VictoryScreenUI.DrawStandings(Latest?.standings, ActiveMode);
                 GUILayout.BeginArea(new Rect(10, Screen.height - 45, 450, 40), GUI.skin.box); GUILayout.BeginHorizontal();
                 if (GUILayout.Button("Indicadores")) { var marker = view.GetComponent<ZombieSurvival.UI.PlayerDirectionIndicator>(); if (marker != null) marker.ShowIndicators = !marker.ShowIndicators; }
                 if (GUILayout.Button("Distancias")) { var marker = view.GetComponent<ZombieSurvival.UI.PlayerDirectionIndicator>(); if (marker != null) marker.ShowDistances = !marker.ShowDistances; }

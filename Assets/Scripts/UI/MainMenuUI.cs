@@ -91,7 +91,7 @@ namespace ZombieSurvival.UI
                 Back();
             }
             var result = network != null ? network.Result : local != null ? local.Result : null;
-            if (result != null && recorded != result.id)
+            if (!IsVerification && result != null && recorded != result.id)
             {
                 recorded = result.id;
                 if (network != null && network.LocalPlayer != null) SaveManager.Record(result, network.LocalPlayer.Number);
@@ -112,8 +112,8 @@ namespace ZombieSurvival.UI
                     network != null ? network.Session.Manager.IsServer ? (Action)(() => { network.ReturnToLobby(); network.Ready(true); }) : null : () => local.Replay(), MainMenu); return; }
                 if (InGame && !Paused)
                 {
-                    if (network != null) { GameplayHUD.Wave(Camera.main, network.Wave); if (AccessibleInput.Standings) VictoryScreenUI.DrawStandings(network.Latest?.standings); }
-                    else { foreach (var camera in local.Cameras) GameplayHUD.Wave(camera, local.Wave); if (AccessibleInput.Standings) VictoryScreenUI.DrawStandings(local.Standings()); }
+                    if (network != null) { GameplayHUD.Wave(Camera.main, network.Wave); if (AccessibleInput.Standings) VictoryScreenUI.DrawStandings(network.Latest?.standings, network.ActiveMode); }
+                    else { foreach (var camera in local.Cameras) GameplayHUD.Wave(camera, local.Wave); if (AccessibleInput.Standings) VictoryScreenUI.DrawStandings(local.Standings(), local.ActiveMode); }
                     if (NeonUI.Button(new Rect(Screen.width - 132, Screen.height - 42, 124, 34), "ESC · MENÚ")) Pause(true); return;
                 }
                 NeonUI.Background(Time.unscaledTime);

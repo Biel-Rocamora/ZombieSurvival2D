@@ -1,0 +1,3 @@
+2026-12-16T20:54:54.4709513+01:00
+QUALITY RULES FAILED: System.InvalidOperationException: Ammo replenishment/cooldown
+  at ZombieSurvival.Editor.QualityUpgradeValidation.Run () [0x0021a] in C:\ZombieSurvival2D\ZombieSurvival2D\Assets\Editor\QualityUpgradeValidation.cs:74 

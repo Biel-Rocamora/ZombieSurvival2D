@@ -45,7 +45,11 @@ namespace ZombieSurvival.Weapons
         public void Equip(WeaponData data)
         {
             var renderer = weaponVisual != null ? weaponVisual.GetComponent<SpriteRenderer>() : null;
-            if (renderer != null && data != null) renderer.color = data.color;
+            if (renderer != null && data != null)
+            {
+                renderer.sprite = Presentation.IllustratedArt.Weapon(data); renderer.color = Color.white;
+                weaponVisual.localScale = Vector3.one * (data.IsMelee ? 0.7f : 0.85f);
+            }
         }
         private void Update()
         {

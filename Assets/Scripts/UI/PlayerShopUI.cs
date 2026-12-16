@@ -19,6 +19,7 @@ namespace ZombieSurvival.UI
         private bool keyboard, replace;
         private int selected;
         private Vector2 scroll;
+        private float guidanceUntil;
         public bool IsOpen { get; private set; }
         public string Feedback { get; set; } = "";
         public void Configure(Camera camera, ShopCatalog data, Func<bool> running, Func<bool> living, Func<Vector2[]> positions,
@@ -31,14 +32,19 @@ namespace ZombieSurvival.UI
         }
         public void Close() => IsOpen = false;
         public void Buy(string product, bool replacement = false) { if (IsOpen) purchase(product, replacement); }
-        private void Update()
+        private void Update() => ReadControls(true);
+#if UNITY_EDITOR
+        public void SampleForValidation() => ReadControls(false);
+#endif
+        private void ReadControls(bool requireFocus)
         {
             if (view == null || playing == null) return;
-            if (!playing() || !alive() || !ShopService.Near(gameObject, shops())) { Close(); return; }
+            if (!playing() || !alive()) { Close(); return; }
+            if (!ShopService.Near(gameObject, shops())) Close();
             if (MainMenuUI.InputBlocked) return;
-            if (!Application.isFocused) return;
+            if (requireFocus && !Application.isFocused) return;
             var toggle = keyboard ? AccessibleInput.Interact : pad != null && pad.added && (IsOpen ? pad.buttonNorth.wasPressedThisFrame : AccessibleInput.Pad(pad, SettingsUI.Data?.padInteract, "buttonNorth").wasPressedThisFrame);
-            if (toggle) { if (IsOpen) Close(); else TryOpen(); return; }
+            if (toggle) { if (IsOpen) Close(); else if (!TryOpen()) { Feedback = "Acercate al punto TIENDA naranja: " + Mathf.CeilToInt(NearestShop(out _)) + " m"; guidanceUntil = Time.unscaledTime + 4; } return; }
             if (!IsOpen) return;
             if ((keyboard && MainMenuUI.Instance == null && Keyboard.current?.escapeKey.wasPressedThisFrame == true) || (!keyboard && pad?.buttonEast.wasPressedThisFrame == true)) { Close(); return; }
             if (!keyboard && pad != null && pad.added)
@@ -51,6 +57,11 @@ namespace ZombieSurvival.UI
                 scroll.y = 90 + selected * 65;
             }
         }
+        public float NearestShop(out Vector2 point)
+        {
+            point = transform.position; var best = float.PositiveInfinity; if (shops == null) return best;
+            foreach (var shop in shops()) { var distance = Vector2.Distance(transform.position, shop); if (distance < best) { best = distance; point = shop; } } return best;
+        }
         private void OnGUI()
         {
             if (MainMenuUI.InputBlocked) return;
@@ -59,7 +70,16 @@ namespace ZombieSurvival.UI
             var pixels = view.pixelRect; var area = new Rect(pixels.x, Screen.height - pixels.yMax, pixels.width, pixels.height);
             if (!IsOpen)
             {
-                if (alive() && ShopService.Near(gameObject, shops())) GUI.Box(new Rect(area.x + 8, area.yMax - 80, Mathf.Min(300, area.width - 16), 28), keyboard ? (SettingsUI.Data?.interactKey ?? "E") + ": TIENDA" : SettingsUI.PadLabel(SettingsUI.Data?.padInteract ?? "buttonNorth") + ": TIENDA"); return;
+                var distance = NearestShop(out var point); var delta = point - (Vector2)transform.position;
+                var direction = Mathf.Abs(delta.x) > Mathf.Abs(delta.y) ? delta.x > 0 ? ">" : "<" : delta.y > 0 ? "^" : "v";
+                var key = keyboard ? SettingsUI.Data?.interactKey ?? "E" : SettingsUI.PadLabel(SettingsUI.Data?.padInteract ?? "buttonNorth");
+                if (!float.IsInfinity(distance)) GUI.Box(new Rect(area.x + 8, area.yMax - 105, Mathf.Min(370, area.width - 16), 28), distance <= ShopService.InteractionDistance ? key + ": ABRIR TIENDA" : "TIENDA " + direction + " " + Mathf.CeilToInt(distance) + " m (acercate)");
+                var screen = view.WorldToViewportPoint(point);
+                if (screen.z > 0 && screen.x > 0.05f && screen.x < 0.95f && screen.y > 0.05f && screen.y < 0.9f) GUI.Box(new Rect(area.x + screen.x * area.width - 64, area.y + (1 - screen.y) * area.height - 32, 128, 24), "TIENDA [" + key + "]");
+                if (guidanceUntil > Time.unscaledTime) GUI.Box(new Rect(area.x + 8, area.yMax - 138, Mathf.Min(440, area.width - 16), 28), Feedback);
+                var supplies = ZombieSurvival.Gameplay.AmmoSupplyWorld.For(gameObject.scene);
+                if (supplies != null) GUI.Label(new Rect(area.x + 8, area.yMax - 75, area.width - 16, 24), "MUNICION GRATIS: " + Mathf.CeilToInt(supplies.Nearest(transform.position)) + " m", NeonUI.Small);
+                return;
             }
             GUI.depth = -10;
             GUI.BeginGroup(area);

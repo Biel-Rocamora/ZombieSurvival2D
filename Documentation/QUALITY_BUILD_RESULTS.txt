@@ -1,0 +1,6 @@
+2026-12-16T21:09:26.9834243+01:00
+WINDOWS BUILD PASSED
+Assembly-CSharp.dll SHA256: 436879B99ADC2D8612A6119370CB0705F3A787805A4BED5A07FFDD1EDB31E1F8
+Package: Builds/ZombieSurvival2D-PvP-LAN.zip (87446302 bytes)
+ZIP VERIFIED: 400 entries; required executable/data/readme present; packaged assembly matches tested build.
+
