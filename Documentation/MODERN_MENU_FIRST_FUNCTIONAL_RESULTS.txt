@@ -1,0 +1,4 @@
+2026-12-17T19:33:14.6668526+01:00
+PASS: new home Rect card activated by gamepad; LAN, settings, training, history and credits rendered
+PASS: 150% interface scale, high contrast, reduced motion; training, pause, real shop and medkit purchase; return to main menu
+MODERN MENUS PASSED

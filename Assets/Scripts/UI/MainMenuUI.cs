@@ -22,6 +22,7 @@ namespace ZombieSurvival.UI
         private string recorded;
         private float previousScale = 1;
         private bool confirmLeave;
+        private float pageEntered;
         private ZombieSurvival.Maps.MapTheme trainingTheme;
         private bool trainingKeyboard = true;
         private static ZombieSurvival.Maps.MapTheme? pendingTraining;
@@ -42,7 +43,7 @@ namespace ZombieSurvival.UI
         private void Awake()
         {
             if (IsVerification) return;
-            Instance = this; SettingsUI.Load();
+            Instance = this; SettingsUI.Load(); pageEntered = Time.unscaledTime;
             network = UnityEngine.Object.FindAnyObjectByType<NetworkGameManager>(); local = UnityEngine.Object.FindAnyObjectByType<LocalMultiplayerManager>();
             Page = network != null ? MenuPage.Lan : MenuPage.Home;
         }
@@ -57,7 +58,7 @@ namespace ZombieSurvival.UI
                 if (!local.StartTraining(theme)) { Navigate(MenuPage.Training); quitMessage = local.Message; }
             }
         }
-        public void Navigate(MenuPage page) { SettingsUI.CancelCapture(); MenuNavigation.Reset(); Page = page; scroll = Vector2.zero; }
+        public void Navigate(MenuPage page) { SettingsUI.CancelCapture(); MenuNavigation.Reset(); Page = page; scroll = Vector2.zero; pageEntered = Time.unscaledTime; }
         public void Pause(bool value)
         {
             if (Paused == value) return;
@@ -131,10 +132,12 @@ namespace ZombieSurvival.UI
                 {
                     if (network != null) { GameplayHUD.Wave(Camera.main, network.Wave); if (AccessibleInput.Standings) VictoryScreenUI.DrawStandings(network.Latest?.standings, network.ActiveMode); }
                     else { foreach (var camera in local.Cameras) GameplayHUD.Wave(camera, local.Wave); if (AccessibleInput.Standings) VictoryScreenUI.DrawStandings(local.Standings(), local.ActiveMode); }
-                    if (NeonUI.Button(new Rect(Screen.width - 132, Screen.height - 42, 124, 34), "ESC · MENÚ")) Pause(true); return;
+                    if (NeonUI.Button(new Rect(Screen.width - 176, Screen.height - 42, 168, 34), "ESC: MENU")) Pause(true); return;
                 }
                 NeonUI.Background(Time.unscaledTime);
-                var width = Mathf.Min(800, Screen.width - 32); var height = Mathf.Min(700, Screen.height - 36);
+                using var transition = NeonUI.Enter(pageEntered);
+                if (!Paused && network == null && local == null && Page == MenuPage.Home) { DrawModernHome(); return; }
+                var width = Mathf.Min(800, Screen.width - 32); var height = Mathf.Min(700, Screen.height - 60);
                 GUILayout.BeginArea(new Rect((Screen.width - width) / 2, (Screen.height - height) / 2, width, height), GUI.skin.box);
                 scroll = GUILayout.BeginScrollView(scroll);
                 if (Paused)
@@ -201,6 +204,33 @@ namespace ZombieSurvival.UI
             }
         }
         private string quitMessage = "";
+        private void DrawModernHome()
+        {
+            var compact = Screen.width < 1000 || Screen.height < 680;
+            var width = Mathf.Min(1240, Screen.width - 48); var left = (Screen.width - width) / 2;
+            var gap = compact ? 12 : 18;
+            var top = compact ? 26 : Mathf.Max(60, (Screen.height - 600) / 2);
+            var cardsX = compact ? left : left + width * .39f;
+            var cardsY = compact ? top + 74 : top + 28;
+            var cardsWidth = compact ? width : width * .61f;
+            var cardW = (cardsWidth - gap) / 2;
+            var cardH = compact ? Mathf.Clamp((Screen.height - 205) / 2, 70, 145) : 222;
+            NeonUI.HomeHero(new Rect(left, top + (compact ? 0 : 35), compact ? width : width * .35f, compact ? 58 : 400), compact);
+            if (NeonUI.ModeCard(new Rect(cardsX, cardsY, cardW, cardH), "RED LOCAL", "Reune a tu grupo y sobrevive en LAN.", "2 - 4", NeonUI.Cyan, 0)) OpenNetwork(false);
+            if (NeonUI.ModeCard(new Rect(cardsX + cardW + gap, cardsY, cardW, cardH), "ONLINE", "Conecta con tus amigos por IP.", "2 - 4", NeonUI.Lavender, 1)) OpenNetwork(true);
+            if (NeonUI.ModeCard(new Rect(cardsX, cardsY + cardH + gap, cardW, cardH), "PANTALLA DIVIDIDA", "Misma pantalla. Cada uno a su manera.", "2 - 4", NeonUI.Pink, 2)) OpenLocal();
+            if (NeonUI.ModeCard(new Rect(cardsX + cardW + gap, cardsY + cardH + gap, cardW, cardH), "ENTRENAMIENTO", "Explora, equipa y prepara tus pruebas.", "SOLO", NeonUI.Gold, 3)) Navigate(MenuPage.Training);
+            var footerY = cardsY + cardH * 2 + gap + (compact ? 18 : 32);
+            var scale = SettingsUI.Data?.interfaceScale ?? 1;
+            var itemW = Mathf.Min(190 * scale, (width - gap * 3) / 4); var itemH = 38 * Mathf.Min(scale, 1.5f);
+            if (NeonUI.Button(new Rect(left, footerY, itemW, itemH), "OPCIONES")) Navigate(MenuPage.Settings);
+            if (NeonUI.Button(new Rect(left + itemW + gap, footerY, itemW, itemH), "ESTADISTICAS")) Navigate(MenuPage.Statistics);
+            if (NeonUI.Button(new Rect(left + (itemW + gap) * 2, footerY, itemW, itemH), "CREDITOS")) Navigate(MenuPage.Credits);
+            if (NeonUI.Button(new Rect(left + (itemW + gap) * 3, footerY, itemW, itemH), "SALIR"))
+            { if (Application.isEditor) quitMessage = "En Unity, deten Play para salir."; else Application.Quit(); }
+            if (!string.IsNullOrEmpty(quitMessage)) GUI.Label(new Rect(left, footerY + 43, width, 24), quitMessage, NeonUI.Muted);
+            if (Screen.height >= 600) GUI.Label(new Rect(left, Screen.height - 36, width, 24), "ZOMBIE SURVIVAL 2D     /     MUEVETE. RESISTE. REPITE.", NeonUI.Small);
+        }
         private static void DrawHistory()
         {
             GUILayout.Label("ESTADÍSTICAS", NeonUI.Title); var matches = SaveManager.Read<MatchHistory>("history.json").matches ?? Array.Empty<SavedMatch>();

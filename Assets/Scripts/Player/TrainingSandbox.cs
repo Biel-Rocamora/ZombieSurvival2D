@@ -131,7 +131,7 @@ namespace ZombieSurvival.Player
                 if (!PanelOpen)
                 {
                     GUI.Label(new Rect(16, 110, 620, 30), "ENTRENAMIENTO | " + MapThemeLibrary.Name(local.Map.theme) + " | Zombis " + local.Spawner.ActiveCount + "/25", NeonUI.Small);
-                    if (NeonUI.Button(new Rect(Screen.width - 225, 12, 213, 38), "F1 / SELECT: PANEL")) OpenPanel();
+                    if (NeonUI.Button(new Rect(Screen.width - 225, 12, 213, 38), "F1 / SELECT")) OpenPanel();
                     return;
                 }
                 using var nav = MenuNavigation.Begin();

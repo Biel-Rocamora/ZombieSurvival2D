@@ -40,6 +40,7 @@ namespace ZombieSurvival.Editor
                 var command = File.ReadAllText(Request).Trim(); File.Delete(Request);
                 if (command == "rules") Validate();
                 else if (command == "training") TrainingValidation.Validate();
+                else if (command == "menus") ModernMenuValidation.Validate();
                 else if (command == "themes") ThemeIdentityValidation.Validate();
                 else if (command == "theme-network") ThemeIdentityValidation.ValidateNetworkAllThemes();
                 else if (command == "network") ValidateNetwork();
@@ -206,3 +207,59 @@ namespace ZombieSurvival.Editor
         [Serializable] private sealed class NetworkReport { public bool success = false; public string checksum = null; public MatchResult result = null; }
     }
 }
+// Shared editor request dispatcher.
+namespace ZombieSurvival.Editor
+{
+    [InitializeOnLoad] public static class ModernMenuValidation
+    {
+        private const string Pending="ZS.ModernMenus";
+        static ModernMenuValidation()
+        {
+            EditorApplication.playModeStateChanged+=state=>
+            {
+                if(state!=PlayModeStateChange.EnteredPlayMode||!SessionState.GetBool(Pending,false))return;
+                SessionState.EraseBool(Pending);EditorApplication.delayCall+=async()=>{try{await Run();}finally{EditorApplication.ExitPlaymode();}};
+            };
+        }
+        [MenuItem("Tools/Zombie Survival/Validate Modern Menus")]
+        public static void Validate(){if(EditorApplication.isPlayingOrWillChangePlaymode)return;EditorApplication.isPaused=false;SessionState.SetBool(Pending,true);EditorApplication.EnterPlaymode();}
+        private static void Require(bool v,string message){if(!v)throw new InvalidOperationException(message);}
+        private static async Task Wait(float seconds=.35f)
+        {
+            var until=Time.realtimeSinceStartup+seconds;var frame=Time.frameCount;var deadline=DateTime.UtcNow.AddSeconds(seconds+20);
+            while(Time.realtimeSinceStartup<until||Time.frameCount<frame+3){Require(EditorApplication.isPlaying&&DateTime.UtcNow<deadline,"Frames stopped");await Task.Delay(10);}
+        }
+        private static async Task Capture(string name){await Wait();ScreenCapture.CaptureScreenshot("Documentation/ModernMenuPreviews/"+name+".png");await Wait(.15f);}
+        private static async Task Run()
+        {
+            var report=new StringBuilder(DateTime.Now.ToString("O")+"\n");var previous=SaveManager.ValidationRoot;var scale=Time.timeScale;var background=Application.runInBackground;Gamepad pad=null;
+            var errors=new System.Collections.Generic.List<string>();Application.LogCallback listener=(message,stack,type)=>{if(type==LogType.Exception||type==LogType.Error)errors.Add(message+"\n"+stack);};
+            try
+            {
+                SaveManager.ValidationRoot=Path.GetFullPath("Temp/ModernMenusProfile-"+Guid.NewGuid().ToString("N"));SettingsUI.Load();Time.timeScale=1;Application.runInBackground=true;
+                Application.logMessageReceived+=listener;Directory.CreateDirectory("Documentation/ModernMenuPreviews");pad=InputSystem.AddDevice<Gamepad>();
+                var load=SceneManager.LoadSceneAsync(CompleteProjectGenerator.Root+"/Scenes/MainMenu.unity");while(!load.isDone)await Task.Delay(10);await Wait();
+                var menu=MainMenuUI.Instance;Require(menu!=null,"Menu not installed");await Capture("Home");
+                // Exercise the new Rect controls through the same gamepad input path as the menus.
+                InputSystem.QueueStateEvent(pad,new GamepadState().WithButton(GamepadButton.South));await Wait(.1f);
+                InputSystem.QueueStateEvent(pad,new GamepadState());await Wait(.3f);
+                Require(SceneManager.GetActiveScene().name=="NetworkTest"&&MainMenuUI.Instance.Page==MenuPage.Lan,"Gamepad did not activate first home card");await Capture("LAN");
+                MainMenuUI.Instance.MainMenu();await Wait();menu=MainMenuUI.Instance;
+                foreach(var page in new[]{MenuPage.Settings,MenuPage.Training,MenuPage.Statistics,MenuPage.Credits}){menu.Navigate(page);await Capture(page.ToString());}
+                SettingsUI.Data.interfaceScale=1.5f;SettingsUI.Data.highContrast=true;SettingsUI.Data.reducedEffects=true;menu.Navigate(MenuPage.Home);await Capture("Home-Accessible");
+                Require(NeonUI.ReducedMotion,"Reduced effects ignored");menu.Navigate(MenuPage.Settings);await Capture("Settings-Accessible");
+                SettingsUI.Data.interfaceScale=1;SettingsUI.Data.highContrast=false;SettingsUI.Data.reducedEffects=false;menu.OpenTraining(Maps.MapTheme.Hospital);await Wait(.6f);
+                var local=UnityEngine.Object.FindAnyObjectByType<LocalMultiplayerManager>();Require(local!=null&&local.IsTraining,"Training route regressed");
+                local.Training.OpenPanel();await Capture("Training-Panel");local.Training.ClosePanel();MainMenuUI.Instance.Pause(true);await Capture("Pause");MainMenuUI.Instance.Pause(false);
+                local.Training.TeleportToShop();local.Training.GrantCoins();local.Training.TestDamage(25);
+                var store=local.Players[0].GetComponent<PlayerShopUI>();Require(store.TryOpen(),"Shop did not open");await Capture("Shop");store.Buy("medkit");Require(local.Players[0].GetComponent<PlayerHealth>().Health==100,"Shop purchase regressed");store.Close();
+                MainMenuUI.Instance.MainMenu();await Wait();Require(Time.timeScale==1,"Pause leaked time scale");Require(errors.Count==0,string.Join("\n",errors));
+                report.AppendLine("PASS: new home Rect card activated by gamepad; LAN, settings, training, history and credits rendered");
+                report.AppendLine("PASS: 150% interface scale, high contrast, reduced motion; training, pause, real shop and medkit purchase; return to main menu");report.AppendLine("MODERN MENUS PASSED");
+            }
+            catch(Exception e){report.AppendLine("MODERN MENUS FAILED: "+e);Debug.LogException(e);}
+            finally{Application.logMessageReceived-=listener;if(pad!=null&&pad.added)InputSystem.RemoveDevice(pad);Time.timeScale=scale;Application.runInBackground=background;SaveManager.ValidationRoot=previous;SettingsUI.Load();File.WriteAllText("Documentation/MODERN_MENU_RESULTS.txt",report.ToString());}
+        }
+    }
+}
+// Menu validation fixture.

@@ -1,0 +1,85 @@
+Mono path[0] = 'C:/zombiesurvival2d/zombiesurvival2d/builds/lan/zombiesurvival2d_Data/Managed'
+Mono config path = 'C:/zombiesurvival2d/zombiesurvival2d/builds/lan/MonoBleedingEdge/etc'
+CodeReloadManager initialized
+Found 3 interfaces on host : 0) 192.168.212.1 1) 192.168.246.1 2) 192.168.178.52
+Player connection [17832]  Target information:
+
+Player connection [17832]  * "[IP] 192.168.212.1 [Port] 55000 [Flags] 2 [Guid] 3595496598 [EditorId] 1618747302 [Version] 1048832 [Id] WindowsPlayer(2,PC-BIEL) [Debug] 0 [PackageName] WindowsPlayer [ProjectName] ZombieSurvival2D" 
+
+Player connection [17832]  * "[IP] 192.168.246.1 [Port] 55000 [Flags] 2 [Guid] 3595496598 [EditorId] 1618747302 [Version] 1048832 [Id] WindowsPlayer(2,PC-BIEL) [Debug] 0 [PackageName] WindowsPlayer [ProjectName] ZombieSurvival2D" 
+
+Player connection [17832]  * "[IP] 192.168.178.52 [Port] 55000 [Flags] 2 [Guid] 3595496598 [EditorId] 1618747302 [Version] 1048832 [Id] WindowsPlayer(2,PC-BIEL) [Debug] 0 [PackageName] WindowsPlayer [ProjectName] ZombieSurvival2D" 
+
+Player connection [17832] Started UDP target info broadcast (1) on [225.0.0.222:54997].
+
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.7.0f1 (ea2b73bb28cf)
+[EntityIdStore] init: VM path (explicit commit), pageSize=4096, blockCount=262144, entitiesPerBlock=1024, blocksPerSlotPage=0, slots reserved=4294967296 bytes
+[Subsystems] Discovering subsystems at path C:/zombiesurvival2d/zombiesurvival2d/builds/lan/zombiesurvival2d_Data/UnitySubsystems
+[D3D12 Device Filter] Vendor Name: NVIDIA
+[D3D12 Device Filter] Device Name: NVIDIA GeForce RTX 3050 Laptop GPU
+[D3D12 Device Filter] Driver Version: 32.0.16.2140
+[D3D12 Device Filter] Feature Level: 12.2
+[D3D12 Device Filter] Graphics Memory: 3965 MB
+[D3D12 Device Filter] Processor Count: 12
+[D3D12 Device Filter] Device Type: Discrete
+GfxDevice: creating device client; kGfxThreadingModeSplitJobs
+d3d12: failed to query info queue interface (0x80004002).
+Direct3D:
+    Version:         Direct3D 12 [level 12.2]
+    Renderer:        NVIDIA GeForce RTX 3050 Laptop GPU (ID=0x25a2)
+    Vendor:          NVIDIA
+    VRAM:            3965 MB
+    App VRAM Budget: 3370 MB
+    Driver:          32.0.16.2140
+Begin MonoManager ReloadAssembly
+- Finished resetting the current domain, in  0.270 seconds
+[Physics::Module] Selected backend (deferred post-plugins).
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+<RI> Initializing input.
+Using Windows.Gaming.Input
+UnloadTime: 9.451000 ms
+[GhostBehaviourTypeManager] Netcode: GhostBehaviourSortOrder loaded successfully (SortOrders: 1, Items found: 2)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:133)
+Unity.Netcode.GhostBehaviourTypeManager:InitializeGhostBehaviourInfos () (at ./Library/PackageCache/com.unity.netcode@7dc6df4b4f24/Runtime/GameObjectLayer/Prediction/GhostBehaviourTypeManager.cs:109)
+Unity.Netcode.Netcode:InitializeWithAssets () (at ./Library/PackageCache/com.unity.netcode@7dc6df4b4f24/Runtime/GameObjectLayer/Netcode.cs:314)
+Unity.Netcode.Netcode:Initialize () (at ./Library/PackageCache/com.unity.netcode@7dc6df4b4f24/Runtime/GameObjectLayer/Netcode.cs:305)
+Unity.Netcode.Netcode:get_Instance () (at ./Library/PackageCache/com.unity.netcode@7dc6df4b4f24/Runtime/GameObjectLayer/Netcode.cs:178)
+Unity.Netcode.BaseNetcodeUpdateCaller:OnCreate () (at ./Library/PackageCache/com.unity.netcode@7dc6df4b4f24/Runtime/GameObjectLayer/Prediction/UpdateCallers/BaseNetcodeUpdateCaller.cs:35)
+Unity.Entities.ComponentSystemBase:CreateInstance (Unity.Entities.World) (at ./Library/PackageCache/com.unity.entities@ff72370dd80e/Unity.Entities/ComponentSystemBase.cs:209)
+Unity.Entities.World:AddSystem_OnCreate_Internal (Unity.Entities.ComponentSystemBase) (at ./Library/PackageCache/com.unity.entities@ff72370dd80e/Unity.Entities/World.cs:506)
+Unity.Entities.World:GetOrCreateSystemsAndLogException (Unity.Collections.NativeList`1<Unity.Entities.SystemTypeIndex>,int,Unity.Collections.AllocatorManager/AllocatorHandle) (at ./Library/PackageCache/com.unity.entities@ff72370dd80e/Unity.Entities/World.cs:1337)
+Unity.Entities.World:GetOrCreateSystemsAndLogException (Unity.Collections.NativeList`1<Unity.Entities.SystemTypeIndex>,Unity.Collections.AllocatorManager/AllocatorHandle) (at ./Library/PackageCache/com.unity.entities@ff72370dd80e/Unity.Entities/World.cs:1369)
+Unity.Entities.DefaultWorldInitialization:AddSystemToRootLevelSystemGroupsInternal<Unity.Entities.DefaultWorldInitialization/DefaultRootGroups> (Unity.Entities.World,Unity.Collections.NativeList`1<Unity.Entities.SystemTypeIndex>,Unity.Entities.ComponentSystemGroup,Unity.Entities.DefaultWorldInitialization/DefaultRootGroups) (at ./Library/PackageCache/com.unity.entities@ff72370dd80e/Unity.Entities/DefaultWorldInitialization.cs:281)
+Unity.Entities.DefaultWorldInitialization:AddSystemToRootLevelSystemGroupsInternal (Unity.Entities.World,Unity.Collections.NativeList`1<Unity.Entities.SystemTypeIndex>) (at ./Library/PackageCache/com.unity.entities@ff72370dd80e/Unity.Entities/DefaultWorldInitialization.cs:320)
+Unity.Entities.DefaultWorldInitialization:AddSystemsToRootLevelSystemGroups (Unity.Entities.World,Unity.Collections.NativeList`1<Unity.Entities.SystemTypeIndex>) (at ./Library/PackageCache/com.unity.entities@ff72370dd80e/Unity.Entities/DefaultWorldInitialization.cs:244)
+Unity.Netcode.ClientServerBootstrap:CreateLocalWorld (string) (at ./Library/PackageCache/com.unity.netcode@7dc6df4b4f24/Runtime/ClientServerWorld/ClientServerBootstrap.cs:109)
+Unity.Netcode.UnifiedBootstrap:Initialize (string) (at ./Library/PackageCache/com.unity.netcode.gameobjects@d1a8ecf1b62c/Runtime/Components/Helpers/UnifiedBootstrap.cs:120)
+Unity.Entities.DefaultWorldInitialization:Initialize (string,bool) (at ./Library/PackageCache/com.unity.entities@ff72370dd80e/Unity.Entities/DefaultWorldInitialization.cs:163)
+Unity.Entities.AutomaticWorldBootstrap:Initialize () (at ./Library/PackageCache/com.unity.entities@ff72370dd80e/Unity.Entities.Hybrid/Injection/AutomaticWorldBootstrap.cs:16)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 133)
+
+[Physics::Module] Cleanup current backend.
+[Physics::Module] Id: 0xf2b8ea05
+Input System module state changed to: ShutdownInProgress.
+Input Polling Thread exited.
+Input System module state changed to: Shutdown.
+CodeReloadManager destroyed
+GarbageCollector disposing of ComputeBuffer. Please use ComputeBuffer.Release() or .Dispose() to manually release the buffer.
+GarbageCollector disposing of ComputeBuffer. Please use ComputeBuffer.Release() or .Dispose() to manually release the buffer.
+Leak Detected : Persistent allocates 4 individual allocations. To find out more, run with the command line argument '-native-leak-detection EnabledWithStackTrace' and reproduce the leak again.
+PlayerConnection::Cleanup[d3d12] Unreleased non-evictable resource 0000021425DA8050 (size 4096 B, lastUsedFence 292) 'Buffer-32-4096'
+[d3d12] Unreleased non-evictable resource 0000021425DAAB20 (size 4096 B, lastUsedFence 292) 'Buffer-16-4096'
+##utp:{"type":"MemoryLeaks","version":2,"phase":"Immediate","time":1797533126948,"processId":16488,"allocatedMemory":955163,"memoryLabels":[{"Default":11752},{"Thread":7696},{"Manager":830982},{"GfxDevice":4448},{"GfxThread":48},{"Serialization":17000},{"Input":2440},{"BaseObject":37192},{"File":1056},{"String":2088},{"Utility":32768},{"PoolAlloc":3312},{"ScriptManager":5568},{"CodeReload":440},{"CloudService":288},{"WebRequest":4064},{"VR":2024},{"Video":144},{"NativeArray":21068},{"Subsystems":96},{"Gui":113}]}

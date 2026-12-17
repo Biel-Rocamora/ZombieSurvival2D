@@ -1,0 +1,8 @@
+2026-12-17T19:42:58.0937791+01:00
+WINDOWS BUILD PASSED
+Native interactive smoke PASSED: home cards, hover elevation, options, contrast switch on/off, scrolling, training setup, back navigation and exit. Existing settings restored without saving. Log: MODERN_MENU_STANDALONE_PLAYER.log.
+
+Package: Builds/ZombieSurvival2D-Menus-Modernos-LAN.zip
+Bytes: 90573759
+Runtime SHA256: C9BF31D8DA2D332DF6AA83ACD7B60C5F85255D0234E473117B6B9F93FAA6AADB
+Package verification PASSED: required files present; packaged DLL matches tested native executable.

@@ -40,16 +40,26 @@ namespace ZombieSurvival.UI
         private sealed class Scope : IDisposable { public void Dispose() { count = cursor; if (selected >= count) selected = Mathf.Max(0, count - 1); active = false; } }
         private static int Next() => active && GUI.enabled ? cursor++ : -1;
         private static bool Focused(int index) => active && usingPad && index >= 0 && index == selected;
+        public static bool NextFocused => Focused(cursor);
         private static bool Consume(ref bool value) { if (!value || Event.current.type != EventType.Repaint) return false; value = false; return true; }
         private static void Reveal(int index) { if (Focused(index) && Event.current.type == EventType.Repaint) GUI.ScrollTo(GUILayoutUtility.GetLastRect()); }
         public static bool Button(string label, params GUILayoutOption[] options)
         {
-            var index = Next(); var clicked = GUILayout.Button(Focused(index) ? "> " + label : label, options); Reveal(index);
+            var index = Next();
+            var constraints = new GUILayoutOption[options.Length + 1]; constraints[0] = GUILayout.Height(GUI.skin.button.fixedHeight);
+            Array.Copy(options, 0, constraints, 1, options.Length);
+            var clicked = GUILayout.Button(Focused(index) ? "> " + label : label, NeonUI.RectButtonStyle ?? GUI.skin.button, constraints); Reveal(index);
+            return clicked || Focused(index) && Consume(ref accept);
+        }
+        public static bool Button(Rect rect, string label, GUIStyle style = null)
+        {
+            var index = Next();
+            var clicked = GUI.Button(rect, style == GUIStyle.none ? label : Focused(index) ? "> " + label : label, style ?? NeonUI.RectButtonStyle ?? GUI.skin.button);
             return clicked || Focused(index) && Consume(ref accept);
         }
         public static bool Toggle(bool value, string label)
         {
-            var index = Next(); value = GUILayout.Toggle(value, Focused(index) ? "> " + label : label); Reveal(index);
+            var index = Next(); value = NeonUI.Toggle(value, Focused(index) ? "> " + label : label); Reveal(index);
             return Focused(index) && Consume(ref accept) ? !value : value;
         }
         public static float Slider(float value, float min, float max)

@@ -1,5 +1,9 @@
 # Zombie Survival 2D Multiplayer
 
+## Menus renovados
+
+Portada con tarjetas de modos, iconos circulares y acentos menta, coral, lavanda y ambar sobre azul noche. Los menus comparten paneles y controles redondeados, interruptores, fondo de luces suaves y transiciones que se desactivan con Efectos reducidos. Se conservan mando, alto contraste y escala de interfaz. Consulta [MODERN_MENUS.md](Documentation/MODERN_MENUS.md) y `Documentation/ModernMenuPreviews/`.
+
 ## Entrenamiento para un jugador
 
 El menu principal incluye **ENTRENAMIENTO · 1 JUGADOR**. Elige Ciudad, Hospital o Base militar y entra sin conexion ni segundo jugador. **F1 / Select** abre un panel pausado para cambiar mapa, generar los seis tipos de zombi, activar oleadas, equipar armas, probar municion, salud, reaparicion, tienda y mejoras. Incluye invulnerabilidad y reserva infinita opcionales. No hay limite de bajas ni resultados guardados. Consulta [TRAINING.md](Documentation/TRAINING.md).

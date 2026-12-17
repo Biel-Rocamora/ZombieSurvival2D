@@ -38,3 +38,5 @@ Se usa image_gen para crear un atlas original de 18 objetos, transparente y dist
 Codex implementa distribuciones distintas mediante C# determinista, decoracion agrupada, importacion del atlas, senalizacion y pruebas en Unity. Un ejecutor temporal .NET usa los archivos reales de generacion/validacion con tipos matematicos equivalentes para comprobar 1224 combinaciones, sin atribuirles pruebas fisicas del motor. Las pruebas fisicas y capturas se ejecutan por separado en Unity.
 
 Entrenamiento (17-12-2026): Codex implementa el sandbox offline sobre el mundo local existente. Se comprueba dentro de Unity con eventos completos de teclado/mando virtual y pruebas funcionales de los tres mapas; se revisa el ejecutable mediante interaccion visual. No se crean nuevas ilustraciones para este bloque.
+
+Menus (17-12-2026): Codex modifica la presentacion IMGUI existente, crea superficies/luces procedurales en cache y extiende la navegacion de mando a tarjetas Rect. No se generan ilustraciones ni se añaden dependencias externas. Las pruebas exportan pantallas reales del motor y comprueban compra y navegacion, complementadas con revision visual.
