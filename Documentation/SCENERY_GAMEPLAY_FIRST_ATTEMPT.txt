@@ -1,0 +1,4 @@
+2026-12-17T20:06:12.9798692+01:00
+PASS: four-player PvP starts with zombie waves; authoritative ammo stations refill and enforce cooldown
+QUALITY RULES FAILED: System.InvalidOperationException: E did not open shop at marker
+  at ZombieSurvival.Editor.QualityUpgradeValidation.Run () [0x0049b] in C:\ZombieSurvival2D\ZombieSurvival2D\Assets\Editor\QualityUpgradeValidation.cs:102 

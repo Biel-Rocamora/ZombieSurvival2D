@@ -1,0 +1,9 @@
+2026-12-17T20:39:17.7469530+01:00
+PASS: City: 100 seeds, contextual prop range 16-18; caps, orientation, spacing and safe access checked
+PASS: Hospital: 100 seeds, contextual prop range 19-25; caps, orientation, spacing and safe access checked
+PASS: Military: 100 seeds, contextual prop range 20-20; caps, orientation, spacing and safe access checked
+PASS: 300 deterministic maps; contextual props, per-kind caps, separation, shelters only on pavements, ambulance entrance bay, military equipment outdoors; connectivity, safe points, JSON, 48/128 sizes and 18 painted scenery sprites
+PASS: City: real terrain/props collisions, 1840 scenery marks, automatic reserve refill, reload and cooldown expiry; gameplay, overview and post-victory replay rendered
+PASS: Hospital: real terrain/props collisions, 1343 scenery marks, automatic reserve refill, reload and cooldown expiry; gameplay, overview and post-victory replay rendered
+PASS: Military: real terrain/props collisions, 1357 scenery marks, automatic reserve refill, reload and cooldown expiry; gameplay, overview and post-victory replay rendered
+THEME IDENTITY PASSED

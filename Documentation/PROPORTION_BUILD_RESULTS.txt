@@ -1,0 +1,6 @@
+2026-12-17T20:26:17.0077551+01:00
+WINDOWS BUILD PASSED
+ZIP VERIFIED: Builds/ZombieSurvival2D-Proporciones-Corregidas-LAN.zip
+Bytes: 90580811
+Assembly-CSharp.dll SHA256: 9953910D587C426DA77BED6159FA3C3F3E32F411A3CDF0D68439C3F62BF6D7CE
+Required executable, DLL, data and LEEME entries present; packaged DLL matches fresh Windows build.

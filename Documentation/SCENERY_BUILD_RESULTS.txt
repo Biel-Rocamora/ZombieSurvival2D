@@ -1,0 +1,8 @@
+2026-12-17T20:10:04.5549813+01:00
+WINDOWS BUILD PASSED
+Final network verification: SCENERY_NETWORK_RESULTS.txt; three themes, four independent processes per theme, twelve successful peer reports, matching map checksums including orientation/variant, identical results, supplies, shops and respawn. Runtime logs checked for missing/null reference, invalid operation and sprite outline errors.
+
+Package: Builds/ZombieSurvival2D-Escenarios-Revisados-LAN.zip
+Bytes: 90579178
+Runtime SHA256: 525EED24FB8DB4B000FB89D1BCD671F527F543955E432AF23F8C159D2268E5E2
+Package verification PASSED: required files present, packaged DLL matches tested build.

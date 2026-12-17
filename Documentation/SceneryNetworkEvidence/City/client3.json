@@ -1,0 +1,67 @@
+{
+    "success": true,
+    "detail": "Lobby mode, supply reserve, purchase, death countdown and ten-kill PvP result replicated",
+    "role": "client3",
+    "checksum": "37803a67de864ca61ae7daa4b881d4308d51e9153e277bbfe20d5a40053be1bd",
+    "result": {
+        "id": "f8db98bd0bcd489fbdbee259035390e6",
+        "round": 1,
+        "goal": 10,
+        "mode": 1,
+        "winnerId": 0,
+        "winnerName": "PvP host",
+        "mapChecksum": "37803a67de864ca61ae7daa4b881d4308d51e9153e277bbfe20d5a40053be1bd",
+        "theme": 0,
+        "elapsed": 7.089944196428571,
+        "standings": [
+            {
+                "id": 0,
+                "number": 1,
+                "kills": 10,
+                "deaths": 0,
+                "damage": 1000,
+                "shots": 0,
+                "coins": 7000,
+                "name": "PvP host",
+                "accuracy": 0.0,
+                "lastKillTime": 7.089944196428571
+            },
+            {
+                "id": 2,
+                "number": 2,
+                "kills": 0,
+                "deaths": 10,
+                "damage": 0,
+                "shots": 0,
+                "coins": 200,
+                "name": "PvP client1",
+                "accuracy": 0.0,
+                "lastKillTime": -1.0
+            },
+            {
+                "id": 1,
+                "number": 3,
+                "kills": 0,
+                "deaths": 0,
+                "damage": 0,
+                "shots": 0,
+                "coins": 200,
+                "name": "PvP client2",
+                "accuracy": 0.0,
+                "lastKillTime": -1.0
+            },
+            {
+                "id": 3,
+                "number": 4,
+                "kills": 0,
+                "deaths": 0,
+                "damage": 0,
+                "shots": 0,
+                "coins": 200,
+                "name": "PvP client3",
+                "accuracy": 0.0,
+                "lastKillTime": -1.0
+            }
+        ]
+    }
+}

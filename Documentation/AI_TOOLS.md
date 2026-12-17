@@ -40,3 +40,7 @@ Codex implementa distribuciones distintas mediante C# determinista, decoracion a
 Entrenamiento (17-12-2026): Codex implementa el sandbox offline sobre el mundo local existente. Se comprueba dentro de Unity con eventos completos de teclado/mando virtual y pruebas funcionales de los tres mapas; se revisa el ejecutable mediante interaccion visual. No se crean nuevas ilustraciones para este bloque.
 
 Menus (17-12-2026): Codex modifica la presentacion IMGUI existente, crea superficies/luces procedurales en cache y extiende la navegacion de mando a tarjetas Rect. No se generan ilustraciones ni se añaden dependencias externas. Las pruebas exportan pantallas reales del motor y comprueban compra y navegacion, complementadas con revision visual.
+
+Proporciones (17-12-2026): Codex corrige escalado, genera metadatos alfa en Unity y prueba proyeccion y capturas en tres formatos. No se genera ni modifica arte; el PNG original se conserva.
+
+Senaletica (17-12-2026): Codex modifica formas procedurales existentes para reconocer estaciones sin letras y corrige anclajes y marcas mediante C#. No modifica ni genera imagenes del atlas. Se comprueba en el motor y se exportan capturas reales de los tres mapas.

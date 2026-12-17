@@ -1,16 +1,16 @@
 Mono path[0] = 'C:/ZombieSurvival2D/ZombieSurvival2D/Builds/LAN/ZombieSurvival2D_Data/Managed'
 Mono config path = 'C:/ZombieSurvival2D/ZombieSurvival2D/Builds/LAN/MonoBleedingEdge/etc'
 CodeReloadManager initialized
-Found 3 interfaces on host : 0) 192.168.212.1 1) 192.168.246.1 2) 10.48.235.136
-Player connection [27152]  Target information:
+Found 3 interfaces on host : 0) 192.168.212.1 1) 192.168.246.1 2) 192.168.178.52
+Player connection [25872]  Target information:
 
-Player connection [27152]  * "[IP] 192.168.212.1 [Port] 55003 [Flags] 2 [Guid] 4181191685 [EditorId] 670033477 [Version] 1048832 [Id] WindowsPlayer(2,PC-BIEL) [Debug] 0 [PackageName] WindowsPlayer [ProjectName] ZombieSurvival2D" 
+Player connection [25872]  * "[IP] 192.168.212.1 [Port] 55003 [Flags] 2 [Guid] 2761177648 [EditorId] 1618747302 [Version] 1048832 [Id] WindowsPlayer(2,PC-BIEL) [Debug] 0 [PackageName] WindowsPlayer [ProjectName] ZombieSurvival2D"
 
-Player connection [27152]  * "[IP] 192.168.246.1 [Port] 55003 [Flags] 2 [Guid] 4181191685 [EditorId] 670033477 [Version] 1048832 [Id] WindowsPlayer(2,PC-BIEL) [Debug] 0 [PackageName] WindowsPlayer [ProjectName] ZombieSurvival2D" 
+Player connection [25872]  * "[IP] 192.168.246.1 [Port] 55003 [Flags] 2 [Guid] 2761177648 [EditorId] 1618747302 [Version] 1048832 [Id] WindowsPlayer(2,PC-BIEL) [Debug] 0 [PackageName] WindowsPlayer [ProjectName] ZombieSurvival2D"
 
-Player connection [27152]  * "[IP] 10.48.235.136 [Port] 55003 [Flags] 2 [Guid] 4181191685 [EditorId] 670033477 [Version] 1048832 [Id] WindowsPlayer(2,PC-BIEL) [Debug] 0 [PackageName] WindowsPlayer [ProjectName] ZombieSurvival2D" 
+Player connection [25872]  * "[IP] 192.168.178.52 [Port] 55003 [Flags] 2 [Guid] 2761177648 [EditorId] 1618747302 [Version] 1048832 [Id] WindowsPlayer(2,PC-BIEL) [Debug] 0 [PackageName] WindowsPlayer [ProjectName] ZombieSurvival2D"
 
-Player connection [27152] Started UDP target info broadcast (1) on [225.0.0.222:54997].
+Player connection [25872] Started UDP target info broadcast (1) on [225.0.0.222:54997].
 
 Input System module state changed to: Initialized.
 [Physics::Module] Initialized fallback backend.
@@ -25,7 +25,7 @@ NullGfxDevice:
     Renderer: Null Device
     Vendor:   Unity Technologies
 Begin MonoManager ReloadAssembly
-- Finished resetting the current domain, in  0.350 seconds
+- Finished resetting the current domain, in  0.348 seconds
 [Physics::Module] Selected backend (deferred post-plugins).
 [Physics::Module] Name: PhysX
 [Physics::Module] Id: 0xf2b8ea05
@@ -33,7 +33,7 @@ Begin MonoManager ReloadAssembly
 [Physics::Module] Integration Version: 1.0.0
 [Physics::Module] Threading Mode: Multi-Threaded
 Microsoft Media Foundation video decoding to texture disabled: graphics device is Null, only Direct3D 11 and Direct3D 12 (only on desktop) are supported for hardware-accelerated video decoding.
-UnloadTime: 4.752700 ms
+UnloadTime: 4.893800 ms
 [GhostBehaviourTypeManager] Netcode: GhostBehaviourSortOrder loaded successfully (SortOrders: 1, Items found: 2)
 UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
 UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
@@ -61,8 +61,7 @@ Unity.Entities.AutomaticWorldBootstrap:Initialize () (at ./Library/PackageCache/
 (Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 133)
 
 Unloading 6 Unused Serialized files (Serialized files now loaded: 0)
-UnloadTime: 6.220000 ms
-Unloading 3 unused Assets / (Unknown). Loaded Objects now: 4280.
-Memory consumption went from 159.8 MB to 159.9 MB.
-Total: 5.976700 ms (FindLiveObjects: 0.582200 ms CreateObjectMapping: 0.115400 ms MarkObjects: 5.190100 ms  DeleteObjects: 0.023400 ms)
-
+UnloadTime: 9.703200 ms
+Unloading 3 unused Assets / (2.0 KB). Loaded Objects now: 4281.
+Memory consumption went from 160.1 MB to 160.1 MB.
+Total: 5.733000 ms (FindLiveObjects: 0.491500 ms CreateObjectMapping: 0.124300 ms MarkObjects: 4.987300 ms  DeleteObjects: 0.054500 ms)

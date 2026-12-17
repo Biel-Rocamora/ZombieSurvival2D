@@ -85,8 +85,6 @@ namespace ZombieSurvival.UI
                 var direction = Mathf.Abs(delta.x) > Mathf.Abs(delta.y) ? delta.x > 0 ? ">" : "<" : delta.y > 0 ? "^" : "v";
                 var key = keyboard ? SettingsUI.Data?.interactKey ?? "E" : SettingsUI.PadLabel(SettingsUI.Data?.padInteract ?? "buttonNorth");
                 if (!float.IsInfinity(distance)) NeonUI.Tag(new Rect(area.x + 8, area.yMax - 105, Mathf.Min(370, area.width - 16), 28), distance <= ShopService.InteractionDistance ? key + ": ABRIR TIENDA" : "TIENDA " + direction + " " + Mathf.CeilToInt(distance) + " m (acercate)", NeonUI.Cyan);
-                var screen = view.WorldToViewportPoint(point);
-                if (screen.z > 0 && screen.x > 0.05f && screen.x < 0.95f && screen.y > 0.05f && screen.y < 0.9f) NeonUI.Tag(new Rect(area.x + screen.x * area.width - 64, area.y + (1 - screen.y) * area.height - 32, 128, 24), "TIENDA [" + key + "]", NeonUI.Cyan);
                 if (guidanceUntil > Time.unscaledTime) NeonUI.Tag(new Rect(area.x + 8, area.yMax - 138, Mathf.Min(440, area.width - 16), 28), Feedback, NeonUI.Cyan);
                 var supplies = ZombieSurvival.Gameplay.AmmoSupplyWorld.For(gameObject.scene);
                 if (supplies != null) GUI.Label(new Rect(area.x + 8, area.yMax - 75, area.width - 16, 24), "MUNICION GRATIS: " + Mathf.CeilToInt(supplies.Nearest(transform.position)) + " m", NeonUI.Small);

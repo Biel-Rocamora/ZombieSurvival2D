@@ -35,11 +35,6 @@ namespace ZombieSurvival.Gameplay
    if(added>0) { next[actor]=now+20; Collected++; Presentation.PresentationSystem.Emit(actor,Presentation.Cue.Purchase,actor.transform.position); } return added;
   }
   private void Update() { if(!authority||actors==null||playing==null||!playing())return; foreach(var actor in actors())TryCollect(actor,Time.time); }
-  private void OnGUI()
-  {
-   if(playing==null||!playing()||UI.MainMenuUI.InputBlocked)return;
-   foreach(var camera in Camera.allCameras)if(camera.enabled&&camera.gameObject.scene==gameObject.scene) { var area=camera.pixelRect; foreach(var point in points) { var v=camera.WorldToViewportPoint(point); if(v.z>0&&v.x>0&&v.x<1&&v.y>0&&v.y<1)GUI.Label(new Rect(area.x+v.x*area.width-45,Screen.height-area.y-v.y*area.height-25,100,24),"MUNICION"); } }
-  }
   private void OnDestroy() { if(worlds.TryGetValue(gameObject.scene,out var value)&&value==this)worlds.Remove(gameObject.scene); }
  }
 }

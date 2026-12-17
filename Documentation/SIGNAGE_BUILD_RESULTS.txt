@@ -1,0 +1,6 @@
+2026-12-17T20:41:53.0129868+01:00
+WINDOWS BUILD PASSED
+ZIP VERIFIED: Builds/ZombieSurvival2D-Senales-Alineadas-LAN.zip
+Bytes: 90582797
+Assembly-CSharp.dll SHA256: D8326F4AFE8C020BC3CB702062EC8B96E67C539917FB38CB27B8581D0160997F
+Required executable, DLL, data and LEEME entries present; packaged DLL matches fresh Windows build.

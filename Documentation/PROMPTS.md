@@ -53,3 +53,9 @@ Prompt de arte: atlas ilustrado de supervivencia postapocaliptica, vista superio
 2026-12-17: usuario solicita modo separado de entrenamiento individual desde menu, probar los tres mapas, generar zombis, armas y funciones. Implementacion: sandbox offline sin registro competitivo, panel pausado F1/Select y controles de pruebas; verificar tambien aislamiento del historial y regreso a multijugador.
 
 2026-12-17: usuario pide modernizar menus, demasiado rectangulares, y colores mas atractivos. Se aplica una paleta azul noche/menta/coral/lavanda/ambar, tarjetas de modos, esquinas suaves, fondo con luces difusas y transiciones compatibles con efectos reducidos. Revision en vista compacta y ampliada; conservar mando, accesibilidad y flujos reales.
+
+2026-12-17: usuario pide reducir repeticion y mala ubicacion de objetos, en particular paradas de autobus en medio de la calle, eliminar manchas circulares poco naturales y revisar los otros mapas. Se implementan ubicaciones por funcion, limites y separacion, orientacion de vehiculos, patios de carga y desgaste integrado por superficie; revisar capturas y verificar conectividad y sincronizacion.
+
+2026-12-17 - Usuario: algunas imagenes, incluido el coche rojo, se ven estiradas y pueden variar al cambiar de resolucion. Implementacion: preservar proporcion del arte, ajustar limites transparentes y comprobar camara en distintos formatos y pantalla dividida.
+
+2026-12-17 - Usuario: identificar caja de municion y tienda sin letras; mantener nombres de edificios/calles corrigiendo posiciones, y alinear pasos de peatones y otras marcas con el entorno. Implementacion y pruebas descritas en SIGNAGE_ALIGNMENT.md.

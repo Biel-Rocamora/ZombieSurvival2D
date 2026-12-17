@@ -9,6 +9,7 @@ namespace ZombieSurvival.Player
         [SerializeField] private Rect mapBounds = new Rect(-16, -12, 32, 24);
         private Camera view;
         private Vector3 velocity;
+        private Vector2Int viewportSize;
         public void Configure(Transform player, Rect bounds)
         {
             target = player;
@@ -18,6 +19,7 @@ namespace ZombieSurvival.Player
         {
             view = GetComponent<Camera>();
             view.orthographic = true;
+            RefreshViewport();
         }
         private void Start()
         {
@@ -30,9 +32,19 @@ namespace ZombieSurvival.Player
         }
         private void LateUpdate()
         {
+            RefreshViewport();
             if (target == null) return;
             var desired = Clamp(new Vector3(target.position.x, target.position.y, -10));
             transform.position = Clamp(Vector3.SmoothDamp(transform.position, desired, ref velocity, smoothTime));
+        }
+        public void RefreshViewport()
+        {
+            if (view == null) view = GetComponent<Camera>();
+            var size = new Vector2Int(view.pixelWidth, view.pixelHeight);
+            if (size.x <= 0 || size.y <= 0 || viewportSize == size) return;
+            viewportSize = size;
+            // Orthographic zoom stays fixed; the horizontal field follows the actual viewport.
+            view.aspect = size.x / (float)size.y; view.ResetProjectionMatrix(); view.ResetCullingMatrix();
         }
         private Vector3 Clamp(Vector3 position)
         {

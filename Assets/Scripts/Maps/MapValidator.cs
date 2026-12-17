@@ -7,15 +7,18 @@ namespace ZombieSurvival.Maps
     {
         public static void Validate(MapDescription map)
         {
-            if (map == null || map.version != 3 || !Enum.IsDefined(typeof(MapTheme), map.theme) || map.rooms == null || map.rooms.Length < 4 || map.rooms.Length > 18 || map.props == null || map.props.Length > 40 || map.width < 48 || map.height < 48 || map.width > 128 || map.height > 128 ||
+            if (map == null || map.version != 4 || !Enum.IsDefined(typeof(MapTheme), map.theme) || map.rooms == null || map.rooms.Length < 4 || map.rooms.Length > 18 || map.props == null || map.props.Length > 40 || map.width < 48 || map.height < 48 || map.width > 128 || map.height > 128 ||
                 map.floors == null || map.floors.Length != map.width * map.height || map.playerSpawns == null ||
                 map.playerSpawns.Length != 4 || map.zombieSpawns == null || map.zombieSpawns.Length == 0 ||
                 map.shopCells == null || map.shopCells.Length == 0) throw new InvalidOperationException("Invalid map description.");
             foreach (var room in map.rooms) if (room == null || room.x < 1 || room.y < 1 || room.width < 1 || room.height < 1 || room.x + room.width >= map.width || room.y + room.height >= map.height || room.role < 0 || room.role > 2) throw new InvalidOperationException("Invalid room.");
             var occupied = new HashSet<Vector2Int>();
+            var counts = new int[6];
             foreach (var prop in map.props)
             {
-                if (prop == null || prop.kind < 0 || prop.kind > 5 || new Vector2Int(prop.width, prop.height) != MapLayoutGenerator.PropSize(map.theme, prop.kind) || prop.x < 1 || prop.y < 1 || prop.x + prop.width >= map.width || prop.y + prop.height >= map.height) throw new InvalidOperationException("Invalid prop.");
+                if (prop == null || prop.kind < 0 || prop.kind > 5 || prop.quarterTurns < 0 || prop.quarterTurns > 3 || prop.variant < 0 || prop.variant > 3 ||
+                    new Vector2Int(prop.width, prop.height) != MapLayoutGenerator.OrientedSize(map.theme, prop.kind, prop.quarterTurns) || prop.x < 1 || prop.y < 1 || prop.x + prop.width >= map.width || prop.y + prop.height >= map.height ||
+                    !MapPlacementRules.Allowed(map, prop) || ++counts[prop.kind] > MapPlacementRules.Cap(map.theme, prop.kind)) throw new InvalidOperationException("Invalid or misplaced prop.");
                 for (var y = 0; y < prop.height; y++) for (var x = 0; x < prop.width; x++) { var cell = new Vector2Int(prop.x + x, prop.y + y); if (map.Open(cell.x, cell.y) || !occupied.Add(cell)) throw new InvalidOperationException("Prop collider/floor mismatch."); }
             }
             var seen = new HashSet<Vector2Int>();

@@ -15,7 +15,7 @@ namespace ZombieSurvival.Maps
                 return min + (int)(state % (uint)(max - min));
             }
         }
-        // Layout v3: actual streets, clinical wards and an open military compound.
+        // Layout v4: curated placements by purpose, safe access and restrained repetition.
         public static MapDescription Generate(int seed, int width = 80, int height = 80, MapTheme theme = MapTheme.City)
         {
             if (width < 48 || height < 48 || width > 128 || height > 128) throw new ArgumentOutOfRangeException();
@@ -51,41 +51,16 @@ namespace ZombieSurvival.Maps
             if (theme == MapTheme.Military)
                 for (var y = height / 2 - 9; y <= height / 2 + 9; y++) for (var x = width / 2 - 9; x <= width / 2 + 9; x++) reserved.Add(new Vector2Int(x, y));
             var props = new List<MapProp>();
-            if (theme == MapTheme.Hospital)
+            // Protect the three-cell doorways plus their approach on both sides.
+            foreach (var room in rooms)
             {
-                TryPlace(map, new Vector2Int(width / 2 - 1, 3), 4, props, reserved);
-                TryPlace(map, new Vector2Int(width / 2 - 2, height / 2 - 2), 3, props, reserved);
+                if (theme == MapTheme.City && room.role == 2) continue;
+                foreach (var door in new[] { new Vector2Int(room.x - 1, room.y + room.height / 2), new Vector2Int(room.x + room.width, room.y + room.height / 2), new Vector2Int(room.x + room.width / 2, room.y - 1), new Vector2Int(room.x + room.width / 2, room.y + room.height) })
+                    for (var y = -2; y <= 2; y++) for (var x = -2; x <= 2; x++) reserved.Add(door + new Vector2Int(x, y));
             }
-            if (theme != MapTheme.Hospital) for (var i = 0; i < map.playerSpawns.Length; i++)
-                TryPlace(map, map.playerSpawns[i] + new Vector2Int(theme == MapTheme.Military ? -7 : -5, -2), theme == MapTheme.Military ? i % 2 == 0 ? 0 : 4 : i % 3, props, reserved);
-            for (var i = 0; i < rooms.Count; i++)
-            {
-                var room = rooms[i]; var kind = theme == MapTheme.Hospital ? room.role : theme == MapTheme.Military ? (i + 1) % 6 : room.role == 2 ? 2 : 3;
-                if (theme == MapTheme.Hospital)
-                {
-                    var size = PropSize(theme, kind);
-                    if (!TryPlace(map, new Vector2Int(room.x + room.width - size.x - 1, room.y + room.height - size.y - 1), kind, props, reserved)) PlaceInRoom(map, room, kind, props, reserved, rng, 30);
-                    if (!TryPlace(map, new Vector2Int(room.x + 1, room.y + 1), kind, props, reserved)) PlaceInRoom(map, room, kind, props, reserved, rng, 20);
-                }
-                else PlaceInRoom(map, room, kind, props, reserved, rng, 30);
-            }
-            for (var attempt = 0; attempt < 160 && props.Count < 40; attempt++)
-            {
-                var kind = attempt % 6;
-                if (theme == MapTheme.Hospital && kind == 4) continue;
-                if (theme == MapTheme.City && kind != 3)
-                {
-                    var road = attempt % 2 == 0 ? width / 3 : width * 2 / 3;
-                    var point = attempt % 4 < 2 ? new Vector2Int(road - 2, rng.Next(4, height - 8)) : new Vector2Int(rng.Next(4, width - 8), (attempt % 2 == 0 ? height / 3 : height * 2 / 3) - 2);
-                    TryPlace(map, point, kind, props, reserved);
-                }
-                else if (theme == MapTheme.Military && attempt % 3 == 0)
-                {
-                    var point = new Vector2Int(rng.Next(width / 3, width * 2 / 3), rng.Next(height / 3, height * 2 / 3));
-                    if (Vector2.Distance(point, new Vector2(width / 2f, height / 2f)) > 8) TryPlace(map, point, kind, props, reserved);
-                }
-                else PlaceInRoom(map, rooms[rng.Next(0, rooms.Count)], kind, props, reserved, rng, 1);
-            }
+            if (theme == MapTheme.City) CityProps(map, props, reserved, rng);
+            else if (theme == MapTheme.Hospital) HospitalProps(map, props, reserved, rng);
+            else MilitaryProps(map, props, reserved, rng);
             map.props = props.ToArray(); MapValidator.Validate(map); return map;
         }
         private static void City(MapDescription map, List<MapRoom> rooms, Rng rng)
@@ -94,12 +69,14 @@ namespace ZombieSurvival.Maps
             var xe = new[] { map.width / 3 - 6, map.width * 2 / 3 - 6, map.width - 3 };
             var ys = new[] { 3, map.height / 3 + 6, map.height * 2 / 3 + 6 };
             var ye = new[] { map.height / 3 - 6, map.height * 2 / 3 - 6, map.height - 3 };
-            if (map.width < 64) { xs = new[] { 3, map.width / 3 + 3, map.width * 2 / 3 + 3 }; xe = new[] { map.width / 3 - 3, map.width * 2 / 3 - 3, map.width - 3 }; }
-            if (map.height < 64) { ys = new[] { 3, map.height / 3 + 3, map.height * 2 / 3 + 3 }; ye = new[] { map.height / 3 - 3, map.height * 2 / 3 - 3, map.height - 3 }; }
+            if (map.width < 64) { xs = new[] { 3, map.width / 3 + 5, map.width * 2 / 3 + 5 }; xe = new[] { map.width / 3 - 5, map.width * 2 / 3 - 5, map.width - 3 }; }
+            if (map.height < 64) { ys = new[] { 3, map.height / 3 + 5, map.height * 2 / 3 + 5 }; ye = new[] { map.height / 3 - 5, map.height * 2 / 3 - 5, map.height - 3 }; }
             for (var row = 0; row < 3; row++) for (var col = 0; col < 3; col++)
             {
                 var inset = map.width >= 64 ? rng.Next(0, 2) : 0;
-                Building(map, rooms, new RectInt(xs[col] + inset, ys[row], xe[col] - xs[col] - inset, ye[row] - ys[row]), (row + col) % 3);
+                var outer = new RectInt(xs[col] + inset, ys[row], xe[col] - xs[col] - inset, ye[row] - ys[row]); var role = (row + col) % 3;
+                if (role == 2) rooms.Add(new MapRoom { x = outer.x + 1, y = outer.y + 1, width = outer.width - 2, height = outer.height - 2, role = role });
+                else Building(map, rooms, outer, role);
             }
         }
         private static void Hospital(MapDescription map, List<MapRoom> rooms, Rng rng)
@@ -138,6 +115,61 @@ namespace ZombieSurvival.Maps
             rooms.Add(new MapRoom { x = inner.x, y = inner.y, width = inner.width, height = inner.height, role = role });
         }
         private static Vector2Int Centre(MapRoom room) => new Vector2Int(room.x + room.width / 2, room.y + room.height / 2);
+        private static void CityProps(MapDescription map, List<MapProp> props, HashSet<Vector2Int> reserved, Rng rng)
+        {
+            // Bus shelters face a horizontal road from its northern pavement, never the carriageway.
+            foreach (var road in new[] { map.height / 3, map.height * 2 / 3 })
+                for (var attempt = 0; attempt < 90; attempt++)
+                {
+                    var point = new Vector2Int(rng.Next(4, map.width - 8), road + MapPlacementRules.RoadHalf(map.height) + 1);
+                    if (!TryPlace(map, point, 4, props, reserved)) continue;
+                    TryPlace(map, new Vector2Int(point.x - 1, road + 1), 1, props, reserved, 1); break;
+                }
+            for (var attempt = 0; attempt < 140 && Count(props, 0) < 4; attempt++)
+            {
+                var horizontal = rng.Next(0, 2) == 0; var road = rng.Next(0, 2) == 0 ? (horizontal ? map.height : map.width) / 3 : (horizontal ? map.height : map.width) * 2 / 3;
+                var positive = rng.Next(0, 2) == 0; var half = MapPlacementRules.RoadHalf(horizontal ? map.height : map.width);
+                var lane = positive ? road + 1 : road - half;
+                var point = horizontal ? new Vector2Int(rng.Next(3, map.width - 7), lane) : new Vector2Int(lane, rng.Next(3, map.height - 7));
+                TryPlace(map, point, 0, props, reserved, horizontal ? positive ? 1 : 3 : positive ? 0 : 2);
+            }
+            var first = rng.Next(0, map.rooms.Length);
+            for (var i = 0; i < map.rooms.Length; i++)
+            {
+                var room = map.rooms[(first + i) % map.rooms.Length];
+                if (room.role == 2)
+                {
+                    PlaceInRoom(map, room, 2, props, reserved, rng, 45);
+                    PlaceInRoom(map, room, 0, props, reserved, rng, 35);
+                    PlaceInRoom(map, room, 5, props, reserved, rng, 35);
+                }
+                else PlaceInRoom(map, room, 3, props, reserved, rng, 45);
+            }
+        }
+        private static void HospitalProps(MapDescription map, List<MapProp> props, HashSet<Vector2Int> reserved, Rng rng)
+        {
+            TryPlace(map, new Vector2Int(map.width / 2 - 1, 3), 4, props, reserved);
+            TryPlace(map, new Vector2Int(map.width / 2 - 2, 9), 3, props, reserved);
+            foreach (var room in map.rooms)
+            {
+                var kind = room.role == 1 ? 1 : room.role == 2 && Count(props, 2) < 2 ? 2 : 0;
+                PlaceInRoom(map, room, kind, props, reserved, rng, 55);
+                if (room.role == 0 && room.width >= 10) PlaceInRoom(map, room, 0, props, reserved, rng, 30);
+                PlaceInRoom(map, room, 5, props, reserved, rng, 30);
+            }
+        }
+        private static void MilitaryProps(MapDescription map, List<MapProp> props, HashSet<Vector2Int> reserved, Rng rng)
+        {
+            // Towers belong at the perimeter; vehicles and tents remain outdoors.
+            foreach (var x in new[] { 2, map.width - 5 }) foreach (var y in new[] { map.height / 3, map.height * 2 / 3 })
+                TryPlace(map, new Vector2Int(x, y), 1, props, reserved);
+            foreach (var room in map.rooms) if (room.role == 1)
+                for (var i = 0; i < 2; i++) PlaceInRoom(map, room, 5, props, reserved, rng, 45);
+            foreach (var kind in new[] { 0, 4, 3, 2 })
+                for (var attempt = 0; attempt < 120 && Count(props, kind) < MapPlacementRules.Cap(map.theme, kind); attempt++)
+                    TryPlace(map, new Vector2Int(rng.Next(3, map.width - 7), rng.Next(3, map.height - 8)), kind, props, reserved);
+        }
+        private static int Count(List<MapProp> props, int kind) { var count = 0; foreach (var prop in props) if (prop.kind == kind) count++; return count; }
         private static void PlaceInRoom(MapDescription map, MapRoom room, int kind, List<MapProp> props, HashSet<Vector2Int> reserved, Rng rng, int attempts)
         {
             var size = PropSize(map.theme, kind);
@@ -148,10 +180,14 @@ namespace ZombieSurvival.Maps
                 if (TryPlace(map, point, kind, props, reserved)) return;
             }
         }
-        private static bool TryPlace(MapDescription map, Vector2Int point, int kind, List<MapProp> props, HashSet<Vector2Int> reserved)
+        private static bool TryPlace(MapDescription map, Vector2Int point, int kind, List<MapProp> props, HashSet<Vector2Int> reserved, int quarterTurns = 0)
         {
-            if (props.Count >= 40) return false;
-            var size = PropSize(map.theme, kind); var cells = new List<Vector2Int>();
+            if (Count(props, kind) >= MapPlacementRules.Cap(map.theme, kind)) return false;
+            var size = OrientedSize(map.theme, kind, quarterTurns); var cells = new List<Vector2Int>();
+            var candidate = new MapProp { x = point.x, y = point.y, width = size.x, height = size.y, kind = kind, quarterTurns = quarterTurns,
+                variant = (int)(unchecked((uint)(map.seed ^ point.x * 73856093 ^ point.y * 19349663 ^ kind * 83492791)) % 4) };
+            if (!MapPlacementRules.Allowed(map, candidate)) return false;
+            foreach (var previous in props) if (!MapPlacementRules.Separated(map.theme, previous, candidate)) return false;
             for (var y = 0; y < size.y; y++) for (var x = 0; x < size.x; x++)
             {
                 var cell = point + new Vector2Int(x, y);
@@ -160,12 +196,14 @@ namespace ZombieSurvival.Maps
             }
             foreach (var cell in cells) Set(map, cell.x, cell.y, false);
             if (!MapValidator.AllConnected(map)) { foreach (var cell in cells) Set(map, cell.x, cell.y, true); return false; }
-            props.Add(new MapProp { x = point.x, y = point.y, width = size.x, height = size.y, kind = kind }); return true;
+            props.Add(candidate); return true;
         }
+        public static Vector2Int OrientedSize(MapTheme theme, int kind, int quarterTurns)
+        { var size = PropSize(theme, kind); return quarterTurns % 2 == 0 ? size : new Vector2Int(size.y, size.x); }
         public static Vector2Int PropSize(MapTheme theme, int kind)
         {
             if (kind < 0 || kind > 5) throw new ArgumentOutOfRangeException(nameof(kind));
-            if (theme == MapTheme.City) return kind == 0 ? new Vector2Int(2, 4) : kind == 1 ? new Vector2Int(3, 6) : kind == 2 ? new Vector2Int(4, 4) : kind == 3 ? new Vector2Int(6, 5) : new Vector2Int(4, 2);
+            if (theme == MapTheme.City) return kind == 0 ? new Vector2Int(2, 4) : kind == 1 ? new Vector2Int(3, 6) : kind == 2 || kind == 3 ? new Vector2Int(4, 4) : new Vector2Int(4, 2);
             if (theme == MapTheme.Hospital) return kind == 0 ? new Vector2Int(2, 3) : kind == 1 || kind == 2 ? new Vector2Int(3, 3) : kind == 3 ? new Vector2Int(4, 2) : kind == 4 ? new Vector2Int(3, 5) : new Vector2Int(2, 2);
             return kind == 0 ? new Vector2Int(4, 6) : kind == 1 ? new Vector2Int(3, 3) : kind == 2 ? new Vector2Int(4, 3) : kind == 3 ? new Vector2Int(5, 4) : kind == 4 ? new Vector2Int(4, 3) : new Vector2Int(3, 2);
         }
@@ -173,5 +211,71 @@ namespace ZombieSurvival.Maps
         { for (var y = area.yMin; y < area.yMax; y++) for (var x = area.xMin; x < area.xMax; x++) Set(map, x, y, value); }
         private static void Set(MapDescription map, int x, int y, bool value)
         { if (x > 0 && y > 0 && x < map.width - 1 && y < map.height - 1) map.floors[y * map.width + x] = value; }
+    }
+    public static class MapPlacementRules
+    {
+        public static int RoadHalf(int dimension) => dimension >= 64 ? 3 : 2;
+        public static int CitySurface(MapDescription map, int x, int y)
+        {
+            foreach (var room in map.rooms) if (room.Contains(x, y)) return room.role == 2 ? 2 : 3;
+            var dx = Mathf.Min(Mathf.Abs(x - map.width / 3), Mathf.Abs(x - map.width * 2 / 3));
+            var dy = Mathf.Min(Mathf.Abs(y - map.height / 3), Mathf.Abs(y - map.height * 2 / 3));
+            return dx <= RoadHalf(map.width) || dy <= RoadHalf(map.height) ? 0 : 1;
+        }
+        public static int Cap(MapTheme theme, int kind)
+        { var caps = theme == MapTheme.City ? new[] { 6, 2, 2, 3, 2, 3 } : theme == MapTheme.Hospital ? new[] { 10, 3, 2, 1, 1, 8 } : new[] { 2, 4, 5, 2, 3, 5 }; return caps[kind]; }
+        public static bool Separated(MapTheme theme, MapProp a, MapProp b)
+        {
+            var curbPair = theme == MapTheme.City && (a.kind == 4 && (b.kind == 0 || b.kind == 1) || b.kind == 4 && (a.kind == 0 || a.kind == 1));
+            var gap = curbPair ? 0 : 1;
+            if (a.x < b.x + b.width + gap && a.x + a.width + gap > b.x && a.y < b.y + b.height + gap && a.y + a.height + gap > b.y) return false;
+            if (a.kind != b.kind) return true;
+            var minimum = theme == MapTheme.City ? a.kind == 0 ? 9 : a.kind == 4 || a.kind == 1 ? 18 : 12 : theme == MapTheme.Hospital ? a.kind == 0 ? 4.5f : a.kind == 2 ? 12 : 6 : a.kind == 0 ? 16 : a.kind == 1 ? 20 : 7;
+            return Vector2.Distance(new Vector2(a.x + a.width / 2f, a.y + a.height / 2f), new Vector2(b.x + b.width / 2f, b.y + b.height / 2f)) >= minimum;
+        }
+        public static MapRoom Room(MapDescription map, MapProp p, int margin = 0)
+        { foreach (var room in map.rooms) if (p.x >= room.x + margin && p.y >= room.y + margin && p.x + p.width <= room.x + room.width - margin && p.y + p.height <= room.y + room.height - margin) return room; return null; }
+        public static bool NearJunction(MapDescription map, MapProp p)
+        { foreach (var x in new[] { map.width / 3, map.width * 2 / 3 }) foreach (var y in new[] { map.height / 3, map.height * 2 / 3 }) if (p.x < x + 7 && p.x + p.width > x - 7 && p.y < y + 7 && p.y + p.height > y - 7) return true; return false; }
+        public static bool Allowed(MapDescription map, MapProp p)
+        {
+            var room = Room(map, p, 1);
+            if (map.theme == MapTheme.City)
+            {
+                if (p.kind == 2 || p.kind == 5) return room != null && room.role == 2 && p.quarterTurns == 0;
+                if (p.kind == 3) return room != null && room.role != 2 && p.quarterTurns == 0;
+                if (p.kind == 0 && room?.role == 2) return p.quarterTurns == 0;
+                if (NearJunction(map, p)) return false;
+                if (p.kind == 4)
+                {
+                    if (p.quarterTurns != 0 || p.y != map.height / 3 + RoadHalf(map.height) + 1 && p.y != map.height * 2 / 3 + RoadHalf(map.height) + 1) return false;
+                    for (var y = p.y; y < p.y + p.height; y++) for (var x = p.x; x < p.x + p.width; x++) if (CitySurface(map, x, y) != 1) return false;
+                    return true;
+                }
+                if (p.kind != 0 && p.kind != 1) return false;
+                var horizontal = p.quarterTurns % 2 != 0;
+                foreach (var centre in horizontal ? new[] { map.height / 3, map.height * 2 / 3 } : new[] { map.width / 3, map.width * 2 / 3 })
+                {
+                    var start = horizontal ? p.y : p.x; var end = start + (horizontal ? p.height : p.width); var half = RoadHalf(horizontal ? map.height : map.width);
+                    if (!(start >= centre - half && end <= centre || start >= centre + 1 && end <= centre + half + 1)) continue;
+                    var valid = true; for (var y = p.y; y < p.y + p.height; y++) for (var x = p.x; x < p.x + p.width; x++) if (CitySurface(map, x, y) != 0) valid = false;
+                    if (valid) return true;
+                }
+                return false;
+            }
+            if (map.theme == MapTheme.Hospital)
+            {
+                if (p.quarterTurns != 0) return false;
+                if (p.kind == 4) return p.y >= 2 && p.y + p.height <= 9 && Mathf.Abs(p.x + p.width / 2f - map.width / 2f) <= 2;
+                if (p.kind == 3) return p.y >= 9 && p.y + p.height <= 13 && Mathf.Abs(p.x + p.width / 2f - map.width / 2f) <= 2;
+                if (room == null) return false;
+                return p.kind == 5 || p.kind == 0 && room.role != 1 || p.kind == 1 && room.role == 1 || p.kind == 2 && room.role == 2;
+            }
+            if (p.quarterTurns != 0) return false;
+            if (p.kind == 5) return room != null && room.role == 1;
+            foreach (var building in map.rooms) if (p.x < building.x + building.width + 1 && p.x + p.width > building.x - 1 && p.y < building.y + building.height + 1 && p.y + p.height > building.y - 1) return false;
+            if (p.x < map.width / 2 + 10 && p.x + p.width > map.width / 2 - 9 && p.y < map.height / 2 + 10 && p.y + p.height > map.height / 2 - 9) return false;
+            return p.kind != 1 || p.x <= 5 || p.y <= 5 || p.x + p.width >= map.width - 5 || p.y + p.height >= map.height - 5;
+        }
     }
 }

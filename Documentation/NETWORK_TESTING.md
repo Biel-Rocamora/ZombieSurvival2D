@@ -107,3 +107,7 @@ La bateria de red de tres temas arranca cuatro procesos independientes por ambie
 La bateria usa dano de prueba del host para acelerar el resultado, y UDP/loopback en un equipo. No sustituye una nueva partida LAN entre ordenadores fisicos con esta distribucion.
 
 Resultado final 17-12-2026: THEME NETWORK PASSED para Ciudad, Hospital y Militar. Cuatro procesos por tema, doce informes correctos, reserva de municion confirmada en cliente y servidor. Se verifica la primera ronda LAN, que ahora concede autoridad a las estaciones antes de StartHost. Empaquetado completo en Builds/ZombieSurvival2D-Postapocaliptico-LAN.zip; todos deben actualizar (protocolo 8).
+
+2026-12-17 - Revision de objetos: protocolo 9 / mapa 4. quarterTurns y variant se incluyen en JSON y checksum; los dos clientes deben usar esta entrega completa. El giro de vehiculos intercambia su huella al construir colisiones y mantiene el mismo resultado en cada proceso. Se repetira la bateria de cuatro procesos en Ciudad, Hospital y Militar tras el build actualizado.
+
+Resultado final: SCENERY_NETWORK_RESULTS.txt pasa los tres temas con cuatro procesos por entorno y doce informes correctos, tras el build de protocolo 9. Paquete completo: Builds/ZombieSurvival2D-Escenarios-Revisados-LAN.zip. Repetir manualmente en los equipos LAN del usuario con la misma version completa.

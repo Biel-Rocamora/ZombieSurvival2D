@@ -98,8 +98,9 @@ namespace ZombieSurvival.Editor
                 shooter.GetComponent<Rigidbody2D>().position = shopPoint + Vector2.one * 10; shooter.transform.position = shopPoint + Vector2.one * 10;
                 Require(!shop.TryOpen(), "Shop opened outside range");
                 shooter.GetComponent<Rigidbody2D>().position = shopPoint; shooter.transform.position = shopPoint; Physics2D.SyncTransforms();
-                InputState.Change(keyboard, new KeyboardState(Key.E)); shop.SampleForValidation();
-                Require(shop.IsOpen, "E did not open shop at marker"); InputState.Change(keyboard, new KeyboardState());
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState(Key.E)); InputSystem.Update(); keyboard.MakeCurrent(); shop.SampleForValidation();
+                Require(shop.IsOpen, "E did not open shop at marker: blocked=" + MainMenuUI.InputBlocked + ", currentDevice=" + (Keyboard.current == keyboard) + ", alive=" + a.IsAlive + ", distance=" + Vector2.Distance(shooter.GetComponent<Rigidbody2D>().position, shopPoint));
+                InputSystem.QueueStateEvent(keyboard, new KeyboardState()); InputSystem.Update();
                 b.ReceiveDamage(new DamageInfo(null, 10, Vector2.zero, Vector2.zero));
                 shop.Buy("medkit"); // Full health must be rejected without spending.
                 Require(stats.Coins == 500, "Invalid full-health medkit spent coins");

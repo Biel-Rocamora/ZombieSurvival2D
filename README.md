@@ -1,5 +1,19 @@
 # Zombie Survival 2D Multiplayer
 
+## Senales y marcas alineadas
+
+Tienda y municion se reconocen por pictogramas, sin rotulos flotantes. Nombres de edificios en paredes, calles en aceras despejadas y pasos de peatones centrados en la calzada. Guias hospitalarias ajustadas a pasillos y puertas. Detalles en [SIGNAGE_ALIGNMENT.md](Documentation/SIGNAGE_ALIGNMENT.md).
+
+
+## Proporciones corregidas
+
+Las ilustraciones conservan su proporcion original y la camara adapta su aspecto al viewport. Comprobado en 16:9, 4:3, panoramico y pantalla dividida de uno a cuatro jugadores. Detalles y capturas en [PROPORTIONS.md](Documentation/PROPORTIONS.md).
+
+
+## Objetos y suelo integrados en el entorno
+
+Las paradas de autobus se colocan en aceras, los vehiculos siguen los carriles y los camiones van a patios de carga. Se limita la repeticion y se protege el acceso a puertas, tiendas y puntos de aparicion. Hospital y base militar aplican reglas equivalentes por funcion del objeto. El desgaste utiliza grietas, rodadas y fragmentos discretos en lugar de grupos de manchas circulares. Consulta [SCENERY_PLACEMENT.md](Documentation/SCENERY_PLACEMENT.md). **Esta entrega requiere protocolo 9 y formato de mapa 4 en todos los equipos.**
+
 ## Menus renovados
 
 Portada con tarjetas de modos, iconos circulares y acentos menta, coral, lavanda y ambar sobre azul noche. Los menus comparten paneles y controles redondeados, interruptores, fondo de luces suaves y transiciones que se desactivan con Efectos reducidos. Se conservan mando, alto contraste y escala de interfaz. Consulta [MODERN_MENUS.md](Documentation/MODERN_MENUS.md) y `Documentation/ModernMenuPreviews/`.
@@ -12,7 +26,7 @@ El menu principal incluye **ENTRENAMIENTO · 1 JUGADOR**. Elige Ciudad, Hospital
 
 La version actual usa calles y nueve manzanas para **Ciudad**, doce alas clinicas para **Hospital** y un patio de operaciones con seis edificios para **Base militar**. Se integran dieciocho objetos ilustrados: ruinas y vehiculos, equipos medicos, tanques y material militar, junto con marcas de suelo, vegetacion y deterioro.
 
-Consulta [POSTAPOCALYPTIC_MAPS.md](Documentation/POSTAPOCALYPTIC_MAPS.md) y las capturas en `Documentation/ThemeIdentityPreviews/`. **Protocolo actual: 8; formato de mapa: 3.** Los apartados posteriores de fases y protocolo 7 son historicos.
+Consulta [POSTAPOCALYPTIC_MAPS.md](Documentation/POSTAPOCALYPTIC_MAPS.md) y las capturas en `Documentation/ThemeIdentityPreviews/`. **Protocolo actual: 9; formato de mapa: 4.** Los apartados posteriores de fases y protocolo 7 son historicos.
 
 La municion gratuita se recoge en cajas turquesas: repone reserva, se recarga con R y tiene veinte segundos de espera por jugador. El HUD indica recogidas y falta de municion.
 

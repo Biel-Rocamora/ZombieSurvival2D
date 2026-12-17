@@ -1,0 +1,67 @@
+Mono path[0] = 'C:/ZombieSurvival2D/ZombieSurvival2D/Builds/LAN/ZombieSurvival2D_Data/Managed'
+Mono config path = 'C:/ZombieSurvival2D/ZombieSurvival2D/Builds/LAN/MonoBleedingEdge/etc'
+CodeReloadManager initialized
+Found 3 interfaces on host : 0) 192.168.212.1 1) 192.168.246.1 2) 192.168.178.52
+Player connection [25872]  Target information:
+
+Player connection [25872]  * "[IP] 192.168.212.1 [Port] 55003 [Flags] 2 [Guid] 2761177648 [EditorId] 1618747302 [Version] 1048832 [Id] WindowsPlayer(2,PC-BIEL) [Debug] 0 [PackageName] WindowsPlayer [ProjectName] ZombieSurvival2D"
+
+Player connection [25872]  * "[IP] 192.168.246.1 [Port] 55003 [Flags] 2 [Guid] 2761177648 [EditorId] 1618747302 [Version] 1048832 [Id] WindowsPlayer(2,PC-BIEL) [Debug] 0 [PackageName] WindowsPlayer [ProjectName] ZombieSurvival2D"
+
+Player connection [25872]  * "[IP] 192.168.178.52 [Port] 55003 [Flags] 2 [Guid] 2761177648 [EditorId] 1618747302 [Version] 1048832 [Id] WindowsPlayer(2,PC-BIEL) [Debug] 0 [PackageName] WindowsPlayer [ProjectName] ZombieSurvival2D"
+
+Player connection [25872] Started UDP target info broadcast (1) on [225.0.0.222:54997].
+
+Input System module state changed to: Initialized.
+[Physics::Module] Initialized fallback backend.
+[Physics::Module] Id: 0xdecafbad
+Initialize engine version: 6000.7.0f1 (ea2b73bb28cf)
+[EntityIdStore] init: VM path (explicit commit), pageSize=4096, blockCount=262144, entitiesPerBlock=1024, blocksPerSlotPage=0, slots reserved=4294967296 bytes
+[Subsystems] Discovering subsystems at path C:/ZombieSurvival2D/ZombieSurvival2D/Builds/LAN/ZombieSurvival2D_Data/UnitySubsystems
+Forcing GfxDevice: Null
+GfxDevice: creating device client; kGfxThreadingModeNonThreaded
+NullGfxDevice:
+    Version:  NULL 1.0 [1.0]
+    Renderer: Null Device
+    Vendor:   Unity Technologies
+Begin MonoManager ReloadAssembly
+- Finished resetting the current domain, in  0.348 seconds
+[Physics::Module] Selected backend (deferred post-plugins).
+[Physics::Module] Name: PhysX
+[Physics::Module] Id: 0xf2b8ea05
+[Physics::Module] SDK Version: 4.1.2
+[Physics::Module] Integration Version: 1.0.0
+[Physics::Module] Threading Mode: Multi-Threaded
+Microsoft Media Foundation video decoding to texture disabled: graphics device is Null, only Direct3D 11 and Direct3D 12 (only on desktop) are supported for hardware-accelerated video decoding.
+UnloadTime: 4.893800 ms
+[GhostBehaviourTypeManager] Netcode: GhostBehaviourSortOrder loaded successfully (SortOrders: 1, Items found: 2)
+UnityEngine.Debug:ExtractStackTraceNoAlloc (byte*,int,string)
+UnityEngine.StackTraceUtility:ExtractStackTrace () (at C:/build/output/unity/unity/Runtime/Export/Scripting/StackTrace.cs:23)
+UnityEngine.DebugLogHandler:Internal_Log (UnityEngine.LogType,UnityEngine.LogOption,string,UnityEngine.Object)
+UnityEngine.DebugLogHandler:LogFormat (UnityEngine.LogType,UnityEngine.Object,string,object[]) (at C:/build/output/unity/unity/Runtime/Export/Logging/DebugLogHandler.cs:9)
+UnityEngine.Logger:Log (UnityEngine.LogType,object) (at C:/build/output/unity/unity/Runtime/Export/Logging/Logger.cs:60)
+UnityEngine.Debug:Log (object) (at C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs:133)
+Unity.Netcode.GhostBehaviourTypeManager:InitializeGhostBehaviourInfos () (at ./Library/PackageCache/com.unity.netcode@7dc6df4b4f24/Runtime/GameObjectLayer/Prediction/GhostBehaviourTypeManager.cs:109)
+Unity.Netcode.Netcode:InitializeWithAssets () (at ./Library/PackageCache/com.unity.netcode@7dc6df4b4f24/Runtime/GameObjectLayer/Netcode.cs:314)
+Unity.Netcode.Netcode:Initialize () (at ./Library/PackageCache/com.unity.netcode@7dc6df4b4f24/Runtime/GameObjectLayer/Netcode.cs:305)
+Unity.Netcode.Netcode:get_Instance () (at ./Library/PackageCache/com.unity.netcode@7dc6df4b4f24/Runtime/GameObjectLayer/Netcode.cs:178)
+Unity.Netcode.BaseNetcodeUpdateCaller:OnCreate () (at ./Library/PackageCache/com.unity.netcode@7dc6df4b4f24/Runtime/GameObjectLayer/Prediction/UpdateCallers/BaseNetcodeUpdateCaller.cs:35)
+Unity.Entities.ComponentSystemBase:CreateInstance (Unity.Entities.World) (at ./Library/PackageCache/com.unity.entities@ff72370dd80e/Unity.Entities/ComponentSystemBase.cs:209)
+Unity.Entities.World:AddSystem_OnCreate_Internal (Unity.Entities.ComponentSystemBase) (at ./Library/PackageCache/com.unity.entities@ff72370dd80e/Unity.Entities/World.cs:506)
+Unity.Entities.World:GetOrCreateSystemsAndLogException (Unity.Collections.NativeList`1<Unity.Entities.SystemTypeIndex>,int,Unity.Collections.AllocatorManager/AllocatorHandle) (at ./Library/PackageCache/com.unity.entities@ff72370dd80e/Unity.Entities/World.cs:1337)
+Unity.Entities.World:GetOrCreateSystemsAndLogException (Unity.Collections.NativeList`1<Unity.Entities.SystemTypeIndex>,Unity.Collections.AllocatorManager/AllocatorHandle) (at ./Library/PackageCache/com.unity.entities@ff72370dd80e/Unity.Entities/World.cs:1369)
+Unity.Entities.DefaultWorldInitialization:AddSystemToRootLevelSystemGroupsInternal<Unity.Entities.DefaultWorldInitialization/DefaultRootGroups> (Unity.Entities.World,Unity.Collections.NativeList`1<Unity.Entities.SystemTypeIndex>,Unity.Entities.ComponentSystemGroup,Unity.Entities.DefaultWorldInitialization/DefaultRootGroups) (at ./Library/PackageCache/com.unity.entities@ff72370dd80e/Unity.Entities/DefaultWorldInitialization.cs:281)
+Unity.Entities.DefaultWorldInitialization:AddSystemToRootLevelSystemGroupsInternal (Unity.Entities.World,Unity.Collections.NativeList`1<Unity.Entities.SystemTypeIndex>) (at ./Library/PackageCache/com.unity.entities@ff72370dd80e/Unity.Entities/DefaultWorldInitialization.cs:320)
+Unity.Entities.DefaultWorldInitialization:AddSystemsToRootLevelSystemGroups (Unity.Entities.World,Unity.Collections.NativeList`1<Unity.Entities.SystemTypeIndex>) (at ./Library/PackageCache/com.unity.entities@ff72370dd80e/Unity.Entities/DefaultWorldInitialization.cs:244)
+Unity.Netcode.ClientServerBootstrap:CreateLocalWorld (string) (at ./Library/PackageCache/com.unity.netcode@7dc6df4b4f24/Runtime/ClientServerWorld/ClientServerBootstrap.cs:109)
+Unity.Netcode.UnifiedBootstrap:Initialize (string) (at ./Library/PackageCache/com.unity.netcode.gameobjects@d1a8ecf1b62c/Runtime/Components/Helpers/UnifiedBootstrap.cs:120)
+Unity.Entities.DefaultWorldInitialization:Initialize (string,bool) (at ./Library/PackageCache/com.unity.entities@ff72370dd80e/Unity.Entities/DefaultWorldInitialization.cs:163)
+Unity.Entities.AutomaticWorldBootstrap:Initialize () (at ./Library/PackageCache/com.unity.entities@ff72370dd80e/Unity.Entities.Hybrid/Injection/AutomaticWorldBootstrap.cs:16)
+
+(Filename: C:/build/output/unity/unity/Runtime/Export/Debug/Debug.bindings.cs Line: 133)
+
+Unloading 6 Unused Serialized files (Serialized files now loaded: 0)
+UnloadTime: 9.703200 ms
+Unloading 3 unused Assets / (2.0 KB). Loaded Objects now: 4281.
+Memory consumption went from 160.1 MB to 160.1 MB.
+Total: 5.733000 ms (FindLiveObjects: 0.491500 ms CreateObjectMapping: 0.124300 ms MarkObjects: 4.987300 ms  DeleteObjects: 0.054500 ms)

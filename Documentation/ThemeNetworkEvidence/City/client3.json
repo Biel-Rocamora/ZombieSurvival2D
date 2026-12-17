@@ -2,17 +2,17 @@
     "success": true,
     "detail": "Lobby mode, supply reserve, purchase, death countdown and ten-kill PvP result replicated",
     "role": "client3",
-    "checksum": "1643e9910546e213ec3f7b7f0216254db09687f396dd5400089c6a371e5c3848",
+    "checksum": "37803a67de864ca61ae7daa4b881d4308d51e9153e277bbfe20d5a40053be1bd",
     "result": {
-        "id": "4eed3cd5dfc945999f33a0f51b1201fb",
+        "id": "f8db98bd0bcd489fbdbee259035390e6",
         "round": 1,
         "goal": 10,
         "mode": 1,
         "winnerId": 0,
         "winnerName": "PvP host",
-        "mapChecksum": "1643e9910546e213ec3f7b7f0216254db09687f396dd5400089c6a371e5c3848",
+        "mapChecksum": "37803a67de864ca61ae7daa4b881d4308d51e9153e277bbfe20d5a40053be1bd",
         "theme": 0,
-        "elapsed": 6.658487393707482,
+        "elapsed": 7.089944196428571,
         "standings": [
             {
                 "id": 0,
@@ -24,10 +24,10 @@
                 "coins": 7000,
                 "name": "PvP host",
                 "accuracy": 0.0,
-                "lastKillTime": 6.658487393707482
+                "lastKillTime": 7.089944196428571
             },
             {
-                "id": 1,
+                "id": 2,
                 "number": 2,
                 "kills": 0,
                 "deaths": 10,
@@ -39,7 +39,7 @@
                 "lastKillTime": -1.0
             },
             {
-                "id": 2,
+                "id": 1,
                 "number": 3,
                 "kills": 0,
                 "deaths": 0,

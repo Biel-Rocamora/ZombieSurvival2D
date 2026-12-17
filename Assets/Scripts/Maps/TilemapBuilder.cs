@@ -53,8 +53,7 @@ namespace ZombieSurvival.Maps
                 if (map.theme == MapTheme.City && zones[i] == 0)
                 {
                     var cx = i % map.width; var cy = i / map.width;
-                    var road = Mathf.Min(Mathf.Abs(cx - map.width / 3), Mathf.Abs(cx - map.width * 2 / 3), Mathf.Abs(cy - map.height / 3), Mathf.Abs(cy - map.height * 2 / 3));
-                    surface = road <= (map.width < 64 ? 2 : 4) ? 0 : 1;
+                    surface = MapPlacementRules.CitySurface(map, cx, cy) == 0 ? 0 : 1;
                 }
                 ground[i] = map.floors[i] || props[i] ? IllustratedArt.Floor(map.theme, surface) : null;
                 var x = i % map.width; var y = i / map.width;
@@ -73,7 +72,16 @@ namespace ZombieSurvival.Maps
                 var obj = new GameObject(SceneryAtlas.Name(map.theme, prop.kind), typeof(SpriteRenderer)); obj.transform.SetParent(scenery.transform, false);
                 obj.transform.localPosition = new Vector3(prop.x + prop.width * 0.5f, prop.y + prop.height * 0.5f, 0);
                 var renderer = obj.GetComponent<SpriteRenderer>(); renderer.sprite = IllustratedArt.Prop(map.theme, prop.kind); renderer.sharedMaterial = spriteMaterial; renderer.sortingOrder = 1;
-                if (renderer.sprite != null) obj.transform.localScale = new Vector3(prop.width / renderer.sprite.bounds.size.x, prop.height / renderer.sprite.bounds.size.y, 1);
+                if (renderer.sprite != null)
+                {
+                    var width = prop.quarterTurns % 2 == 0 ? prop.width : prop.height;
+                    var height = prop.quarterTurns % 2 == 0 ? prop.height : prop.width;
+                    var scale = Mathf.Min(width / renderer.sprite.bounds.size.x, height / renderer.sprite.bounds.size.y);
+                    obj.transform.localScale = new Vector3(scale, scale, 1);
+                    obj.transform.localRotation = Quaternion.Euler(0, 0, prop.quarterTurns * 90);
+                    renderer.flipX = prop.variant % 2 == 1 && prop.kind != 4;
+                    renderer.color = prop.variant == 0 ? Color.white : prop.variant == 1 ? new Color(0.94f, 0.91f, 0.86f) : prop.variant == 2 ? new Color(0.85f, 0.89f, 0.91f) : new Color(0.91f, 0.95f, 0.89f);
+                }
                 PropCount++;
             }
             scenery.AddComponent<RuinedSceneDressing>().Build(map, spriteMaterial);

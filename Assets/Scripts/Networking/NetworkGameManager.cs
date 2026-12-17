@@ -282,7 +282,7 @@ namespace ZombieSurvival.Networking
             {
                 handshake = JsonUtility.FromJson<MapHandshake>(json);
                 Map = null; chunks = null;
-                if (handshake.protocol != 8) { notice = "Versiones de protocolo incompatibles"; session.StopSession(); return; }
+                if (handshake.protocol != 9) { notice = "Versiones de protocolo incompatibles"; session.StopSession(); return; }
                 try { ApplyMap(MapSeedManager.Reconstruct(handshake.seed, handshake.width, handshake.height, handshake.checksum, theme: handshake.theme)); }
                 catch (InvalidOperationException) { session.Send(0, "mapRequest", "correction"); }
             }

@@ -156,11 +156,21 @@ namespace ZombieSurvival.Presentation
             c.Panel(22, 24, 84, 72, 10, accent); c.Panel(28, 30, 72, 57, 7, Hex(0x40585B));
             if (shop)
             {
-                c.Panel(36, 67, 45, 28, 4, Hex(0x203D3F)); c.Box(42, 75, 30, 7, Hex(0x9CC8A5));
-                for (var x = 40; x < 88; x += 16) c.Round(x, 43, 9, 8, 2, Hex(0xE3CA9A));
-                c.Box(38, 35, 51, 3, accent);
+                // Striped market canopy, counter and goods: identifiable without a word label.
+                c.Panel(29, 68, 70, 27, 4, Hex(0xF1D9AB));
+                for (var x = 30; x < 95; x += 22) c.Box(x, 70, 11, 23, Hex(0xCC7755));
+                c.Box(30, 36, 5, 33, accent); c.Box(93, 36, 5, 33, accent);
+                c.Panel(37, 39, 52, 16, 3, Hex(0x9C704A));
+                c.Box(42, 56, 23, 5, Hex(0xDCE2CA)); c.Box(46, 49, 5, 10, Hex(0xDCE2CA));
+                c.Box(74, 56, 6, 14, Hex(0xA6C2A3)); c.Box(70, 60, 14, 6, Hex(0xA6C2A3));
+                c.Ellipse(84, 36, 8, 8, Hex(0xF1CC72)); c.Ellipse(84, 36, 4, 4, Hex(0xA7773C));
             }
-            else for (var x = 40; x < 90; x += 20) { c.Panel(x, 40, 13, 32, 3, Hex(0xD6B67E)); c.Ellipse(x + 6.5f, 74, 6, 9, Hex(0xE8D4A0)); }
+            else
+            {
+                c.Box(30, 32, 5, 49, accent); c.Box(93, 32, 5, 49, accent);
+                c.Panel(47, 91, 34, 9, 3, Hex(0x40585B));
+                for (var x = 40; x < 90; x += 20) { c.Panel(x, 40, 13, 32, 3, Hex(0xD6B67E)); c.Ellipse(x + 6.5f, 74, 6, 9, Hex(0xE8D4A0)); c.Box(x + 1, 41, 11, 3, Hex(0x9D7849)); }
+            }
             return sprites[key] = c.Sprite(shop ? "Illustrated shop" : "Illustrated ammo", 80);
         }
 

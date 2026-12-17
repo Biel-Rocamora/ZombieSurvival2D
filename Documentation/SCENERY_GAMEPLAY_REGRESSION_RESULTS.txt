@@ -1,0 +1,7 @@
+2026-12-17T20:08:53.2753059+01:00
+PASS: four-player PvP starts with zombie waves; authoritative ammo stations refill and enforce cooldown
+PASS: shop rejects out-of-range opening; E opens at marker; buys medkit; invalid purchase preserves wallet; waves continue
+PASS: real projectile hits opponent; self damage, protection and duplicate fatal hits handled
+PASS: zombies give no PvP score; 10-player-kill victory freezes result; Survival resets and keeps 30-zombie goal without friendly fire
+PASS: three theme atlases, grid collision hulls and movement frames survive resource cleanup; live scene rendering is covered by Themed Worlds and Ammo
+QUALITY RULES PASSED

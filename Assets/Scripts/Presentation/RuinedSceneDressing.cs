@@ -10,10 +10,16 @@ namespace ZombieSurvival.Presentation
         private readonly List<int> triangles = new List<int>();
         private readonly List<Color> colors = new List<Color>();
         private readonly List<SpriteRenderer> lamps = new List<SpriteRenderer>();
+        private readonly List<Mesh> signMeshes = new List<Mesh>();
+        private readonly List<MeshRenderer> signPanels = new List<MeshRenderer>();
+        public readonly List<Rect> SignBounds = new List<Rect>();
+        public readonly List<Rect> CrossingBounds = new List<Rect>();
         private Mesh mesh;
         private Material paint;
         private Font font;
         private MapDescription map;
+        private bool clipWeather;
+        private int weatherZone;
         public int MarkCount { get; private set; }
         private static Color C(uint value, float alpha = 1) { var c = IllustratedArt.Hex(value); c.a = alpha; return c; }
         public void Build(MapDescription description, Material material)
@@ -29,65 +35,91 @@ namespace ZombieSurvival.Presentation
             obj.GetComponent<MeshFilter>().sharedMesh = mesh;
             paint = new Material(material) { name = "Scenery paint", mainTexture = Texture2D.whiteTexture, hideFlags = HideFlags.DontSaveInEditor | HideFlags.DontSaveInBuild };
             var renderer = obj.GetComponent<MeshRenderer>(); renderer.sharedMaterial = paint; renderer.sortingOrder = -6;
+            foreach (var panel in signPanels) panel.sharedMaterial = paint;
         }
         private void City()
         {
             var yellow = C(0xD6B765, 0.8f); var white = C(0xD8D6BC, 0.8f);
-            var xs = new[] { map.width / 3f, map.width * 2 / 3f }; var ys = new[] { map.height / 3f, map.height * 2 / 3f };
+            var xs = new[] { map.width / 3 + 0.5f, map.width * 2 / 3 + 0.5f }; var ys = new[] { map.height / 3 + 0.5f, map.height * 2 / 3 + 0.5f };
+            var hx = MapPlacementRules.RoadHalf(map.width); var hy = MapPlacementRules.RoadHalf(map.height);
             foreach (var x in xs)
             {
-                for (var y = 3f; y < map.height - 3; y += 5) { Rect(x - 0.17f, y, 0.1f, 2.4f, yellow); Rect(x + 0.12f, y, 0.1f, 2.4f, yellow); }
-                Rect(x - 3.65f, 2, 0.1f, map.height - 4, white); Rect(x + 3.65f, 2, 0.1f, map.height - 4, white);
+                for (var y = 2f; y < map.height - 2; y += 0.5f)
+                {
+                    if (NearRoadJunction(y + 0.25f, ys, hy + 2.3f)) continue;
+                    if ((y - 2) % 5 < 2.5f) { Rect(x - 0.17f, y, 0.1f, 0.5f, yellow); Rect(x + 0.12f, y, 0.1f, 0.5f, yellow); }
+                }
+                for (var y = 2f; y < map.height - 2; y += 0.5f)
+                    if (!NearRoadJunction(y + 0.25f, ys, hy + 0.5f))
+                    { Rect(x - hx - 0.4f, y, 0.1f, 0.5f, white); Rect(x + hx + 0.3f, y, 0.1f, 0.5f, white); }
             }
             foreach (var y in ys)
             {
-                for (var x = 3f; x < map.width - 3; x += 5) { Rect(x, y - 0.17f, 2.4f, 0.1f, yellow); Rect(x, y + 0.12f, 2.4f, 0.1f, yellow); }
-                Rect(2, y - 3.65f, map.width - 4, 0.1f, white); Rect(2, y + 3.65f, map.width - 4, 0.1f, white);
+                for (var x = 2f; x < map.width - 2; x += 0.5f)
+                {
+                    if (!NearRoadJunction(x + 0.25f, xs, hx + 2.3f) && (x - 2) % 5 < 2.5f)
+                    { Rect(x, y - 0.17f, 0.5f, 0.1f, yellow); Rect(x, y + 0.12f, 0.5f, 0.1f, yellow); }
+                    if (!NearRoadJunction(x + 0.25f, xs, hx + 0.5f))
+                    { Rect(x, y - hy - 0.4f, 0.5f, 0.1f, white); Rect(x, y + hy + 0.3f, 0.5f, 0.1f, white); }
+                }
             }
             foreach (var x in xs) foreach (var y in ys)
             {
-                Rect(x - 3.6f, y - 3.6f, 7.2f, 7.2f, C(0x30393B));
-                for (var stripe = -3; stripe <= 3; stripe++)
-                {
-                    Rect(x + stripe * 0.9f, y - 6, 0.48f, 1.8f, white); Rect(x + stripe * 0.9f, y + 4.2f, 0.48f, 1.8f, white);
-                    Rect(x - 6, y + stripe * 0.9f, 1.8f, 0.48f, white); Rect(x + 4.2f, y + stripe * 0.9f, 1.8f, 0.48f, white);
-                }
-                Sign(x - 1, y + 6.8f, 8, 0.8f, "EVACUACION  /  CALLE " + ((int)x % 9 + 1), C(0x214D49), C(0xE2D6AF));
+                Crossing(new Rect(x - hx - 0.2f, y - hy - 2.1f, hx * 2 + 0.4f, 1.25f), true, white);
+                Crossing(new Rect(x - hx - 0.2f, y + hy + 0.85f, hx * 2 + 0.4f, 1.25f), true, white);
+                Crossing(new Rect(x - hx - 2.1f, y - hy - 0.2f, 1.25f, hy * 2 + 0.4f), false, white);
+                Crossing(new Rect(x + hx + 0.85f, y - hy - 0.2f, 1.25f, hy * 2 + 0.4f), false, white);
+                // Street plates belong to the pavement, not the centre of an intersection.
+                PavementSign(x + hx + 3.2f, y + hy + 1.35f, "CALLE " + (System.Array.IndexOf(ys, y) + 1).ToString("00"));
             }
             foreach (var room in map.rooms)
             {
                 Outline(room.x - 1.65f, room.y - 1.65f, room.width + 3.3f, room.height + 3.3f, 0.13f, C(0xB6AC8A));
-                Sign(room.x + room.width / 2f, room.y + room.height - 1, Mathf.Min(8, room.width - 1), 0.75f,
-                    room.role == 0 ? "MERCADO - CERRADO" : room.role == 1 ? "VIVIENDAS" : "TALLER / REFUGIO", C(0x514132), C(0xD9B371));
+                RoomSign(room,
+                    room.role == 0 ? "MERCADO - CERRADO" : room.role == 1 ? "VIVIENDAS" : "CARGA / APARCAMIENTO", C(0x514132), C(0xD9B371));
+                if (room.role == 2)
+                {
+                    for (var x = room.x + 1; x < room.x + room.width - 2; x += 3)
+                    { Rect(x, room.y + 1, 0.08f, Mathf.Min(4, room.height - 2), C(0xB8B8A0, 0.6f)); }
+                    continue;
+                }
                 // Boarded windows, alternating along the real building footprint.
                 for (var x = room.x + 2; x < room.x + room.width - 2; x += 4)
                 {
                     Rect(x, room.y - 0.75f, 1.8f, 0.5f, C(0x142D31)); Line(new Vector2(x, room.y - 0.7f), new Vector2(x + 1.8f, room.y - 0.25f), 0.14f, C(0xA47C4D));
                 }
             }
-            foreach (var prop in map.props) if (prop.kind == 0 || prop.kind == 3) Lamp(new Vector2(prop.x + prop.width * 0.5f, prop.y + 0.5f), C(0xF99D49), 3.5f);
+            foreach (var prop in map.props)
+            {
+                if (prop.kind == 4)
+                {
+                    Rect(prop.x - 0.6f, prop.y - 0.35f, prop.width + 1.2f, 0.08f, yellow);
+                    Rect(prop.x - 0.6f, prop.y - 1.2f, 0.08f, 0.85f, yellow); Rect(prop.x + prop.width + 0.5f, prop.y - 1.2f, 0.08f, 0.85f, yellow);
+                }
+                if (prop.kind == 0 && prop.variant == 0 && lamps.Count < 1) Lamp(new Vector2(prop.x + prop.width * 0.5f, prop.y + 0.5f), C(0xF99D49), 1.7f);
+            }
         }
         private void Hospital()
         {
             var blue = C(0x358D9E, 0.8f); var green = C(0x58A184, 0.85f); var red = C(0xAD4C42, 0.9f);
-            Rect(map.width / 2f - 3.2f, 2, 0.22f, map.height - 4, blue);
-            Rect(map.width / 2f + 2.8f, 2, 0.22f, map.height - 4, green);
-            foreach (var y in new[] { map.height / 3f, map.height * 2 / 3f })
+            CorridorStripe(map.width / 2 + 0.5f - 3.2f, 2, 0.22f, map.height - 4, blue);
+            CorridorStripe(map.width / 2 + 0.5f + 2.8f, 2, 0.22f, map.height - 4, green);
+            foreach (var y in new[] { map.height / 3 + 0.5f, map.height * 2 / 3 + 0.5f })
             {
-                Rect(2, y + 0.5f, map.width - 4, 0.2f, blue);
-                Rect(2, y - 0.6f, map.width - 4, 0.2f, green);
+                CorridorStripe(2, y + 0.5f, map.width - 4, 0.2f, blue);
+                CorridorStripe(2, y - 0.6f, map.width - 4, 0.2f, green);
                 for (var x = 7; x < map.width - 7; x += 12)
                 {
-                    Arrow(new Vector2(x, y), Vector2.right, C(0xE6EBDA, 0.85f));
-                    Cross(new Vector2(x + 3, y), 0.65f, red);
+                    if (GroundClear(new Rect(x - 1.1f, y - 0.5f, 2.2f, 1), true)) Arrow(new Vector2(x, y), Vector2.right, C(0xE6EBDA, 0.85f));
+                    if (GroundClear(new Rect(x + 2.6f, y - 0.4f, 0.8f, 0.8f), true)) Cross(new Vector2(x + 3, y), 0.65f, red);
                 }
             }
             for (var i = 0; i < map.rooms.Length; i++)
             {
                 var room = map.rooms[i]; var accent = room.role == 2 ? red : room.role == 1 ? blue : green;
-                Sign(room.x + room.width / 2f, room.y + room.height - 1, Mathf.Min(9, room.width - 1), 0.85f,
-                    room.role == 0 ? "URGENCIAS / " + (i + 1).ToString("00") : room.role == 1 ? "QUIROFANO / UCI" : "CUARENTENA", accent, C(0xF4E9D1));
-                var entrance = new Vector2(room.x + room.width / 2f, room.y - 0.5f);
+                RoomSign(room,
+                    room.role == 0 ? "URGENCIAS / " + (i + 1).ToString("00") : room.role == 1 ? "QUIROFANO / UCI" : "DIAGNOSTICO / AISLAMIENTO", accent, C(0xF4E9D1));
+                var entrance = new Vector2(room.x - 1 + (room.width + 2) / 2 + 0.5f, room.y - 0.5f);
                 Rect(entrance.x - 1.5f, entrance.y, 3, 0.4f, accent);
                 Cross(new Vector2(room.x + 1.5f, room.y + room.height - 2.5f), 1.0f, accent);
                 Blood(entrance + Vector2.up * 1.5f, (uint)(i + map.seed), 0.9f);
@@ -97,7 +129,6 @@ namespace ZombieSurvival.Presentation
                     Lamp(new Vector2(room.x + 0.5f, room.y + room.height - 0.5f), C(0xF05449), 2.5f);
                 }
             }
-            foreach (var point in map.playerSpawns) Sign(point.x, point.y - 0.9f, 8, 0.8f, "HOSPITAL CENTRAL - ZONA ROJA", C(0x263F45), C(0xE7E1C5));
         }
         private void Military()
         {
@@ -116,13 +147,13 @@ namespace ZombieSurvival.Presentation
             Outline(1.6f, 1.6f, map.width - 3.2f, map.height - 3.2f, 0.1f, C(0xB6BBA6));
             foreach (var room in map.rooms)
             {
-                Sign(room.x + room.width / 2f, room.y + room.height - 1, Mathf.Min(9, room.width - 1), 0.8f,
+                RoomSign(room,
                     room.role == 0 ? "BARRACONES" : room.role == 1 ? "ARMERIA / SUMINISTROS" : "PUESTO DE MANDO", C(0x313D32), yellow);
                 for (var x = room.x; x < room.x + room.width; x++) Rect(x, room.y - 1.2f, 0.45f, 0.35f, (x % 2 == 0) ? yellow : C(0x28322C));
             }
             for (var i = 0; i < map.playerSpawns.Length; i++)
             {
-                var p = map.playerSpawns[i]; Sign(p.x, p.y + 4.5f, 9, 0.8f, "ZONA MILITAR - SECTOR " + (i + 1).ToString("00"), C(0x3E4432), yellow);
+                var p = map.playerSpawns[i];
                 Lamp(new Vector2(p.x - 4, p.y + 4), C(0xF5AE49), 3);
             }
             // Wheel ruts and vehicle bays provide direction in the open yard.
@@ -131,35 +162,166 @@ namespace ZombieSurvival.Presentation
         }
         private void Weathering()
         {
-            for (var y = 3; y < map.height - 3; y += 3) for (var x = 3; x < map.width - 3; x += 3)
+            clipWeather = true;
+            for (var y = 3; y < map.height - 3; y += 4) for (var x = 3; x < map.width - 3; x += 4)
             {
                 if (!map.Open(x, y)) continue;
                 var hash = unchecked((uint)(x * 73856093 ^ y * 19349663 ^ map.seed));
-                var point = new Vector2(x + (hash % 7) * 0.13f, y + (hash % 5) * 0.17f);
-                if (hash % 4 == 0)
+                var point = new Vector2(x + ((hash >> 3) % 17) * 0.09f, y + ((hash >> 9) % 13) * 0.11f);
+                weatherZone = Zone(point); var edge = NearEdge(x, y);
+                if (map.theme == MapTheme.Military && Mathf.Abs(point.x - map.width / 2f) < 9 && Mathf.Abs(point.y - map.height / 2f) < 9) continue;
+                var vertical = map.theme == MapTheme.City ? Mathf.Min(Mathf.Abs(x - map.width / 3), Mathf.Abs(x - map.width * 2 / 3)) <= MapPlacementRules.RoadHalf(map.width) : hash % 2 == 0;
+                var along = vertical ? Vector2.up : Vector2.right; var across = new Vector2(-along.y, along.x);
+                if (hash % 5 == 0)
                 {
-                    var a = point; for (var segment = 0; segment < 4; segment++) { var b = a + new Vector2(0.35f + (hash % 4) * 0.08f, segment % 2 == 0 ? 0.3f : -0.15f); Line(a, b, 0.035f, C(0x171F1E, 0.6f)); a = b; }
+                    var a = point;
+                    for (var segment = 0; segment < 3; segment++)
+                    { var b = a + along * (0.32f + ((hash >> segment) % 4) * 0.13f) + across * (segment % 2 == 0 ? 0.17f : -0.24f); Line(a, b, 0.025f, C(0x202723, 0.38f)); a = b; }
                 }
-                if (hash % 7 == 0) for (var n = 0; n < 6; n++)
+                if (hash % 11 == 0)
                 {
-                    var v = point + new Vector2(n % 3 * 0.18f, n / 3 * 0.22f); Disc(v, 0.18f + n % 2 * 0.07f, map.theme == MapTheme.Hospital ? C(0x5E4F47, 0.18f) : n % 2 == 0 ? C(0x43593B, 0.8f) : C(0x657044, 0.9f));
+                    if (map.theme == MapTheme.City && weatherZone == 0)
+                        Patch(point, along * (1.3f + hash % 3 * 0.3f), across * 0.7f, hash, C(0x1B2528, 0.16f));
+                    else if (map.theme == MapTheme.Hospital)
+                        Line(point - along * 0.3f, point + along * 1.2f, 0.11f, C(0x545F59, 0.10f));
+                    else Patch(point, along * 1.4f, across * 0.36f, hash, C(0x625744, 0.14f));
                 }
-                if (hash % 11 == 0) { Disc(point, 0.5f, C(0x172C2D, 0.3f)); Rect(point.x - 0.18f, point.y, 0.5f, 0.04f, C(0x99ACA2, 0.35f)); }
-                if (hash % 13 == 0) Blood(point, hash, 0.45f);
-                if (hash % 5 == 0) for (var n = 0; n < 3; n++) Rect(point.x + n * 0.3f, point.y + n % 2 * 0.15f, 0.16f, 0.11f, n % 2 == 0 ? C(0xAF9D7D, 0.8f) : C(0x4A4940, 0.8f));
+                var vegetation = map.theme == MapTheme.City ? weatherZone == 1 && edge : map.theme == MapTheme.Military && edge;
+                if (vegetation && hash % 3 == 0)
+                    for (var n = 0; n < 5; n++)
+                    { var root = point + across * n * 0.1f; Line(root, root + along * (0.13f + n % 3 * 0.1f) + across * (n % 2 == 0 ? 0.1f : -0.12f), 0.035f, C(0x686E47, 0.58f)); }
+                if (edge && hash % 3 == 0)
+                    for (var n = 0; n < 3; n++)
+                    { var p = point + along * n * 0.28f; Patch(p, along * 0.19f, across * 0.12f, hash + (uint)n, C(0x9B8F77, 0.48f)); }
+                if (edge && hash % 19 == 0) Blood(point, hash, 0.36f);
             }
+            foreach (var prop in map.props)
+            {
+                if (!(map.theme == MapTheme.City && (prop.kind == 0 || prop.kind == 1) || map.theme == MapTheme.Military && (prop.kind == 0 || prop.kind == 4))) continue;
+                var horizontal = prop.quarterTurns % 2 != 0; var along = horizontal ? Vector2.right : Vector2.up; var across = new Vector2(-along.y, along.x);
+                var rear = new Vector2(prop.x + prop.width / 2f, prop.y + prop.height / 2f) - along * ((horizontal ? prop.width : prop.height) / 2f + 0.35f);
+                weatherZone = Zone(rear);
+                foreach (var side in new[] { -0.55f, 0.55f })
+                    for (var n = 0; n < 4; n++) Line(rear + across * side - along * n * 0.43f, rear + across * side - along * (n * 0.43f + 0.30f), 0.09f, C(0x202321, 0.22f));
+            }
+            clipWeather = false;
         }
         private void Blood(Vector2 point, uint seed, float size)
         {
-            for (var n = 0; n < 6; n++) Disc(point + new Vector2(Mathf.Sin(n * 7 + seed % 13), Mathf.Cos(n * 3 + seed % 7)) * size * 0.6f, size * (0.13f + n % 3 * 0.11f), C(0x582B28, 0.65f));
+            var previous = clipWeather; var zone = weatherZone; clipWeather = true; weatherZone = Zone(point);
+            var along = seed % 2 == 0 ? Vector2.up : Vector2.right; var across = new Vector2(-along.y, along.x);
+            for (var n = 0; n < 4; n++) Patch(point + along * n * size * 0.38f + across * (n % 2 == 0 ? 0.08f : -0.12f), along * size * (0.5f + n * 0.07f), across * size * 0.20f, seed + (uint)n, C(0x653F35, 0.38f));
+            clipWeather = previous; weatherZone = zone;
+        }
+        private int Zone(Vector2 point)
+        {
+            var x = Mathf.FloorToInt(point.x); var y = Mathf.FloorToInt(point.y);
+            if (map.theme == MapTheme.City) return MapPlacementRules.CitySurface(map, x, y);
+            foreach (var room in map.rooms) if (room.Contains(x, y)) return room.role + 2; return 0;
+        }
+        private bool NearEdge(int x, int y)
+        { var zone = Zone(new Vector2(x, y)); foreach (var offset in new[] { Vector2Int.up, Vector2Int.right, Vector2Int.down, Vector2Int.left }) if (!map.Open(x + offset.x, y + offset.y) || Zone(new Vector2(x + offset.x, y + offset.y)) != zone) return true; return x < 5 || y < 5 || x > map.width - 6 || y > map.height - 6; }
+        private void Patch(Vector2 point, Vector2 length, Vector2 width, uint seed, Color color)
+        {
+            // Unequal, elongated chipped edges; no circular pool or repeated disc cluster.
+            var outline = new[] { new Vector2(-0.54f, -0.25f), new Vector2(-0.28f, -0.47f), new Vector2(0.40f, -0.35f), new Vector2(0.58f, 0.11f), new Vector2(0.21f, 0.38f), new Vector2(-0.43f, 0.29f) };
+            for (var i = 0; i < outline.Length; i++)
+            {
+                var a = outline[i]; var b = outline[(i + 1) % outline.Length];
+                var jitter = 0.82f + ((seed >> (i * 3)) % 7) * 0.04f;
+                Quad(point, point + length * a.x * jitter + width * a.y, point + length * b.x + width * b.y * jitter, point, color);
+            }
+        }
+        private static bool NearRoadJunction(float value, float[] centres, float reach)
+        { foreach (var centre in centres) if (Mathf.Abs(value - centre) <= reach) return true; return false; }
+        private void Crossing(Rect bounds, bool verticalTraffic, Color color)
+        {
+            CrossingBounds.Add(bounds);
+            var span = verticalTraffic ? bounds.width : bounds.height;
+            var count = Mathf.Max(3, Mathf.FloorToInt(span / 0.9f));
+            var spacing = span / count; var stripe = spacing * 0.58f;
+            for (var i = 0; i < count; i++)
+                if (verticalTraffic) Rect(bounds.x + (i + 0.5f) * spacing - stripe / 2, bounds.y, stripe, bounds.height, color);
+                else Rect(bounds.x, bounds.y + (i + 0.5f) * spacing - stripe / 2, bounds.width, stripe, color);
+        }
+        private bool GroundClear(Rect bounds, bool corridorOnly = false)
+        {
+            if (bounds.xMin < 1 || bounds.yMin < 1 || bounds.xMax > map.width - 1 || bounds.yMax > map.height - 1) return false;
+            for (var y = Mathf.FloorToInt(bounds.yMin); y <= Mathf.FloorToInt(bounds.yMax - 0.001f); y++)
+                for (var x = Mathf.FloorToInt(bounds.xMin); x <= Mathf.FloorToInt(bounds.xMax - 0.001f); x++)
+                {
+                    if (!map.Open(x, y)) return false;
+                    if (corridorOnly) foreach (var room in map.rooms) if (room.Contains(x, y)) return false;
+                }
+            foreach (var prop in map.props) if (bounds.Overlaps(new Rect(prop.x - 0.15f, prop.y - 0.15f, prop.width + 0.3f, prop.height + 0.3f))) return false;
+            return true;
+        }
+        private void CorridorStripe(float x, float y, float width, float height, Color color)
+        {
+            var vertical = height > width; var length = vertical ? height : width;
+            for (var along = 0f; along < length; along += 0.5f)
+            {
+                var segment = new Rect(x + (vertical ? 0 : along), y + (vertical ? along : 0), vertical ? width : Mathf.Min(0.5f, length - along), vertical ? Mathf.Min(0.5f, length - along) : height);
+                if (GroundClear(segment, true)) Rect(segment.x, segment.y, segment.width, segment.height, color);
+            }
+        }
+        private void PavementSign(float x, float y, string text)
+        {
+            foreach (var offset in new[] { 0f, 5.2f, -5.2f })
+            {
+                var bounds = new Rect(x + offset - 2.4f, y - 0.32f, 4.8f, 0.64f);
+                if (!GroundClear(bounds)) continue;
+                var pavement = true;
+                for (var py = Mathf.FloorToInt(bounds.yMin); py <= Mathf.FloorToInt(bounds.yMax); py++)
+                    for (var px = Mathf.FloorToInt(bounds.xMin); px <= Mathf.FloorToInt(bounds.xMax); px++) if (MapPlacementRules.CitySurface(map, px, py) != 1) pavement = false;
+                if (!pavement) continue;
+                var clear = true;
+                foreach (var cell in map.shopCells) if (bounds.Overlaps(new Rect(cell.x - 0.5f, cell.y - 0.5f, 2, 2))) clear = false;
+                foreach (var cell in map.playerSpawns) if (bounds.Overlaps(new Rect(cell.x - 0.5f, cell.y - 0.5f, 2, 2))) clear = false;
+                if (!clear) continue;
+                Sign(bounds.center.x, bounds.center.y, bounds.width, bounds.height, text, C(0x214D49), C(0xE2D6AF)); return;
+            }
+        }
+        private void RoomSign(MapRoom room, string text, Color background, Color foreground)
+        {
+            if (map.theme == MapTheme.City && room.role == 2)
+            {
+                var bounds = new Rect(room.x + 0.3f, room.y + room.height - 1.0f, Mathf.Min(8, room.width - 0.6f), 0.64f);
+                if (GroundClear(bounds)) Sign(bounds.center.x, bounds.center.y, bounds.width, bounds.height, text, background, foreground);
+                return;
+            }
+            // Use an actual uninterrupted wall run. Never cover the central doorway.
+            var best = new Rect();
+            foreach (var y in new[] { room.y + room.height, room.y - 1 })
+            {
+                var start = -1;
+                for (var x = room.x - 1; x <= room.x + room.width + 1; x++)
+                {
+                    var solid = x <= room.x + room.width && !map.Open(x, y);
+                    if (solid && start < 0) start = x;
+                    if (solid || start < 0) continue;
+                    if (x - start > best.width) best = new Rect(start, y, x - start, 1);
+                    start = -1;
+                }
+            }
+            if (best.width < 1.5f) return;
+            Sign(best.center.x, best.center.y, Mathf.Min(9, best.width - 0.25f), 0.66f, text, background, foreground);
         }
         private void Sign(float x, float y, float w, float h, string text, Color background, Color foreground)
         {
-            Rect(x - w / 2, y - h / 2, w, h, background); Outline(x - w / 2, y - h / 2, w, h, 0.04f, foreground);
+            SignBounds.Add(new Rect(x - w / 2, y - h / 2, w, h));
+            var panel = new GameObject("Mounted sign panel", typeof(MeshFilter), typeof(MeshRenderer)); panel.transform.SetParent(transform, false);
+            var panelMesh = new Mesh { name = "Sign panel", hideFlags = HideFlags.DontSaveInEditor | HideFlags.DontSaveInBuild };
+            panelMesh.vertices = new[] { new Vector3(x - w / 2, y - h / 2), new Vector3(x + w / 2, y - h / 2), new Vector3(x + w / 2, y + h / 2), new Vector3(x - w / 2, y + h / 2) };
+            panelMesh.triangles = new[] { 0, 2, 1, 0, 3, 2 }; panelMesh.uv = new Vector2[4];
+            var tint = QualitySettings.activeColorSpace == ColorSpace.Linear ? background.linear : background;
+            panelMesh.colors = new[] { tint, tint, tint, tint }; panelMesh.RecalculateBounds();
+            panel.GetComponent<MeshFilter>().sharedMesh = panelMesh; var panelRenderer = panel.GetComponent<MeshRenderer>(); panelRenderer.sortingOrder = 2;
+            signMeshes.Add(panelMesh); signPanels.Add(panelRenderer);
             var obj = new GameObject(text, typeof(TextMesh)); obj.transform.SetParent(transform, false); obj.transform.localPosition = new Vector3(x, y, 0);
             var label = obj.GetComponent<TextMesh>(); label.text = text; label.font = font; label.fontSize = 64; label.characterSize = 0.1f;
             label.anchor = TextAnchor.MiddleCenter; label.alignment = TextAlignment.Center; label.color = foreground;
-            var renderer = obj.GetComponent<MeshRenderer>(); renderer.sharedMaterial = font.material; renderer.sortingOrder = -4;
+            var renderer = obj.GetComponent<MeshRenderer>(); renderer.sharedMaterial = font.material; renderer.sortingOrder = 3;
             var bounds = renderer.bounds.size; if (bounds.x > 0 && bounds.y > 0) obj.transform.localScale = Vector3.one * Mathf.Min(w * 0.9f / bounds.x, h * 0.68f / bounds.y);
         }
         private void Lamp(Vector2 point, Color color, float size)
@@ -174,7 +336,7 @@ namespace ZombieSurvival.Presentation
             var reduced = UI.SettingsUI.Data?.reducedEffects == true;
             for (var i = 0; i < lamps.Count; i++) { var color = lamps[i].color; color.a = reduced ? 0.5f : 0.42f + Mathf.Sin(Time.time * 2.4f + i * 3) * 0.13f; lamps[i].color = color; }
         }
-        private void OnDestroy() { if (mesh != null) Destroy(mesh); if (paint != null) Destroy(paint); }
+        private void OnDestroy() { if (mesh != null) Destroy(mesh); foreach (var sign in signMeshes) if (sign != null) Destroy(sign); if (paint != null) Destroy(paint); }
         private void Rect(float x, float y, float w, float h, Color color)
         { Quad(new Vector2(x, y), new Vector2(x + w, y), new Vector2(x + w, y + h), new Vector2(x, y + h), color); }
         private void Outline(float x, float y, float w, float h, float thickness, Color color)
@@ -182,9 +344,15 @@ namespace ZombieSurvival.Presentation
         private void Line(Vector2 a, Vector2 b, float width, Color color)
         { var normal = new Vector2(-(b - a).y, (b - a).x).normalized * width / 2; Quad(a - normal, b - normal, b + normal, a + normal, color); }
         private void Quad(Vector2 a, Vector2 b, Vector2 c, Vector2 d, Color color)
-        { var i = vertices.Count; vertices.Add(a); vertices.Add(b); vertices.Add(c); vertices.Add(d); var paintColor = QualitySettings.activeColorSpace == ColorSpace.Linear ? color.linear : color; for (var n = 0; n < 4; n++) colors.Add(paintColor); triangles.AddRange(new[] { i, i + 2, i + 1, i, i + 3, i + 2 }); MarkCount++; }
-        private void Disc(Vector2 point, float radius, Color color)
-        { for (var i = 0; i < 12; i++) { var a = i * Mathf.PI / 6; var b = (i + 1) * Mathf.PI / 6; Quad(point, point + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * radius, point + new Vector2(Mathf.Cos(b), Mathf.Sin(b)) * radius, point, color); } }
+        {
+            if (clipWeather)
+            {
+                var minX = Mathf.FloorToInt(Mathf.Min(a.x, b.x, c.x, d.x)); var maxX = Mathf.FloorToInt(Mathf.Max(a.x, b.x, c.x, d.x));
+                var minY = Mathf.FloorToInt(Mathf.Min(a.y, b.y, c.y, d.y)); var maxY = Mathf.FloorToInt(Mathf.Max(a.y, b.y, c.y, d.y));
+                for (var y = minY; y <= maxY; y++) for (var x = minX; x <= maxX; x++) if (!map.Open(x, y) || Zone(new Vector2(x, y)) != weatherZone) return;
+            }
+            var i = vertices.Count; vertices.Add(a); vertices.Add(b); vertices.Add(c); vertices.Add(d); var paintColor = QualitySettings.activeColorSpace == ColorSpace.Linear ? color.linear : color; for (var n = 0; n < 4; n++) colors.Add(paintColor); triangles.AddRange(new[] { i, i + 2, i + 1, i, i + 3, i + 2 }); MarkCount++;
+        }
         private void Ring(Vector2 point, float radius, float width, Color color)
         { for (var i = 0; i < 48; i++) { var a = i * Mathf.PI / 24; var b = (i + 1) * Mathf.PI / 24; Line(point + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * radius, point + new Vector2(Mathf.Cos(b), Mathf.Sin(b)) * radius, width, color); } }
         private void Cross(Vector2 point, float size, Color color)

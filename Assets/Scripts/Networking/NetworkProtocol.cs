@@ -9,7 +9,7 @@ namespace ZombieSurvival.Networking
         public bool sprint, dodge, fire, reload, melee;
         public int slot = -1;
     }
-    [Serializable] public sealed class MapHandshake { public int protocol = 8, seed, width, height; public ZombieSurvival.Maps.MapTheme theme; public string checksum, session; }
+    [Serializable] public sealed class MapHandshake { public int protocol = 9, seed, width, height; public ZombieSurvival.Maps.MapTheme theme; public string checksum, session; }
     [Serializable] public sealed class MapChunk { public int index, total; public string session, data; }
     [Serializable] public sealed class PlayerSnapshot
     {
