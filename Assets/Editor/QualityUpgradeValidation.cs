@@ -39,6 +39,7 @@ namespace ZombieSurvival.Editor
                 if (!File.Exists(Request) || EditorApplication.isCompiling || EditorApplication.isUpdating || EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.timeSinceStartup < ready) return;
                 var command = File.ReadAllText(Request).Trim(); File.Delete(Request);
                 if (command == "rules") Validate();
+                else if (command == "training") TrainingValidation.Validate();
                 else if (command == "themes") ThemeIdentityValidation.Validate();
                 else if (command == "theme-network") ThemeIdentityValidation.ValidateNetworkAllThemes();
                 else if (command == "network") ValidateNetwork();

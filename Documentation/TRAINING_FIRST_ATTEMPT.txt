@@ -1,0 +1,5 @@
+2026-12-17T14:37:54.0622578+01:00
+TRAINING FAILED: System.InvalidOperationException: Editor stopped advancing frames
+  at ZombieSurvival.Editor.TrainingValidation.Wait (System.Single seconds) [0x0004c] in C:\ZombieSurvival2D\ZombieSurvival2D\Assets\Editor\TrainingValidation.cs:44 
+  at ZombieSurvival.Editor.TrainingValidation.Load (System.String scene) [0x000ad] in C:\ZombieSurvival2D\ZombieSurvival2D\Assets\Editor\TrainingValidation.cs:49 
+  at ZombieSurvival.Editor.TrainingValidation.Run () [0x0015d] in C:\ZombieSurvival2D\ZombieSurvival2D\Assets\Editor\TrainingValidation.cs:67 

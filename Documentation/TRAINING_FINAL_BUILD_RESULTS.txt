@@ -1,0 +1,6 @@
+2026-12-17T14:48:57.1467836+01:00
+WINDOWS BUILD PASSED
+Package: Builds/ZombieSurvival2D-Entrenamiento-LAN.zip
+Bytes: 90568805
+Runtime SHA256: 6CCE677E1CFD75C7E2F2F085596E575DC7D59DA03B99C337156E7534276C6238
+Package verification PASSED: EXE, UnityPlayer, Data DLL and instructions present; packaged DLL matches final standalone build.

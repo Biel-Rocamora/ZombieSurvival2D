@@ -28,6 +28,9 @@ namespace ZombieSurvival.Player
         public IReadOnlyList<Camera> Cameras => cameras;
         public MapDescription Map { get; private set; }
         public bool Running => players.Count > 0;
+        public bool IsTraining { get; private set; }
+        public TrainingSandbox Training => GetComponent<TrainingSandbox>();
+        public ZombieSpawner Spawner => spawner;
         public string Message => message;
         public ZombieSurvival.Gameplay.PlayerResult[] Standings() => match.Standings();
         public bool Replay() => StartLocal(players.Count, activeDevices);
@@ -62,12 +65,21 @@ namespace ZombieSurvival.Player
             };
         }
         public bool StartLocal(int count, Gamepad[] devices = null, bool zombies = true)
+            => StartSession(count, devices, zombies, false);
+        public bool StartTraining(MapTheme theme)
+        {
+            SelectedTheme = theme;
+            return StartSession(1, null, false, true);
+        }
+        private bool StartSession(int count, Gamepad[] devices, bool zombies, bool training)
         {
             devices = devices ?? Gamepad.all.ToArray();
             var required = count - (UseKeyboardForFirst ? 1 : 0);
-            if (count < 2 || count > 4 || devices.Length < required || devices.Take(required).Any(d => d == null || !d.added) || devices.Take(required).Distinct().Count() != required)
+            if (count < (training ? 1 : 2) || count > 4 || devices.Length < required || devices.Take(required).Any(d => d == null || !d.added) || devices.Take(required).Distinct().Count() != required)
             { message = "Se necesitan " + required + " mandos diferentes conectados."; return false; }
-            StopLocal(); Map = MapLayoutGenerator.Generate(MapSeedManager.NewSeed(), settings.width, settings.height, SelectedTheme); tilemaps.Build(Map);
+            StopLocal(); IsTraining = training;
+            if (training) SelectedMode = ZombieSurvival.Gameplay.MatchMode.Survival;
+            Map = MapLayoutGenerator.Generate(MapSeedManager.NewSeed(), settings.width, settings.height, SelectedTheme); tilemaps.Build(Map);
             activeDevices = devices;
             ShopMarkers.Build(transform, Map, shopCatalog);
             var grid = new NavigationGrid(Map.width, Map.height, new Vector2(-Map.width / 2f, -Map.height / 2f));
@@ -83,8 +95,9 @@ namespace ZombieSurvival.Player
                 actor.GetComponent<PlayerInputReader>().enabled = false; actor.GetComponent<PlayerCombat>().enabled = false;
                 actor.GetComponent<Rigidbody2D>().position = new SpawnPointManager(Map).PlayerPosition(i);
                 actor.GetComponent<WeaponController>().BindWorld(projectiles);
-                var info = actor.AddComponent<LocalPlayerView>(); info.Configure(i + 1); players.Add(info);
-                match.Register((ulong)i, i + 1, info.DisplayName, actor.GetComponent<PlayerRewards>());
+                var info = actor.AddComponent<LocalPlayerView>(); info.Configure(i + 1, training); players.Add(info);
+                if (!training) match.Register((ulong)i, i + 1, info.DisplayName, actor.GetComponent<PlayerRewards>());
+                else actor.GetComponent<PlayerRewards>().ResetRound();
                 var obj = new GameObject("Player Camera " + (i + 1), typeof(Camera), typeof(PlayerCameraController), typeof(PlayerDirectionIndicator));
                 var camera = obj.GetComponent<Camera>(); camera.rect = layout[i]; camera.orthographic = true; camera.orthographicSize = 7;
                 camera.clearFlags = CameraClearFlags.SolidColor; camera.backgroundColor = menuCamera.backgroundColor;
@@ -100,7 +113,7 @@ namespace ZombieSurvival.Player
                     (product, replace) => store.Feedback = shop.Buy(actor, new ZombieSurvival.Gameplay.PurchaseRequest { sequence = ++purchaseSequence, round = 1, product = product, replace = replace },
                         1, Running && Result == null, true, new SpawnPointManager(Map).ShopPositions()).message,
                     keyboard ? null : devices[i - (UseKeyboardForFirst ? 1 : 0)], keyboard);
-                actor.AddComponent<PlayerRespawn>().Configure(() => match.Phase == ZombieSurvival.Gameplay.MatchPhase.Playing,
+                actor.AddComponent<PlayerRespawn>().Configure(() => Running && (IsTraining || match.Phase == ZombieSurvival.Gameplay.MatchPhase.Playing),
                     () => Array.ConvertAll(Map.playerSpawns, cell => Map.World(cell)), () =>
                     {
                         actor.GetComponent<PlayerInputReader>().enabled = false; actor.GetComponent<PlayerCombat>().enabled = false;
@@ -108,15 +121,17 @@ namespace ZombieSurvival.Player
                         camera.GetComponent<PlayerCameraController>().SnapToTarget();
                     });
             }
-            spawner.Configure(zombiePrefabs, navigation, new SpawnPointManager(Map).ZombiePositions(), false); spawner.SetAuthority(zombies);
+            spawner.Configure(zombiePrefabs, navigation, new SpawnPointManager(Map).ZombiePositions(), false); spawner.SetAuthority(zombies || training);
             var supplies = tilemaps.GetComponent<ZombieSurvival.Gameplay.AmmoSupplyWorld>() ?? tilemaps.gameObject.AddComponent<ZombieSurvival.Gameplay.AmmoSupplyWorld>();
             supplies.Configure(Map, true, () => Running && Result == null, () => players.ConvertAll(p => p.gameObject));
-            match.SetMode(SelectedMode); match.Begin();
+            match.SetMode(SelectedMode); if (!training) match.Begin();
             if (zombies) waves.Begin();
+            if (training) (Training ?? gameObject.AddComponent<TrainingSandbox>()).Configure(this);
             return true;
         }
         public void StopLocal()
         {
+            Training?.ClosePanel(); IsTraining = false;
             match?.Clear();
             waves?.Reset();
             shop?.Reset();
@@ -126,7 +141,23 @@ namespace ZombieSurvival.Player
             foreach (var camera in cameras) if (camera != null) { camera.gameObject.SetActive(false); Destroy(camera.gameObject); }
             cameras.Clear(); menuCamera.enabled = true; menuCamera.GetComponent<AudioListener>().enabled = true;
         }
-        public void SimulateWaves(float seconds) { if (Running && match.Phase == ZombieSurvival.Gameplay.MatchPhase.Playing) waves.Tick(seconds); }
+        public void SetTrainingWaves(bool enabled) { if (!IsTraining) return; if (enabled) waves.Begin(); else waves.Reset(); }
+        public void ClearTrainingZombies() { if (!IsTraining) return; waves.Reset(); spawner.Clear(); }
+        public int SpawnTrainingZombies(int type, int count)
+        {
+            if (!IsTraining || !Running) return 0;
+            Physics2D.SyncTransforms();
+            var origin = players[0].GetComponent<Rigidbody2D>().position; var created = 0;
+            // Nearby rings keep test targets visible while preserving walls and safe distance.
+            for (var radius = 5; radius <= 11 && created < Mathf.Clamp(count, 1, 25); radius += 2)
+                for (var step = 0; step < 32 && created < Mathf.Clamp(count, 1, 25); step++)
+                {
+                    var angle = step * Mathf.PI / 16; var point = origin + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * radius;
+                    if (spawner.TrySpawn(type, point) != null) { created++; Physics2D.SyncTransforms(); }
+                }
+            return created;
+        }
+        public void SimulateWaves(float seconds) { if (Running && (IsTraining || match.Phase == ZombieSurvival.Gameplay.MatchPhase.Playing)) waves.Tick(seconds); }
         private void Update() => SimulateWaves(Time.deltaTime);
         private void OnGUI()
         {

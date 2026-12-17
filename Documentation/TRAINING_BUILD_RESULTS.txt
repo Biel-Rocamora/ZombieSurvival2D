@@ -1,0 +1,3 @@
+2026-12-17T14:41:57.9978559+01:00
+WINDOWS BUILD PASSED
+Native interactive smoke after first build: entered Training through menu; loaded City/Hospital/Military; opened every panel tab; generated five normal zombies; equipped AK-47; paused and returned to main menu, then exited. No runtime exceptions found in saved TRAINING_STANDALONE_PLAYER.log. Unity/D3D12 reports resource-release warnings at shutdown; this test does not certify performance or a leak-free engine shutdown.

@@ -19,6 +19,7 @@ namespace ZombieSurvival.Player
         public bool Locked { get; set; }
         public event Action KillRecorded;
         public bool TrySpend(int amount) { if (Locked || amount < 0 || Coins < amount) return false; Coins -= amount; return true; }
+        public void GrantCoins(int amount) { if (!Locked && amount > 0) Coins = (int)Math.Min(int.MaxValue, (long)Coins + amount); }
         public void RecordKill(int reward) { if (Locked) return; Kills++; Coins += Mathf.Max(0, reward); KillRecorded?.Invoke(); }
         public void RecordPlayerKill(int reward) { if (Locked) return; PlayerKills++; Coins += Mathf.Max(0, reward); KillRecorded?.Invoke(); }
         public void RecordDamage(int amount, bool projectile) { if (Locked) return; DamageDealt += Mathf.Max(0, amount); if (projectile && amount > 0) Hits++; }

@@ -1,0 +1,7 @@
+2026-12-17T14:38:21.2447940+01:00
+PASS: main menu training entry, setup, one player, fullscreen camera, empty sandbox; competitive one-player guard preserved
+PASS: City: all six zombie types, safe spawning/cap/clear, waves, all catalog weapons firing/reloading, supplies, shop, upgrades, god mode, pause and 40 kills without ending
+PASS: Hospital: all six zombie types, safe spawning/cap/clear, waves, all catalog weapons firing/reloading, supplies, shop, upgrades, god mode, pause and 40 kills without ending
+PASS: Military: all six zombie types, safe spawning/cap/clear, waves, all catalog weapons firing/reloading, supplies, shop, upgrades, god mode, pause and 40 kills without ending
+PASS: real five-second respawn, reset cleanup, gamepad solo, return to menu, no history entries, normal two-player victory at 30
+TRAINING PASSED

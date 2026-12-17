@@ -1,5 +1,9 @@
 # Zombie Survival 2D Multiplayer
 
+## Entrenamiento para un jugador
+
+El menu principal incluye **ENTRENAMIENTO · 1 JUGADOR**. Elige Ciudad, Hospital o Base militar y entra sin conexion ni segundo jugador. **F1 / Select** abre un panel pausado para cambiar mapa, generar los seis tipos de zombi, activar oleadas, equipar armas, probar municion, salud, reaparicion, tienda y mejoras. Incluye invulnerabilidad y reserva infinita opcionales. No hay limite de bajas ni resultados guardados. Consulta [TRAINING.md](Documentation/TRAINING.md).
+
 ## Mapas postapocalipticos con identidad propia
 
 La version actual usa calles y nueve manzanas para **Ciudad**, doce alas clinicas para **Hospital** y un patio de operaciones con seis edificios para **Base militar**. Se integran dieciocho objetos ilustrados: ruinas y vehiculos, equipos medicos, tanques y material militar, junto con marcas de suelo, vegetacion y deterioro.

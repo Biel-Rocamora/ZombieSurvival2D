@@ -1,0 +1,6 @@
+2026-12-17T14:47:05.1594803+01:00
+TRAINING FAILED: System.ArgumentException: Cannot change state of bitfield control 'Key:/Keyboard1/f1' using this method
+Parameter name: control
+  at UnityEngine.InputSystem.LowLevel.InputState.Change[TState] (UnityEngine.InputSystem.InputControl control, TState& state, UnityEngine.InputSystem.LowLevel.InputUpdateType updateType, UnityEngine.InputSystem.LowLevel.InputEventPtr eventPtr) [0x000cb] in .\Library\PackageCache\com.unity.inputsystem@c9ac0c56aede\InputSystem\Runtime\State\InputState.cs:132 
+  at UnityEngine.InputSystem.LowLevel.InputState.Change[TState] (UnityEngine.InputSystem.InputControl control, TState state, UnityEngine.InputSystem.LowLevel.InputUpdateType updateType, UnityEngine.InputSystem.LowLevel.InputEventPtr eventPtr) [0x00000] in .\Library\PackageCache\com.unity.inputsystem@c9ac0c56aede\InputSystem\Runtime\State\InputState.cs:97 
+  at ZombieSurvival.Editor.TrainingValidation.Run () [0x0046d] in C:\ZombieSurvival2D\ZombieSurvival2D\Assets\Editor\TrainingValidation.cs:75 
