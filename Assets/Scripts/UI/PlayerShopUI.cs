@@ -20,11 +20,15 @@ namespace ZombieSurvival.UI
         private int selected;
         private Vector2 scroll;
         private float guidanceUntil;
+        private Weapons.WeaponInventory inventory;
+        private int lastReserve = -1;
+        private string lastWeapon, ammoFeedback;
+        private float ammoFeedbackUntil;
         public bool IsOpen { get; private set; }
         public string Feedback { get; set; } = "";
         public void Configure(Camera camera, ShopCatalog data, Func<bool> running, Func<bool> living, Func<Vector2[]> positions,
             Func<int> wallet, Func<UpgradeLevels> upgrades, Action<string, bool> buy, Gamepad device = null, bool keys = true)
-        { view = camera; catalog = data; playing = running; alive = living; shops = positions; coins = wallet; levels = upgrades; purchase = buy; pad = device; keyboard = keys; }
+        { view = camera; catalog = data; playing = running; alive = living; shops = positions; coins = wallet; levels = upgrades; purchase = buy; pad = device; keyboard = keys; inventory = GetComponent<Weapons.WeaponInventory>(); lastReserve = -1; }
         public bool TryOpen()
         {
             if (catalog == null || !playing() || !alive() || !ShopService.Near(gameObject, shops())) return false;
@@ -40,6 +44,13 @@ namespace ZombieSurvival.UI
         {
             if (view == null || playing == null) return;
             if (!playing() || !alive()) { Close(); return; }
+            var ammunition = inventory?.Current;
+            if (ammunition != null)
+            {
+                if (lastReserve >= 0 && lastWeapon == ammunition.Data.name && ammunition.Reserve > lastReserve)
+                { ammoFeedback = "+" + (ammunition.Reserve - lastReserve) + " BALAS DE RESERVA | " + (keyboard ? SettingsUI.Data?.reloadKey ?? "R" : SettingsUI.PadLabel(SettingsUI.Data?.padReload ?? "buttonWest")) + ": RECARGAR"; ammoFeedbackUntil = Time.unscaledTime + 4; }
+                lastWeapon = ammunition.Data.name; lastReserve = ammunition.Reserve;
+            }
             if (!ShopService.Near(gameObject, shops())) Close();
             if (MainMenuUI.InputBlocked) return;
             if (requireFocus && !Application.isFocused) return;
@@ -79,6 +90,9 @@ namespace ZombieSurvival.UI
                 if (guidanceUntil > Time.unscaledTime) GUI.Box(new Rect(area.x + 8, area.yMax - 138, Mathf.Min(440, area.width - 16), 28), Feedback);
                 var supplies = ZombieSurvival.Gameplay.AmmoSupplyWorld.For(gameObject.scene);
                 if (supplies != null) GUI.Label(new Rect(area.x + 8, area.yMax - 75, area.width - 16, 24), "MUNICION GRATIS: " + Mathf.CeilToInt(supplies.Nearest(transform.position)) + " m", NeonUI.Small);
+                if (ammoFeedbackUntil > Time.unscaledTime) GUI.Box(new Rect(area.x + 8, area.yMax - 170, Mathf.Min(460, area.width - 16), 28), ammoFeedback);
+                else if (inventory?.Current != null && !inventory.Current.Data.IsMelee && inventory.Current.Magazine + inventory.Current.Reserve == 0)
+                    GUI.Box(new Rect(area.x + 8, area.yMax - 170, Mathf.Min(460, area.width - 16), 28), "SIN MUNICION: busca una caja turquesa");
                 return;
             }
             GUI.depth = -10;

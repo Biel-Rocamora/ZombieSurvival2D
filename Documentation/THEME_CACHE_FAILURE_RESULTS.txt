@@ -1,0 +1,11 @@
+2026-12-16T21:59:16.8987767+01:00
+PASS: four-player PvP starts with zombie waves; authoritative ammo stations refill and enforce cooldown
+PASS: shop rejects out-of-range opening; E opens at marker; buys medkit; invalid purchase preserves wallet; waves continue
+PASS: real projectile hits opponent; self damage, protection and duplicate fatal hits handled
+PASS: zombies give no PvP score; 10-player-kill victory freezes result; Survival resets and keeps 30-zombie goal without friendly fire
+QUALITY RULES FAILED: UnityEngine.MissingReferenceException: The object of type 'UnityEngine.Sprite' has been destroyed but you are still trying to access it.
+Your script should either check if it is null or you should not destroy the object.
+  at UnityEngine.Object+MarshalledUnityObject.TryThrowEditorNullExceptionObject (UnityEngine.Object unityObj, System.String parameterName) [0x0006e] in C:\build\output\unity\unity\Runtime\Export\Scripting\UnityEngineObject.bindings.cs:1195 
+  at UnityEngine.Bindings.ThrowHelper.ThrowNullReferenceException (System.Object obj) [0x00010] in C:\build\output\unity\unity\Runtime\Export\Scripting\BindingsHelpers.cs:21 
+  at UnityEngine.Sprite.GetPhysicsOutlineCount () [0x00006] in <c0fd8ae8787643afae5d87e919fa7291>:0 
+  at ZombieSurvival.Editor.QualityUpgradeValidation.Run () [0x00aa1] in C:\ZombieSurvival2D\ZombieSurvival2D\Assets\Editor\QualityUpgradeValidation.cs:145 

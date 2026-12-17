@@ -1,0 +1,10 @@
+2026-12-16T21:53:55.5398035+01:00
+PASS: four-player PvP starts with zombie waves; authoritative ammo stations refill and enforce cooldown
+PASS: shop rejects out-of-range opening; E opens at marker; buys medkit; invalid purchase preserves wallet; waves continue
+PASS: real projectile hits opponent; self damage, protection and duplicate fatal hits handled
+PASS: zombies give no PvP score; 10-player-kill victory freezes result; Survival resets and keeps 30-zombie goal without friendly fire
+Render diagnostic: Walls, bounds=Center: (0.00, 0.00, 0.50), Extents: (40.00, 40.00, 0.50), enabled=True, color=RGBA(1.000, 1.000, 1.000, 1.000), tiles=16
+Render diagnostic: Floors, bounds=Center: (0.00, 0.00, 0.50), Extents: (40.00, 40.00, 0.50), enabled=True, color=RGBA(1.000, 1.000, 1.000, 1.000), tiles=5
+QUALITY RULES FAILED: System.InvalidOperationException: Rendered terrain missing: Documentation/QualityPreviews/City.png
+  at ZombieSurvival.Editor.QualityUpgradeValidation.SaveCamera (UnityEngine.Camera camera, System.String path) [0x0009d] in C:\ZombieSurvival2D\ZombieSurvival2D\Assets\Editor\QualityUpgradeValidation.cs:184 
+  at ZombieSurvival.Editor.QualityUpgradeValidation.Run () [0x00ddc] in C:\ZombieSurvival2D\ZombieSurvival2D\Assets\Editor\QualityUpgradeValidation.cs:154 

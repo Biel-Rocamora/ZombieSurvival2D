@@ -1,0 +1,42 @@
+2026-12-17T14:16:51.9225099+01:00
+THEME NETWORK FAILED: System.InvalidOperationException: City network failed: 2026-12-17T14:16:51.9273530+01:00
+host: {
+    "success": false,
+    "detail": "Authoritative supply refill failed",
+    "role": "host",
+    "checksum": "1643e9910546e213ec3f7b7f0216254db09687f396dd5400089c6a371e5c3848",
+    "result": {
+        "id": "",
+        "round": 0,
+        "goal": 30,
+        "mode": 0,
+        "winnerId": 0,
+        "winnerName": "",
+        "mapChecksum": "",
+        "theme": 0,
+        "elapsed": 0.0,
+        "standings": []
+    }
+}
+QUALITY NETWORK FAILED: System.InvalidOperationException: host failed: {
+    "success": false,
+    "detail": "Authoritative supply refill failed",
+    "role": "host",
+    "checksum": "1643e9910546e213ec3f7b7f0216254db09687f396dd5400089c6a371e5c3848",
+    "result": {
+        "id": "",
+        "round": 0,
+        "goal": 30,
+        "mode": 0,
+        "winnerId": 0,
+        "winnerName": "",
+        "mapChecksum": "",
+        "theme": 0,
+        "elapsed": 0.0,
+        "standings": []
+    }
+}
+  at ZombieSurvival.Editor.QualityUpgradeValidation.ValidateNetwork () [0x00397] in C:\ZombieSurvival2D\ZombieSurvival2D\Assets\Editor\QualityUpgradeValidation.cs:188 
+Evidence: C:\ZombieSurvival2D\ZombieSurvival2D\Temp\PvpNetwork-4359473cf7cc439494915f5013ab00c9
+
+  at ZombieSurvival.Editor.ThemeIdentityValidation.ValidateNetworkAllThemes () [0x001e8] in C:\ZombieSurvival2D\ZombieSurvival2D\Assets\Editor\ThemeIdentityValidation.cs:146 

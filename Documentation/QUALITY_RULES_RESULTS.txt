@@ -1,13 +1,7 @@
-2026-12-16T21:07:09.5596764+01:00
+2026-12-17T14:14:11.6824697+01:00
 PASS: four-player PvP starts with zombie waves; authoritative ammo stations refill and enforce cooldown
 PASS: shop rejects out-of-range opening; E opens at marker; buys medkit; invalid purchase preserves wallet; waves continue
 PASS: real projectile hits opponent; self damage, protection and duplicate fatal hits handled
 PASS: zombies give no PvP score; 10-player-kill victory freezes result; Survival resets and keeps 30-zombie goal without friendly fire
-Render diagnostic: Floors, bounds=Center: (0.00, 0.00, 0.50), Extents: (40.00, 40.00, 0.50), enabled=True, color=RGBA(1.000, 1.000, 1.000, 1.000), tiles=4
-Render diagnostic: Walls, bounds=Center: (0.00, 0.00, 0.50), Extents: (40.00, 40.00, 0.50), enabled=True, color=RGBA(1.000, 1.000, 1.000, 1.000), tiles=13
-Render diagnostic: Floors, bounds=Center: (0.00, 0.00, 0.50), Extents: (40.00, 40.00, 0.50), enabled=True, color=RGBA(1.000, 1.000, 1.000, 1.000), tiles=4
-Render diagnostic: Walls, bounds=Center: (0.00, 0.00, 0.50), Extents: (40.00, 40.00, 0.50), enabled=True, color=RGBA(1.000, 1.000, 1.000, 1.000), tiles=16
-Render diagnostic: Floors, bounds=Center: (0.00, 0.00, 0.50), Extents: (40.00, 40.00, 0.50), enabled=True, color=RGBA(1.000, 1.000, 1.000, 1.000), tiles=4
-Render diagnostic: Walls, bounds=Center: (0.00, 0.00, 0.50), Extents: (40.00, 40.00, 0.50), enabled=True, color=RGBA(1.000, 1.000, 1.000, 1.000), tiles=13
-PASS: three illustrated themes rendered to PNG; wall-edge masks preserve colliders; smooth character frames available
+PASS: three theme atlases, grid collision hulls and movement frames survive resource cleanup; live scene rendering is covered by Themed Worlds and Ammo
 QUALITY RULES PASSED

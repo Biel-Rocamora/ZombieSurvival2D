@@ -24,7 +24,8 @@ namespace ZombieSurvival.Weapons
             audioSource.spatialBlend = 0;
             audioSource.volume = 0.3f;
             if (weaponVisual != null) restPosition = weaponVisual.localPosition;
-            if (flash != null) flash.enabled = false;
+            if (weaponVisual != null && weaponVisual.TryGetComponent<SpriteRenderer>(out var gun)) gun.sortingOrder = 6;
+            if (flash != null) { flash.enabled = false; flash.sortingOrder = 7; }
         }
         public void Shot(WeaponData data)
         {

@@ -294,3 +294,19 @@ Build Windows final de Fase 15 superado despues de los ajustes de interfaz; Main
 La prueba de red usa dano fatal preparado por el host para acelerar el final; la primera reaparicion espera los cinco segundos reales. No sustituye una partida manual entre equipos fisicos ni una medicion de rendimiento del ejecutable. El usuario ya confirmo la LAN de la version anterior; esta actualizacion necesita repetirse en sus equipos.
 La primera prueba standalone completo las reglas de red pero mostro avisos de contornos de sprites. Se conservan QUALITY_NETWORK_FIRST_ATTEMPT.txt y la evidencia temporal de ese intento. La repeticion final verifica tambien los logs y el resultado completo de todos los participantes tras corregir lectura de atlas/contorno.
 La API de contornos fue actualizada por Unity a OverridePhysicsOutline durante el build final; se conserva el comportamiento rectangular probado. La Fase 16 completa y Relay por codigo siguen pendientes.
+
+## 2026-12-17: mapas postapocalipticos y municion LAN
+
+| Comprobacion | Resultado | Evidencia |
+|---|---|---|
+| Generador real en harness .NET: tres temas, cuatro tamanos, 102 semillas | 1224 mapas conectados y deterministas | THEME_MAP_LOGIC_RESULTS.txt |
+| Motor Unity: distribuciones propias, puntos seguros, JSON y 18 objetos ilustrados | 300 mapas superados | THEME_IDENTITY_RESULTS.txt |
+| Colisiones reales, reserva, recarga y cooldown en cada tema | Superado | THEME_IDENTITY_RESULTS.txt |
+| Victoria, descarga forzada de recursos y revancha visible en los tres temas | Superado; nueve capturas revisadas | ThemeIdentityPreviews/, THEME_IDENTITY_RESULTS.txt |
+| Regresion de tienda, PvP y Supervivencia, atlas y sprites descargables | Superado | THEME_GAMEPLAY_REGRESSION_RESULTS.txt |
+| Compilacion Windows actualizada | Superado | THEME_BUILD_RESULTS.txt |
+
+La prueba standalone descubrio que la primera ronda LAN dejaba las cajas de municion sin autoridad: el mapa se crea antes de StartHost. Se corrige explicitamente la autoridad de PrepareHost y se exige reserva exacta en cada cliente. La regresion local anterior no cubria este orden de arranque. Los intentos fallidos y el arreglo del lector de logs compartidos se conservan en THEME_NETWORK_FIRST_* y THEME_NETWORK_LOG_READER_ATTEMPT.txt.
+
+Red final: THEME NETWORK PASSED. Ciudad, hospital y militar completan cuatro procesos UDP/loopback cada uno (12 informes correctos): reserva de suministro replicada, tres compras remotas, zombis vivos, primera reaparicion real de cinco segundos, diez bajas PvP y resultado identico. Los doce logs no contienen MissingReferenceException, NullReferenceException, InvalidOperationException ni errores de contorno comprobados. Evidencia: THEME_NETWORK_RESULTS.txt, THEME_NETWORK_{CITY,HOSPITAL,MILITARY}_RESULTS.txt y ThemeNetworkEvidence/.
+El ZIP ZombieSurvival2D-Postapocaliptico-LAN.zip contiene la DLL probada, verificada por SHA256. Usar la carpeta completa en todos los equipos (protocolo 8). Esta prueba loopback no sustituye la repeticion manual entre ordenadores ni mide FPS durante combate completo.

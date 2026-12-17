@@ -1,5 +1,13 @@
 # Zombie Survival 2D Multiplayer
 
+## Mapas postapocalipticos con identidad propia
+
+La version actual usa calles y nueve manzanas para **Ciudad**, doce alas clinicas para **Hospital** y un patio de operaciones con seis edificios para **Base militar**. Se integran dieciocho objetos ilustrados: ruinas y vehiculos, equipos medicos, tanques y material militar, junto con marcas de suelo, vegetacion y deterioro.
+
+Consulta [POSTAPOCALYPTIC_MAPS.md](Documentation/POSTAPOCALYPTIC_MAPS.md) y las capturas en `Documentation/ThemeIdentityPreviews/`. **Protocolo actual: 8; formato de mapa: 3.** Los apartados posteriores de fases y protocolo 7 son historicos.
+
+La municion gratuita se recoge en cajas turquesas: repone reserva, se recarga con R y tiene veinte segundos de espera por jugador. El HUD indica recogidas y falta de municion.
+
 ## Actualización: PvP y estilo ilustrado
 
 El anfitrión puede elegir **PvP + ZOMBIS**: todos contra todos, con victoria a diez bajas de jugadores y zombis que dan monedas. **Supervivencia** conserva sus reglas anteriores. Las tiendas tienen terminal naranja, distancia y aviso para abrir con E al acercarse. Las cajas turquesas reponen munición de reserva.

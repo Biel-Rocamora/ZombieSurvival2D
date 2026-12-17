@@ -1,0 +1,6 @@
+2026-12-17T14:14:30.0115206+01:00
+PASS: 300 deterministic maps; distinct 9-block city/12-ward hospital/6-building compound; connectivity, safe points, JSON, 48/128 sizes and 18 painted scenery sprites
+PASS: City: real terrain/props collisions, 11129 scenery marks, automatic reserve refill, reload and cooldown expiry; gameplay, overview and post-victory replay rendered
+PASS: Hospital: real terrain/props collisions, 9959 scenery marks, automatic reserve refill, reload and cooldown expiry; gameplay, overview and post-victory replay rendered
+PASS: Military: real terrain/props collisions, 9778 scenery marks, automatic reserve refill, reload and cooldown expiry; gameplay, overview and post-victory replay rendered
+THEME IDENTITY PASSED

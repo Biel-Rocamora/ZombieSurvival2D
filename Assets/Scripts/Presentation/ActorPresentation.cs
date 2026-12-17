@@ -27,7 +27,7 @@ namespace ZombieSurvival.Presentation
                 if (renderer.name.StartsWith("Body") || renderer.name == "Zombie visual") body = renderer;
                 if (renderer.name == "Head" || renderer.name == "Aim marker") renderer.enabled = false;
             }
-            if (body != null) { body.transform.localScale = Vector3.one; tint = body.color; body.sprite = IllustratedArt.Actor(zombie != null, ActorPose.Spawn, 0); }
+            if (body != null) { body.transform.localScale = Vector3.one; body.sortingOrder = 5; tint = body.color; body.sprite = IllustratedArt.Actor(zombie != null, ActorPose.Spawn, 0); }
             if (library != null && library.glow != null)
             {
                 var shadow = new GameObject("Soft actor shadow", typeof(SpriteRenderer)); shadow.transform.SetParent(transform, false);

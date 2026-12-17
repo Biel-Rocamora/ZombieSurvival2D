@@ -36,7 +36,11 @@ namespace ZombieSurvival.Networking
             themeCycle = Arg("--zs-theme-cycle") == "1"; if (themeCycle) targetRounds = 3;
             if (victory) deadline = Time.realtimeSinceStartup + 100;
             var port = ushort.Parse(Arg("--zs-port") ?? "7788");
-            if (Arg("--zs-pvp") == "1") { game.gameObject.AddComponent<NetworkPvpValidationBot>().Configure(game, role, folder, peers, port); enabled = false; return; }
+            if (Arg("--zs-pvp") == "1")
+            {
+                if (int.TryParse(Arg("--zs-theme"), out var theme) && Enum.IsDefined(typeof(ZombieSurvival.Maps.MapTheme), theme)) game.SelectedTheme = (ZombieSurvival.Maps.MapTheme)theme;
+                game.gameObject.AddComponent<NetworkPvpValidationBot>().Configure(game, role, folder, peers, port); enabled = false; return;
+            }
             if (Arg("--zs-shop") == "1") { game.gameObject.AddComponent<NetworkShopValidationBot>().Configure(game, role, folder, peers, port); enabled = false; return; }
             if (Arg("--zs-waves") == "1") { game.gameObject.AddComponent<NetworkWaveValidationBot>().Configure(game, role, folder, peers, port); enabled = false; return; }
             if (!game.Session.StartSession(role == "host", "127.0.0.1", port, "Test " + role)) Finish(false, "StartSession failed");

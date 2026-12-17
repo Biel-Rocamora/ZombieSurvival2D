@@ -17,7 +17,7 @@ namespace ZombieSurvival.Networking
         private string role, folder;
         private int peers, stage;
         private float deadline, next;
-        private bool purchaseSent, lobbySeen, deathSeen;
+        private bool purchaseSent, lobbySeen, deathSeen, ammoSeen;
         public void Configure(NetworkGameManager manager, string name, string output, int count, ushort port)
         {
             game = manager; role = name; folder = output; peers = count; deadline = Time.realtimeSinceStartup + 75;
@@ -43,10 +43,12 @@ namespace ZombieSurvival.Networking
             if (game.Result != null)
             {
                 var result = game.Result;
-                Finish(lobbySeen && deathSeen && result.mode == MatchMode.PlayerVersusPlayer && result.goal == 10 && result.winnerId == 0 && result.standings[0].kills == 10,
-                    "Lobby mode, purchase, death countdown and ten-kill PvP result replicated"); return;
+                Finish(lobbySeen && deathSeen && ammoSeen && result.mode == MatchMode.PlayerVersusPlayer && result.goal == 10 && result.winnerId == 0 && result.standings[0].kills == 10,
+                    "Lobby mode, supply reserve, purchase, death countdown and ten-kill PvP result replicated"); return;
             }
             if (!game.IsPlaying || game.ActiveMode != MatchMode.PlayerVersusPlayer || game.Wave?.running != true) return;
+            var ammunition = actor.GetComponent<WeaponInventory>().Current;
+            ammoSeen |= ammunition != null && actor.State.reserve == ammunition.Data.magazineSize * 2 && ammunition.Reserve == actor.State.reserve;
             // Replica health must ignore locally applied damage.
             var hp = actor.GetComponent<PlayerHealth>(); var before = hp.Health;
             hp.ReceiveDamage(new DamageInfo(null, 1000, actor.transform.position, Vector2.zero));
@@ -56,8 +58,8 @@ namespace ZombieSurvival.Networking
                 var ui = actor.GetComponent<PlayerShopUI>(); if (ui == null || !ui.TryOpen()) return;
                 ui.Buy("medkit"); purchaseSent = true;
             }
-            if (purchaseSent && game.LastPurchaseResult?.success == true && actor.State.health == 100 && actor.State.coins == 200)
-                File.WriteAllText(Flag(role + "-shop"), "Remote UI medkit purchase and exact wallet replicated");
+            if (purchaseSent && ammoSeen && game.LastPurchaseResult?.success == true && actor.State.health == 100 && actor.State.coins == 200)
+                File.WriteAllText(Flag(role + "-shop"), "Remote supply reserve, UI medkit purchase and exact wallet replicated");
         }
         private void Host(NetworkPlayer actor)
         {
@@ -66,6 +68,9 @@ namespace ZombieSurvival.Networking
                 if (!ClientsFlag("-lobby") || !game.TryStartMatch()) return;
                 foreach (var other in game.Players.Values)
                 {
+                    var ammunition = other.GetComponent<WeaponInventory>().Current; ammunition.ApplyReplica(ammunition.Magazine, 0, 0);
+                    var supplies = AmmoSupplyWorld.For(game.WorldScene);
+                    if (supplies.TryCollect(other.gameObject, Time.time) <= 0) { Finish(false, "Authoritative supply refill failed: player=" + other.Number + " playing=" + game.IsPlaying + " health=" + other.GetComponent<PlayerHealth>().Health + " distance=" + supplies.Nearest(other.GetComponent<Rigidbody2D>().position) + " actorScene=" + other.gameObject.scene.name + " supplyScene=" + supplies.gameObject.scene.name + " reserve=" + ammunition.Reserve); return; }
                     var hp = other.GetComponent<PlayerHealth>();
                     if (other.OwnerId != 0)
                     {

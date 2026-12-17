@@ -50,7 +50,7 @@ namespace ZombieSurvival.Editor
                 {
                     Require(theme.floors.Length == 6 && theme.walls.Length == 4 && theme.props.Length == 6 && theme.propNames.Distinct().Count() == 6, "Incomplete theme");
                     foreach (var tile in theme.floors.Concat(theme.walls)) Require(((Tile)tile).sprite.rect.size == new Vector2(32, 32), "Tile resolution");
-                    for (var i = 0; i < 6; i++) Require(theme.props[i].rect.size == (Vector2)MapLayoutGenerator.PropSize(theme.theme, i) * 32, "Prop visual/collider footprint");
+                    for (var i = 0; i < 6; i++) Require(theme.props[i] != null && ZombieSurvival.Presentation.SceneryAtlas.Get(theme.theme, i) != null, "Missing legacy reference or active painted scenery");
                 }
                 foreach (var path in Directory.GetFiles(CompleteProjectGenerator.Root + "/Environments", "*.png", SearchOption.AllDirectories))
                 {

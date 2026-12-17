@@ -87,11 +87,11 @@ namespace ZombieSurvival.Networking
         public void PrepareHost()
         {
             ClearWorld();
-            ApplyMap(MapLayoutGenerator.Generate(TestMode ? 12345 : MapSeedManager.NewSeed(), settings.width, settings.height, SelectedTheme));
+            ApplyMap(MapLayoutGenerator.Generate(TestMode ? 12345 : MapSeedManager.NewSeed(), settings.width, settings.height, SelectedTheme), true);
             handshake = new MapHandshake { seed = Map.seed, width = Map.width, height = Map.height, theme = Map.theme, checksum = Map.Checksum(), session = Guid.NewGuid().ToString("N") };
             projectiles.SetAuthority(true);
         }
-        private void ApplyMap(MapDescription map)
+        private void ApplyMap(MapDescription map, bool preparingHost = false)
         {
             tilemaps.Build(map);
             var grid = new NavigationGrid(map.width, map.height, new Vector2(-map.width / 2f, -map.height / 2f));
@@ -99,7 +99,8 @@ namespace ZombieSurvival.Networking
             navigation.UseGrid(grid); spawner.Configure(zombiePrefabs, navigation, new SpawnPointManager(map).ZombiePositions(), false);
             Map = map;
             var supplies = tilemaps.GetComponent<ZombieSurvival.Gameplay.AmmoSupplyWorld>() ?? tilemaps.gameObject.AddComponent<ZombieSurvival.Gameplay.AmmoSupplyWorld>();
-            supplies.Configure(map, session.Manager.IsServer, () => IsPlaying, () => players.Values.Select(p => p.gameObject));
+            // The first host map is prepared before StartHost sets IsServer.
+            supplies.Configure(map, preparingHost || session.Manager.IsServer, () => IsPlaying, () => players.Values.Select(p => p.gameObject));
             ZombieSurvival.UI.ShopMarkers.Build(transform, map, shopCatalog);
         }
         public void AddClient(ulong id, string name)
@@ -281,7 +282,7 @@ namespace ZombieSurvival.Networking
             {
                 handshake = JsonUtility.FromJson<MapHandshake>(json);
                 Map = null; chunks = null;
-                if (handshake.protocol != 7) { notice = "Versiones de protocolo incompatibles"; session.StopSession(); return; }
+                if (handshake.protocol != 8) { notice = "Versiones de protocolo incompatibles"; session.StopSession(); return; }
                 try { ApplyMap(MapSeedManager.Reconstruct(handshake.seed, handshake.width, handshake.height, handshake.checksum, theme: handshake.theme)); }
                 catch (InvalidOperationException) { session.Send(0, "mapRequest", "correction"); }
             }

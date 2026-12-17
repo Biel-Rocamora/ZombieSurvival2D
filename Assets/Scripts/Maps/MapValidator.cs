@@ -7,7 +7,7 @@ namespace ZombieSurvival.Maps
     {
         public static void Validate(MapDescription map)
         {
-            if (map == null || map.version != 2 || !Enum.IsDefined(typeof(MapTheme), map.theme) || map.rooms == null || map.rooms.Length < 4 || map.rooms.Length > 18 || map.props == null || map.props.Length > 40 || map.width < 48 || map.height < 48 || map.width > 128 || map.height > 128 ||
+            if (map == null || map.version != 3 || !Enum.IsDefined(typeof(MapTheme), map.theme) || map.rooms == null || map.rooms.Length < 4 || map.rooms.Length > 18 || map.props == null || map.props.Length > 40 || map.width < 48 || map.height < 48 || map.width > 128 || map.height > 128 ||
                 map.floors == null || map.floors.Length != map.width * map.height || map.playerSpawns == null ||
                 map.playerSpawns.Length != 4 || map.zombieSpawns == null || map.zombieSpawns.Length == 0 ||
                 map.shopCells == null || map.shopCells.Length == 0) throw new InvalidOperationException("Invalid map description.");

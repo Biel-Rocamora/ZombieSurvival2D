@@ -1,0 +1,82 @@
+2026-12-17T14:18:47.6106654+01:00
+THEME NETWORK FAILED: System.InvalidOperationException: City network failed: 2026-12-17T14:18:47.6106654+01:00
+host: {
+    "success": true,
+    "detail": "Four peers; live zombies; three remote shop buyers; real five-second respawn; PvP score and frozen victory",
+    "role": "host",
+    "checksum": "1643e9910546e213ec3f7b7f0216254db09687f396dd5400089c6a371e5c3848",
+    "result": {
+        "id": "0c840ddf211e4d9a8d777894b0a97fc2",
+        "round": 1,
+        "goal": 10,
+        "mode": 1,
+        "winnerId": 0,
+        "winnerName": "PvP host",
+        "mapChecksum": "1643e9910546e213ec3f7b7f0216254db09687f396dd5400089c6a371e5c3848",
+        "theme": 0,
+        "elapsed": 6.647743197278911,
+        "standings": [
+            {
+                "id": 0,
+                "number": 1,
+                "kills": 10,
+                "deaths": 0,
+                "damage": 1000,
+                "shots": 0,
+                "coins": 7000,
+                "name": "PvP host",
+                "accuracy": 0.0,
+                "lastKillTime": 6.647743197278911
+            },
+            {
+                "id": 1,
+                "number": 2,
+                "kills": 0,
+                "deaths": 10,
+                "damage": 0,
+                "shots": 0,
+                "coins": 200,
+                "name": "PvP client1",
+                "accuracy": 0.0,
+                "lastKillTime": -1.0
+            },
+            {
+                "id": 2,
+                "number": 3,
+                "kills": 0,
+                "deaths": 0,
+                "damage": 0,
+                "shots": 0,
+                "coins": 200,
+                "name": "PvP client2",
+                "accuracy": 0.0,
+                "lastKillTime": -1.0
+            },
+            {
+                "id": 3,
+                "number": 4,
+                "kills": 0,
+                "deaths": 0,
+                "damage": 0,
+                "shots": 0,
+                "coins": 200,
+                "name": "PvP client3",
+                "accuracy": 0.0,
+                "lastKillTime": -1.0
+            }
+        ]
+    }
+}
+QUALITY NETWORK FAILED: System.IO.IOException: Sharing violation on path C:\ZombieSurvival2D\ZombieSurvival2D\Temp\PvpNetwork-07dd33700e7c41acbde1827cdfd7fade\host.log
+  at System.IO.FileStream..ctor (System.String path, System.IO.FileMode mode, System.IO.FileAccess access, System.IO.FileShare share, System.Int32 bufferSize, System.Boolean anonymous, System.IO.FileOptions options) [0x0019e] in <907203a8dfa44737a08c44fb7b2dcc13>:0 
+  at System.IO.FileStream..ctor (System.String path, System.IO.FileMode mode, System.IO.FileAccess access, System.IO.FileShare share, System.Int32 bufferSize, System.IO.FileOptions options) [0x00000] in <907203a8dfa44737a08c44fb7b2dcc13>:0 
+  at (wrapper remoting-invoke-with-check) System.IO.FileStream..ctor(string,System.IO.FileMode,System.IO.FileAccess,System.IO.FileShare,int,System.IO.FileOptions)
+  at System.IO.StreamReader..ctor (System.String path, System.Text.Encoding encoding, System.Boolean detectEncodingFromByteOrderMarks, System.Int32 bufferSize) [0x00055] in <907203a8dfa44737a08c44fb7b2dcc13>:0 
+  at System.IO.StreamReader..ctor (System.String path, System.Text.Encoding encoding, System.Boolean detectEncodingFromByteOrderMarks) [0x00000] in <907203a8dfa44737a08c44fb7b2dcc13>:0 
+  at (wrapper remoting-invoke-with-check) System.IO.StreamReader..ctor(string,System.Text.Encoding,bool)
+  at System.IO.File.InternalReadAllText (System.String path, System.Text.Encoding encoding) [0x00000] in <907203a8dfa44737a08c44fb7b2dcc13>:0 
+  at System.IO.File.ReadAllText (System.String path) [0x0002c] in <907203a8dfa44737a08c44fb7b2dcc13>:0 
+  at ZombieSurvival.Editor.QualityUpgradeValidation.ValidateNetwork () [0x00421] in C:\ZombieSurvival2D\ZombieSurvival2D\Assets\Editor\QualityUpgradeValidation.cs:191 
+Evidence: C:\ZombieSurvival2D\ZombieSurvival2D\Temp\PvpNetwork-07dd33700e7c41acbde1827cdfd7fade
+
+  at ZombieSurvival.Editor.ThemeIdentityValidation.ValidateNetworkAllThemes () [0x001e8] in C:\ZombieSurvival2D\ZombieSurvival2D\Assets\Editor\ThemeIdentityValidation.cs:146 

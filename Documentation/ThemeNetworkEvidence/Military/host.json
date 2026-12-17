@@ -1,0 +1,67 @@
+{
+    "success": true,
+    "detail": "Four peers; live zombies; three remote shop buyers; real five-second respawn; PvP score and frozen victory",
+    "role": "host",
+    "checksum": "112c1c578b9ad61dc7c154905e4bc183ecd3d05f4fd59a6a8564df374f0c39e2",
+    "result": {
+        "id": "39ac4df1c1a54ef28bce2e208ec9d9a8",
+        "round": 1,
+        "goal": 10,
+        "mode": 1,
+        "winnerId": 0,
+        "winnerName": "PvP host",
+        "mapChecksum": "112c1c578b9ad61dc7c154905e4bc183ecd3d05f4fd59a6a8564df374f0c39e2",
+        "theme": 2,
+        "elapsed": 6.651828096655329,
+        "standings": [
+            {
+                "id": 0,
+                "number": 1,
+                "kills": 10,
+                "deaths": 0,
+                "damage": 1000,
+                "shots": 0,
+                "coins": 7000,
+                "name": "PvP host",
+                "accuracy": 0.0,
+                "lastKillTime": 6.651828096655329
+            },
+            {
+                "id": 1,
+                "number": 2,
+                "kills": 0,
+                "deaths": 10,
+                "damage": 0,
+                "shots": 0,
+                "coins": 200,
+                "name": "PvP client1",
+                "accuracy": 0.0,
+                "lastKillTime": -1.0
+            },
+            {
+                "id": 2,
+                "number": 3,
+                "kills": 0,
+                "deaths": 0,
+                "damage": 0,
+                "shots": 0,
+                "coins": 200,
+                "name": "PvP client2",
+                "accuracy": 0.0,
+                "lastKillTime": -1.0
+            },
+            {
+                "id": 3,
+                "number": 4,
+                "kills": 0,
+                "deaths": 0,
+                "damage": 0,
+                "shots": 0,
+                "coins": 200,
+                "name": "PvP client3",
+                "accuracy": 0.0,
+                "lastKillTime": -1.0
+            }
+        ]
+    }
+}

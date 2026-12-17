@@ -1,0 +1,6 @@
+2026-12-17T14:18:35.7933604+01:00
+WINDOWS BUILD PASSED
+Package: Builds/ZombieSurvival2D-Postapocaliptico-LAN.zip
+Bytes: 90561152
+Runtime assembly SHA256: 4048ABC783447A38D95FA4A93F37FC2A9B248C016184125AA34A241F307F1B53
+Package entry verification: PASSED; packaged assembly matches tested standalone.

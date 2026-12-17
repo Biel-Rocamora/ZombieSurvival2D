@@ -1,19 +1,19 @@
-2026-12-16T21:09:27.1269644+01:00
+2026-12-17T14:20:58.3624272+01:00
 host: {
     "success": true,
     "detail": "Four peers; live zombies; three remote shop buyers; real five-second respawn; PvP score and frozen victory",
     "role": "host",
-    "checksum": "1ab7de873960807922081491c41392cff94d2a29e820995b3e589c7d7086b183",
+    "checksum": "112c1c578b9ad61dc7c154905e4bc183ecd3d05f4fd59a6a8564df374f0c39e2",
     "result": {
-        "id": "ce3e7a1ced6c4ba9a746e138445636d0",
+        "id": "39ac4df1c1a54ef28bce2e208ec9d9a8",
         "round": 1,
         "goal": 10,
         "mode": 1,
         "winnerId": 0,
         "winnerName": "PvP host",
-        "mapChecksum": "1ab7de873960807922081491c41392cff94d2a29e820995b3e589c7d7086b183",
-        "theme": 0,
-        "elapsed": 6.688364795918367,
+        "mapChecksum": "112c1c578b9ad61dc7c154905e4bc183ecd3d05f4fd59a6a8564df374f0c39e2",
+        "theme": 2,
+        "elapsed": 6.651828096655329,
         "standings": [
             {
                 "id": 0,
@@ -25,7 +25,7 @@ host: {
                 "coins": 7000,
                 "name": "PvP host",
                 "accuracy": 0.0,
-                "lastKillTime": 6.688364795918367
+                "lastKillTime": 6.651828096655329
             },
             {
                 "id": 1,
@@ -68,19 +68,19 @@ host: {
 }
 client1: {
     "success": true,
-    "detail": "Lobby mode, purchase, death countdown and ten-kill PvP result replicated",
+    "detail": "Lobby mode, supply reserve, purchase, death countdown and ten-kill PvP result replicated",
     "role": "client1",
-    "checksum": "1ab7de873960807922081491c41392cff94d2a29e820995b3e589c7d7086b183",
+    "checksum": "112c1c578b9ad61dc7c154905e4bc183ecd3d05f4fd59a6a8564df374f0c39e2",
     "result": {
-        "id": "ce3e7a1ced6c4ba9a746e138445636d0",
+        "id": "39ac4df1c1a54ef28bce2e208ec9d9a8",
         "round": 1,
         "goal": 10,
         "mode": 1,
         "winnerId": 0,
         "winnerName": "PvP host",
-        "mapChecksum": "1ab7de873960807922081491c41392cff94d2a29e820995b3e589c7d7086b183",
-        "theme": 0,
-        "elapsed": 6.688364795918367,
+        "mapChecksum": "112c1c578b9ad61dc7c154905e4bc183ecd3d05f4fd59a6a8564df374f0c39e2",
+        "theme": 2,
+        "elapsed": 6.651828096655329,
         "standings": [
             {
                 "id": 0,
@@ -92,7 +92,7 @@ client1: {
                 "coins": 7000,
                 "name": "PvP host",
                 "accuracy": 0.0,
-                "lastKillTime": 6.688364795918367
+                "lastKillTime": 6.651828096655329
             },
             {
                 "id": 1,
@@ -135,19 +135,19 @@ client1: {
 }
 client2: {
     "success": true,
-    "detail": "Lobby mode, purchase, death countdown and ten-kill PvP result replicated",
+    "detail": "Lobby mode, supply reserve, purchase, death countdown and ten-kill PvP result replicated",
     "role": "client2",
-    "checksum": "1ab7de873960807922081491c41392cff94d2a29e820995b3e589c7d7086b183",
+    "checksum": "112c1c578b9ad61dc7c154905e4bc183ecd3d05f4fd59a6a8564df374f0c39e2",
     "result": {
-        "id": "ce3e7a1ced6c4ba9a746e138445636d0",
+        "id": "39ac4df1c1a54ef28bce2e208ec9d9a8",
         "round": 1,
         "goal": 10,
         "mode": 1,
         "winnerId": 0,
         "winnerName": "PvP host",
-        "mapChecksum": "1ab7de873960807922081491c41392cff94d2a29e820995b3e589c7d7086b183",
-        "theme": 0,
-        "elapsed": 6.688364795918367,
+        "mapChecksum": "112c1c578b9ad61dc7c154905e4bc183ecd3d05f4fd59a6a8564df374f0c39e2",
+        "theme": 2,
+        "elapsed": 6.651828096655329,
         "standings": [
             {
                 "id": 0,
@@ -159,7 +159,7 @@ client2: {
                 "coins": 7000,
                 "name": "PvP host",
                 "accuracy": 0.0,
-                "lastKillTime": 6.688364795918367
+                "lastKillTime": 6.651828096655329
             },
             {
                 "id": 1,
@@ -202,19 +202,19 @@ client2: {
 }
 client3: {
     "success": true,
-    "detail": "Lobby mode, purchase, death countdown and ten-kill PvP result replicated",
+    "detail": "Lobby mode, supply reserve, purchase, death countdown and ten-kill PvP result replicated",
     "role": "client3",
-    "checksum": "1ab7de873960807922081491c41392cff94d2a29e820995b3e589c7d7086b183",
+    "checksum": "112c1c578b9ad61dc7c154905e4bc183ecd3d05f4fd59a6a8564df374f0c39e2",
     "result": {
-        "id": "ce3e7a1ced6c4ba9a746e138445636d0",
+        "id": "39ac4df1c1a54ef28bce2e208ec9d9a8",
         "round": 1,
         "goal": 10,
         "mode": 1,
         "winnerId": 0,
         "winnerName": "PvP host",
-        "mapChecksum": "1ab7de873960807922081491c41392cff94d2a29e820995b3e589c7d7086b183",
-        "theme": 0,
-        "elapsed": 6.688364795918367,
+        "mapChecksum": "112c1c578b9ad61dc7c154905e4bc183ecd3d05f4fd59a6a8564df374f0c39e2",
+        "theme": 2,
+        "elapsed": 6.651828096655329,
         "standings": [
             {
                 "id": 0,
@@ -226,7 +226,7 @@ client3: {
                 "coins": 7000,
                 "name": "PvP host",
                 "accuracy": 0.0,
-                "lastKillTime": 6.688364795918367
+                "lastKillTime": 6.651828096655329
             },
             {
                 "id": 1,
@@ -268,4 +268,4 @@ client3: {
     }
 }
 QUALITY NETWORK PASSED
-Evidence: C:\ZombieSurvival2D\ZombieSurvival2D\Temp\PvpNetwork-d9c1330e0a2e40ebb5651f7daf3933c0
+Evidence: C:\ZombieSurvival2D\ZombieSurvival2D\Temp\PvpNetwork-6911dc5218c24df9851a4d245ff08ae1

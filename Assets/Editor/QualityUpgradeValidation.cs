@@ -26,6 +26,7 @@ namespace ZombieSurvival.Editor
         private const string Request = "Temp/quality-upgrade-request.txt", Pending = "ZS.QualityUpgrade.Pending";
         private static double ready;
         private static bool running;
+        public static MapTheme NetworkThemeForValidation { get; set; }
         static QualityUpgradeValidation()
         {
             ready = EditorApplication.timeSinceStartup + 4;
@@ -38,6 +39,8 @@ namespace ZombieSurvival.Editor
                 if (!File.Exists(Request) || EditorApplication.isCompiling || EditorApplication.isUpdating || EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.timeSinceStartup < ready) return;
                 var command = File.ReadAllText(Request).Trim(); File.Delete(Request);
                 if (command == "rules") Validate();
+                else if (command == "themes") ThemeIdentityValidation.Validate();
+                else if (command == "theme-network") ThemeIdentityValidation.ValidateNetworkAllThemes();
                 else if (command == "network") ValidateNetwork();
                 else if (command == "build")
                 {
@@ -60,7 +63,7 @@ namespace ZombieSurvival.Editor
         }
         private static void Require(bool condition, string message) { if (!condition) throw new InvalidOperationException(message); }
         private static async Task Load(string name)
-        { var load = SceneManager.LoadSceneAsync(CompleteProjectGenerator.Root + "/Scenes/" + name + ".unity"); while (!load.isDone) await Task.Yield(); await Task.Yield(); }
+        { var load = SceneManager.LoadSceneAsync(CompleteProjectGenerator.Root + "/Scenes/" + name + ".unity"); while (!load.isDone) await Task.Yield(); await Wait(0.2f); }
         private static async Task Wait(float seconds)
         { var until = Time.realtimeSinceStartup + seconds; var frame = Time.frameCount; var deadline = DateTime.UtcNow.AddSeconds(seconds + 10); while (Time.realtimeSinceStartup < until || Time.frameCount <= frame + 1) { Require(EditorApplication.isPlaying && DateTime.UtcNow < deadline, "Validation interrupted or game frames stopped"); await Task.Yield(); } }
 
@@ -132,30 +135,21 @@ namespace ZombieSurvival.Editor
                 Require(local.Result?.goal == 30 && local.Result.mode == MatchMode.Survival, "Survival victory regression");
                 report.AppendLine("PASS: zombies give no PvP score; 10-player-kill victory freezes result; Survival resets and keeps 30-zombie goal without friendly fire");
 
-                Directory.CreateDirectory("Documentation/QualityPreviews");
+                // World rendering now has its own fixture: ThemeIdentityValidation
+                // captures each live map and overview before any match is ended.
+                // Keep this regression focused on rules and shared art contracts.
                 foreach (MapTheme theme in Enum.GetValues(typeof(MapTheme)))
                 {
-                    local.StopLocal(); local.SelectedTheme = theme; local.SelectedMode = MatchMode.PlayerVersusPlayer;
-                    Require(local.StartLocal(4, devices.ToArray(), false), "Visual scene start");
-                    var positions = new SpawnPointManager(local.Map).ShopPositions();
-                    for (var i = 0; i < 4; i++) { var actor = local.Players[i]; var point = positions[0] + new Vector2(i - 1.5f, -2); actor.GetComponent<Rigidbody2D>().position = point; actor.transform.position = point; }
-                    await Wait(0.2f);
-                    var camera = local.Cameras[0]; camera.GetComponent<PlayerCameraController>().enabled = false;
-                    camera.transform.position = new Vector3(positions[0].x, positions[0].y, -10); camera.orthographicSize = 9;
-                    foreach (var tilemap in Object.FindObjectsByType<UnityEngine.Tilemaps.Tilemap>())
-                    {
-                        var renderer = tilemap.GetComponent<UnityEngine.Tilemaps.TilemapRenderer>();
-                        report.AppendLine("Render diagnostic: " + tilemap.name + ", bounds=" + renderer.bounds + ", enabled=" + renderer.enabled + ", color=" + tilemap.color + ", tiles=" + tilemap.GetUsedTilesCount());
-                    }
-                    SaveCamera(camera, "Documentation/QualityPreviews/" + theme + ".png");
+                    IllustratedArt.PrepareTiles(theme);
                     Require(IllustratedArt.Wall(theme, 0).colliderType == UnityEngine.Tilemaps.Tile.ColliderType.Grid && IllustratedArt.Wall(theme, 0) != IllustratedArt.Wall(theme, 4), "Connected walls/collider");
-                    var wall = Object.FindAnyObjectByType<TilemapBuilder>().Walls.GetComponent<CompositeCollider2D>();
-                    Require(wall.OverlapPoint(local.Map.World(Vector2Int.zero)), "Illustrated wall collider missing");
-                    Require(IllustratedArt.Wall(theme, 0).sprite.GetPhysicsShapeCount() == 1 && IllustratedArt.Wall(theme, 0).sprite.texture == IllustratedArt.Floor(theme, 0).sprite.texture, "Tile collision hull/atlas sharing");
+                    Require(IllustratedArt.Wall(theme, 0).sprite.GetPhysicsOutlineCount() == 1 && IllustratedArt.Wall(theme, 0).sprite.texture == IllustratedArt.Floor(theme, 0).sprite.texture, "Tile collision hull/atlas sharing");
                     Require(IllustratedArt.Actor(false, ActorPose.Walk, 0) != IllustratedArt.Actor(false, ActorPose.Walk, 2), "Walk frames not distinct");
                 }
+                var unload = Resources.UnloadUnusedAssets(); while (!unload.isDone) await Task.Yield();
+                foreach (MapTheme theme in Enum.GetValues(typeof(MapTheme)))
+                    Require(IllustratedArt.Wall(theme, 0).sprite != null && IllustratedArt.Wall(theme, 0).sprite.GetPhysicsOutlineCount() == 1, "Tile sprite lost during resource cleanup");
                 local.StopLocal(); Require(errors.Count == 0, "Runtime errors: " + string.Join("\n", errors));
-                report.AppendLine("PASS: three illustrated themes rendered to PNG; wall-edge masks preserve colliders; smooth character frames available");
+                report.AppendLine("PASS: three theme atlases, grid collision hulls and movement frames survive resource cleanup; live scene rendering is covered by Themed Worlds and Ammo");
                 report.AppendLine("QUALITY RULES PASSED");
             }
             catch (Exception e) { report.AppendLine("QUALITY RULES FAILED: " + e); Debug.LogException(e); }
@@ -169,19 +163,6 @@ namespace ZombieSurvival.Editor
                 File.WriteAllText("Documentation/QUALITY_RULES_RESULTS.txt", report.ToString());
             }
         }
-        private static void SaveCamera(Camera camera, string path)
-        {
-            var previous = camera.targetTexture; var active = RenderTexture.active; var rect = camera.rect;
-            var rt = new RenderTexture(1280, 720, 24); var image = new Texture2D(1280, 720, TextureFormat.RGB24, false);
-            try
-            {
-                camera.rect = new Rect(0, 0, 1, 1); camera.targetTexture = rt; camera.Render(); RenderTexture.active = rt;
-                image.ReadPixels(new Rect(0, 0, 1280, 720), 0, 0); image.Apply();
-                var pixels = image.GetPixels32(); Require(pixels.Count(p => p.r + p.g + p.b > 130) > pixels.Length / 4, "Rendered terrain missing: " + path);
-                File.WriteAllBytes(path, image.EncodeToPNG());
-            }
-            finally { camera.targetTexture = previous; camera.rect = rect; RenderTexture.active = active; rt.Release(); Object.Destroy(rt); Object.Destroy(image); }
-        }
         [MenuItem("Tools/Zombie Survival/Validate PvP Network (four processes)")]
         public static async void ValidateNetwork()
         {
@@ -193,7 +174,7 @@ namespace ZombieSurvival.Editor
                 {
                     processes.Add(System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo {
                         FileName = Path.GetFullPath("Builds/LAN/ZombieSurvival2D.exe"), WorkingDirectory = Path.GetFullPath("Builds/LAN"),
-                        Arguments = "-batchmode -nographics --zs-role " + role + " --zs-pvp 1 --zs-players 4 --zs-port 17782 --zs-results \"" + folder + "\" -logFile \"" + Path.Combine(folder, role + ".log") + "\"",
+                        Arguments = "-batchmode -nographics --zs-role " + role + " --zs-pvp 1 --zs-theme " + (int)NetworkThemeForValidation + " --zs-players 4 --zs-port 17782 --zs-results \"" + folder + "\" -logFile \"" + Path.Combine(folder, role + ".log") + "\"",
                         UseShellExecute = false, CreateNoWindow = true, WindowStyle = System.Diagnostics.ProcessWindowStyle.Hidden }));
                     await Task.Delay(role == "host" ? 1600 : 700);
                 }
@@ -207,8 +188,10 @@ namespace ZombieSurvival.Editor
                     var result = JsonUtility.FromJson<NetworkReport>(json); Require(result.success, role + " failed: " + json);
                     Require(hash == null || hash == result.checksum, "Peer maps differ"); hash = result.checksum;
                     var final = JsonUtility.ToJson(result.result); Require(frozen == null || frozen == final, "Peer results differ"); frozen = final;
-                    var log = File.ReadAllText(Path.Combine(folder, role + ".log"));
-                    Require(!log.Contains("Sprite outline generation failed") && !log.Contains("NullReferenceException:") && !log.Contains("InvalidOperationException:"), "Player runtime error: " + role);
+                    string log;
+                    using (var stream = new FileStream(Path.Combine(folder, role + ".log"), FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
+                    using (var reader = new StreamReader(stream)) log = reader.ReadToEnd();
+                    Require(!log.Contains("Sprite outline generation failed") && !log.Contains("MissingReferenceException:") && !log.Contains("NullReferenceException:") && !log.Contains("InvalidOperationException:"), "Player runtime error: " + role);
                 }
                 report.AppendLine("QUALITY NETWORK PASSED");
             }

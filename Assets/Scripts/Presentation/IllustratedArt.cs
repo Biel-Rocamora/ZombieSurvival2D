@@ -10,6 +10,9 @@ namespace ZombieSurvival.Presentation
     public static class IllustratedArt
     {
         private static readonly Dictionary<int, Tile> tiles = new Dictionary<int, Tile>();
+        // Keep managed Sprite references as well as native Tile.sprite fields:
+        // UnloadUnusedAssets must see even the currently unused wall variants.
+        private static readonly Dictionary<int, Sprite> tileSprites = new Dictionary<int, Sprite>();
         private static readonly Dictionary<int, Sprite> sprites = new Dictionary<int, Sprite>();
         private static readonly Dictionary<MapTheme, Texture2D> atlases = new Dictionary<MapTheme, Texture2D>();
         private static readonly Color Ink = Hex(0x18272D), Skin = Hex(0xE2B18A);
@@ -24,16 +27,46 @@ namespace ZombieSurvival.Presentation
         public static Color Hex(uint rgb) => new Color((rgb >> 16 & 255) / 255f, (rgb >> 8 & 255) / 255f, (rgb & 255) / 255f);
         public static void PrepareTiles(MapTheme theme)
         {
-            if (atlases.TryGetValue(theme, out var cached) && cached != null) return;
+            var healthy = atlases.TryGetValue(theme, out var cached) && cached != null;
+            for (var i = 0; i < 22 && healthy; i++)
+            {
+                var key = i < 6 ? (int)theme * 100 + i : 1000 + (int)theme * 100 + i - 6;
+                healthy = tiles.TryGetValue(key, out var tile) && tile != null && tile.sprite != null && tileSprites.TryGetValue(key, out var sprite) && sprite != null;
+            }
+            if (healthy) return;
+            // Rebuild source canvases together; a surviving packed atlas cannot be
+            // used as the source texture of an individual tile when repacking.
+            for (var i = 0; i < 22; i++)
+            {
+                var key = i < 6 ? (int)theme * 100 + i : 1000 + (int)theme * 100 + i - 6;
+                tiles.Remove(key); tileSprites.Remove(key);
+            }
             var bank = new Tile[22]; var sources = new Texture2D[22];
             for (var i = 0; i < bank.Length; i++) { bank[i] = i < 6 ? Floor(theme, i) : Wall(theme, i - 6); sources[i] = bank[i].sprite.texture; }
             var atlas = new Texture2D(2, 2, TextureFormat.RGBA32, false) { name = "Illustrated " + theme + " tile atlas", filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp, hideFlags = RuntimeAssetFlags };
             var regions = atlas.PackTextures(sources, 2, 1024, false);
+            // Extrude one texel into atlas padding to prevent dark grid seams
+            // when bilinear filtering samples the edge of adjacent floor tiles.
+            var original = atlas.GetPixels32(); var padded = (Color32[])original.Clone();
+            foreach (var region in regions)
+            {
+                var left = Mathf.RoundToInt(region.x * atlas.width); var bottom = Mathf.RoundToInt(region.y * atlas.height);
+                var width = Mathf.RoundToInt(region.width * atlas.width); var height = Mathf.RoundToInt(region.height * atlas.height);
+                for (var y = bottom - 1; y <= bottom + height; y++) for (var x = left - 1; x <= left + width; x++)
+                {
+                    if (x < 0 || y < 0 || x >= atlas.width || y >= atlas.height) continue;
+                    var sx = Mathf.Clamp(x, left, left + width - 1); var sy = Mathf.Clamp(y, bottom, bottom + height - 1);
+                    padded[y * atlas.width + x] = original[sy * atlas.width + sx];
+                }
+            }
+            atlas.SetPixels32(padded); atlas.Apply(false, false);
             for (var i = 0; i < bank.Length; i++)
             {
                 var previous = bank[i].sprite; var uv = regions[i];
                 bank[i].sprite = Sprite.Create(atlas, new Rect(uv.x * atlas.width, uv.y * atlas.height, uv.width * atlas.width, uv.height * atlas.height), Vector2.one * 0.5f, uv.width * atlas.width, 0, SpriteMeshType.FullRect);
                 bank[i].sprite.name = previous.name; bank[i].sprite.hideFlags = RuntimeAssetFlags;
+                var key = i < 6 ? (int)theme * 100 + i : 1000 + (int)theme * 100 + i - 6;
+                tileSprites[key] = bank[i].sprite;
                 bank[i].sprite.OverridePhysicsOutline(new List<Vector2[]> { new[] { new Vector2(-0.5f, -0.5f), new Vector2(-0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, -0.5f) } });
                 if (Application.isPlaying) { Object.Destroy(previous); Object.Destroy(sources[i]); }
                 else { Object.DestroyImmediate(previous); Object.DestroyImmediate(sources[i]); }
@@ -46,37 +79,41 @@ namespace ZombieSurvival.Presentation
         public static Tile Floor(MapTheme theme, int surface)
         {
             var key = (int)theme * 100 + surface;
-            if (tiles.TryGetValue(key, out var cached) && cached != null) return cached;
-            var exterior = theme == MapTheme.City ? Hex(0x374850) : theme == MapTheme.Hospital ? Hex(0x456367) : Hex(0x505B43);
-            var interior = theme == MapTheme.City ? Hex(0x5C6A69) : theme == MapTheme.Hospital ? Hex(0x829A93) : Hex(0x70765B);
-            var basis = surface < 2 ? exterior : Color.Lerp(interior, exterior, (surface - 2) * 0.06f);
+            if (tiles.TryGetValue(key, out var cached) && cached != null && cached.sprite != null) return cached;
+            var exterior = theme == MapTheme.City ? Hex(0x30393B) : theme == MapTheme.Hospital ? Hex(0xB4C0B7) : Hex(0x726952);
+            var interior = theme == MapTheme.City ? surface == 2 ? Hex(0x816D54) : surface == 3 ? Hex(0x6B7772) : Hex(0x5F6260) : theme == MapTheme.Hospital ? surface == 2 ? Hex(0x93B5AA) : surface == 3 ? Hex(0x577F7C) : Hex(0xB1A791) : surface == 2 ? Hex(0x6C6250) : surface == 3 ? Hex(0x565D5A) : Hex(0x465657);
+            var basis = surface >= 2 ? interior : surface == 1 ? theme == MapTheme.City ? Hex(0x8B8D7D) : theme == MapTheme.Military ? Hex(0x777A6A) : exterior : exterior;
             var c = new Canvas(64, 64);
-            c.Fill((x, y) => Color.Lerp(basis, Color.white, 0.012f * Mathf.Sin(x * 0.37f + y * 0.21f)));
-            if (surface >= 2)
+            c.Fill((x, y) => { var hash = unchecked((uint)((int)x * 73856093 ^ (int)y * 19349663)); return Color.Lerp(basis, hash % 2 == 0 ? Color.white : Color.black, (hash % 23) / 650f); });
+            if (theme == MapTheme.Hospital || theme == MapTheme.City && surface == 1)
             {
-                c.Box(0, 0, 64, 0.55f, Color.Lerp(basis, Ink, 0.16f));
-                c.Box(0, 0, 0.55f, 64, Color.Lerp(basis, Ink, 0.16f));
+                for (var n = 0; n < 64; n += 32) { c.Box(n, 0, 0.7f, 64, Color.Lerp(basis, Ink, 0.22f)); c.Box(0, n, 64, 0.7f, Color.Lerp(basis, Ink, 0.22f)); }
+                if (theme == MapTheme.Hospital && surface == 3) c.Box(1, 1, 30, 30, Color.Lerp(basis, Ink, 0.09f));
             }
-            return tiles[key] = Tile(c.Sprite("Illustrated floor", 64, true), false);
+            if (theme == MapTheme.City && surface == 2 || theme == MapTheme.Military && surface == 2)
+                for (var n = 0; n < 64; n += 16) { c.Box(0, n, 64, 0.8f, Color.Lerp(basis, Ink, 0.35f)); c.Box(n % 32 == 0 ? 20 : 49, n, 1, 16, Color.Lerp(basis, Ink, 0.25f)); }
+            var floor = Tile(c.Sprite("Illustrated floor", 64, true), false); tileSprites[key] = floor.sprite; return tiles[key] = floor;
         }
 
         // Mask: exposed north/east/south/west. Interior wall cells have no seams.
         public static Tile Wall(MapTheme theme, int mask)
         {
             var key = 1000 + (int)theme * 100 + mask;
-            if (tiles.TryGetValue(key, out var cached) && cached != null) return cached;
-            var fill = theme == MapTheme.City ? Hex(0x8B9690) : theme == MapTheme.Hospital ? Hex(0xC0C9B6) : Hex(0x939979);
+            if (tiles.TryGetValue(key, out var cached) && cached != null && cached.sprite != null) return cached;
+            var fill = theme == MapTheme.City ? Hex(0x645A4E) : theme == MapTheme.Hospital ? Hex(0x52726F) : Hex(0x595F49);
             var c = new Canvas(64, 64);
-            c.Fill((x, y) => Color.Lerp(fill, Ink, 0.035f + 0.012f * Mathf.Sin((x + y) * 0.12f)));
+            c.Fill((x, y) => Color.Lerp(fill, Ink, 0.035f));
+            if (theme == MapTheme.City) for (var y = 0; y < 64; y += 16) { c.Box(0, y, 64, 1, Color.Lerp(fill, Ink, 0.2f)); c.Box(y % 32 == 0 ? 17 : 47, y, 1, 16, Color.Lerp(fill, Ink, 0.2f)); }
             if ((mask & 1) != 0) { c.Box(0, 61, 64, 3, Ink); c.Box(0, 58, 64, 3, Color.Lerp(fill, Color.white, 0.35f)); }
             if ((mask & 2) != 0) { c.Box(61, 0, 3, 64, Ink); c.Box(58, 0, 3, 64, Color.Lerp(fill, Ink, 0.2f)); }
             if ((mask & 4) != 0) { c.Box(0, 0, 64, 10, Ink); c.Box(0, 3, 64, 7, Color.Lerp(fill, Ink, 0.5f)); }
             if ((mask & 8) != 0) { c.Box(0, 0, 3, 64, Ink); c.Box(3, 0, 2, 64, Color.Lerp(fill, Color.white, 0.25f)); }
-            return tiles[key] = Tile(c.Sprite("Illustrated wall " + mask, 64, true), true);
+            var wall = Tile(c.Sprite("Illustrated wall " + mask, 64, true), true); tileSprites[key] = wall.sprite; return tiles[key] = wall;
         }
 
         public static Sprite Prop(MapTheme theme, int kind)
         {
+            var painted = SceneryAtlas.Get(theme, kind); if (painted != null) return painted;
             var key = 2000 + (int)theme * 100 + kind;
             if (sprites.TryGetValue(key, out var cached) && cached != null) return cached;
             var size = MapLayoutGenerator.PropSize(theme, kind); var w = size.x * 64; var h = size.y * 64;

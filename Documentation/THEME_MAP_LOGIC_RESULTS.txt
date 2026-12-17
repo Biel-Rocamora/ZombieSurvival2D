@@ -1,0 +1,4 @@
+PASS City: four sizes, 102 seeds, deterministic and connected
+PASS Hospital: four sizes, 102 seeds, deterministic and connected
+PASS Military: four sizes, 102 seeds, deterministic and connected
+MAP CHECK PASSED: 1224 maps

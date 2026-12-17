@@ -1,0 +1,5 @@
+2026-12-16T21:42:51.7284822+01:00
+PASS: 300 deterministic maps; distinct 9-block city/12-ward hospital/6-building compound; connectivity, safe points, JSON, 48/128 sizes and 18 painted scenery sprites
+THEME IDENTITY FAILED: System.InvalidOperationException: Rendered map missing
+  at ZombieSurvival.Editor.ThemeIdentityValidation.SaveCamera (UnityEngine.Camera camera, System.String path, System.Int32 width, System.Int32 height) [0x00087] in C:\ZombieSurvival2D\ZombieSurvival2D\Assets\Editor\ThemeIdentityValidation.cs:116 
+  at ZombieSurvival.Editor.ThemeIdentityValidation.Run () [0x00895] in C:\ZombieSurvival2D\ZombieSurvival2D\Assets\Editor\ThemeIdentityValidation.cs:94 

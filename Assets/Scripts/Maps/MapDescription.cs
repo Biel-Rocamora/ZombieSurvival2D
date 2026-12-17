@@ -10,7 +10,7 @@ namespace ZombieSurvival.Maps
     [Serializable]
     public sealed class MapDescription
     {
-        public int version = 2, seed, width, height;
+        public int version = 3, seed, width, height;
         public MapTheme theme;
         public MapRoom[] rooms = Array.Empty<MapRoom>();
         public MapProp[] props = Array.Empty<MapProp>();

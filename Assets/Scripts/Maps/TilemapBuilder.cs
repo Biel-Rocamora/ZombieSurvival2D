@@ -50,6 +50,12 @@ namespace ZombieSurvival.Maps
             for (var i = 0; i < ground.Length; i++)
             {
                 var surface = zones[i] == 0 ? 0 : zones[i];
+                if (map.theme == MapTheme.City && zones[i] == 0)
+                {
+                    var cx = i % map.width; var cy = i / map.width;
+                    var road = Mathf.Min(Mathf.Abs(cx - map.width / 3), Mathf.Abs(cx - map.width * 2 / 3), Mathf.Abs(cy - map.height / 3), Mathf.Abs(cy - map.height * 2 / 3));
+                    surface = road <= (map.width < 64 ? 2 : 4) ? 0 : 1;
+                }
                 ground[i] = map.floors[i] || props[i] ? IllustratedArt.Floor(map.theme, surface) : null;
                 var x = i % map.width; var y = i / map.width;
                 var mask = (map.Open(x, y + 1) ? 1 : 0) | (map.Open(x + 1, y) ? 2 : 0) |
@@ -64,10 +70,13 @@ namespace ZombieSurvival.Maps
             scenery = new GameObject("Environment props"); scenery.transform.SetParent(transform, false);
             if (visual != null) foreach (var prop in map.props)
             {
-                var obj = new GameObject(visual.propNames[prop.kind], typeof(SpriteRenderer)); obj.transform.SetParent(scenery.transform, false);
+                var obj = new GameObject(SceneryAtlas.Name(map.theme, prop.kind), typeof(SpriteRenderer)); obj.transform.SetParent(scenery.transform, false);
                 obj.transform.localPosition = new Vector3(prop.x + prop.width * 0.5f, prop.y + prop.height * 0.5f, 0);
-                var renderer = obj.GetComponent<SpriteRenderer>(); renderer.sprite = IllustratedArt.Prop(map.theme, prop.kind); renderer.sharedMaterial = spriteMaterial; renderer.sortingOrder = 1; PropCount++;
+                var renderer = obj.GetComponent<SpriteRenderer>(); renderer.sprite = IllustratedArt.Prop(map.theme, prop.kind); renderer.sharedMaterial = spriteMaterial; renderer.sortingOrder = 1;
+                if (renderer.sprite != null) obj.transform.localScale = new Vector3(prop.width / renderer.sprite.bounds.size.x, prop.height / renderer.sprite.bounds.size.y, 1);
+                PropCount++;
             }
+            scenery.AddComponent<RuinedSceneDressing>().Build(map, spriteMaterial);
         }
     }
 }
