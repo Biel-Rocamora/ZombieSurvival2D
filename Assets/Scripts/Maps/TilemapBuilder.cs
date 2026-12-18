@@ -67,6 +67,11 @@ namespace ZombieSurvival.Maps
             CurrentTheme = map.theme; PropCount = 0;
             if (scenery != null) { scenery.SetActive(false); if (Application.isPlaying) Destroy(scenery); else DestroyImmediate(scenery); }
             scenery = new GameObject("Environment props"); scenery.transform.SetParent(transform, false);
+            if (map.theme == MapTheme.City)
+            {
+                var streets = new GameObject("Illustrated streets"); streets.transform.SetParent(scenery.transform, false);
+                streets.AddComponent<CityStreetSurface>().Build(map, spriteMaterial);
+            }
             if (visual != null) foreach (var prop in map.props)
             {
                 var obj = new GameObject(SceneryAtlas.Name(map.theme, prop.kind), typeof(SpriteRenderer)); obj.transform.SetParent(scenery.transform, false);

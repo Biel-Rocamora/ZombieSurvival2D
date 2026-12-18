@@ -39,7 +39,7 @@ namespace ZombieSurvival.Presentation
         }
         private void City()
         {
-            var yellow = C(0xD6B765, 0.8f); var white = C(0xD8D6BC, 0.8f);
+            var yellow = C(0xD6B765, 0.72f); var white = C(0xD8D6BC, 0.68f);
             var xs = new[] { map.width / 3 + 0.5f, map.width * 2 / 3 + 0.5f }; var ys = new[] { map.height / 3 + 0.5f, map.height * 2 / 3 + 0.5f };
             var hx = MapPlacementRules.RoadHalf(map.width); var hy = MapPlacementRules.RoadHalf(map.height);
             foreach (var x in xs)
@@ -47,20 +47,15 @@ namespace ZombieSurvival.Presentation
                 for (var y = 2f; y < map.height - 2; y += 0.5f)
                 {
                     if (NearRoadJunction(y + 0.25f, ys, hy + 2.3f)) continue;
-                    if ((y - 2) % 5 < 2.5f) { Rect(x - 0.17f, y, 0.1f, 0.5f, yellow); Rect(x + 0.12f, y, 0.1f, 0.5f, yellow); }
+                    if ((y - 2) % 5 < 2.5f) { RoadPaint(x - 0.17f, y, 0.1f, 0.5f, yellow); RoadPaint(x + 0.12f, y, 0.1f, 0.5f, yellow); }
                 }
-                for (var y = 2f; y < map.height - 2; y += 0.5f)
-                    if (!NearRoadJunction(y + 0.25f, ys, hy + 0.5f))
-                    { Rect(x - hx - 0.4f, y, 0.1f, 0.5f, white); Rect(x + hx + 0.3f, y, 0.1f, 0.5f, white); }
             }
             foreach (var y in ys)
             {
                 for (var x = 2f; x < map.width - 2; x += 0.5f)
                 {
                     if (!NearRoadJunction(x + 0.25f, xs, hx + 2.3f) && (x - 2) % 5 < 2.5f)
-                    { Rect(x, y - 0.17f, 0.5f, 0.1f, yellow); Rect(x, y + 0.12f, 0.5f, 0.1f, yellow); }
-                    if (!NearRoadJunction(x + 0.25f, xs, hx + 0.5f))
-                    { Rect(x, y - hy - 0.4f, 0.5f, 0.1f, white); Rect(x, y + hy + 0.3f, 0.5f, 0.1f, white); }
+                    { RoadPaint(x, y - 0.17f, 0.5f, 0.1f, yellow); RoadPaint(x, y + 0.12f, 0.5f, 0.1f, yellow); }
                 }
             }
             foreach (var x in xs) foreach (var y in ys)
@@ -69,12 +64,16 @@ namespace ZombieSurvival.Presentation
                 Crossing(new Rect(x - hx - 0.2f, y + hy + 0.85f, hx * 2 + 0.4f, 1.25f), true, white);
                 Crossing(new Rect(x - hx - 2.1f, y - hy - 0.2f, 1.25f, hy * 2 + 0.4f), false, white);
                 Crossing(new Rect(x + hx + 0.85f, y - hy - 0.2f, 1.25f, hy * 2 + 0.4f), false, white);
+                foreach (var side in new[] { -1, 1 })
+                {
+                    StreetDrain(new Vector2(x + side * (hx + 0.18f), y - hy - 3.1f), true);
+                    StreetDrain(new Vector2(x - hx - 3.1f, y + side * (hy + 0.18f)), false);
+                }
                 // Street plates belong to the pavement, not the centre of an intersection.
                 PavementSign(x + hx + 3.2f, y + hy + 1.35f, "CALLE " + (System.Array.IndexOf(ys, y) + 1).ToString("00"));
             }
             foreach (var room in map.rooms)
             {
-                Outline(room.x - 1.65f, room.y - 1.65f, room.width + 3.3f, room.height + 3.3f, 0.13f, C(0xB6AC8A));
                 RoomSign(room,
                     room.role == 0 ? "MERCADO - CERRADO" : room.role == 1 ? "VIVIENDAS" : "CARGA / APARCAMIENTO", C(0x514132), C(0xD9B371));
                 if (room.role == 2)
@@ -234,6 +233,28 @@ namespace ZombieSurvival.Presentation
         }
         private static bool NearRoadJunction(float value, float[] centres, float reach)
         { foreach (var centre in centres) if (Mathf.Abs(value - centre) <= reach) return true; return false; }
+        private void RoadPaint(float x, float y, float width, float height, Color color)
+        {
+            // Sparse chips expose the asphalt. World coordinates keep wear deterministic.
+            for (var py = y; py < y + height - 0.001f; py += 0.13f)
+                for (var px = x; px < x + width - 0.001f; px += 0.13f)
+                {
+                    var hash = unchecked((uint)(Mathf.FloorToInt(px * 41) * 73856093 ^ Mathf.FloorToInt(py * 41) * 19349663 ^ map.seed));
+                    if (hash % 23 == 0) continue;
+                    var tint = color; tint.a *= 0.67f + hash % 11 * 0.03f;
+                    Rect(px, py, Mathf.Min(0.13f, x + width - px), Mathf.Min(0.13f, y + height - py), tint);
+                }
+        }
+        private void StreetDrain(Vector2 point, bool vertical)
+        {
+            var along = vertical ? Vector2.up : Vector2.right;
+            var across = new Vector2(-along.y, along.x);
+            var bounds = new Rect(point.x - (vertical ? 0.18f : 0.5f), point.y - (vertical ? 0.5f : 0.18f), vertical ? 0.36f : 1, vertical ? 1 : 0.36f);
+            if (!GroundClear(bounds)) return;
+            Rect(bounds.x, bounds.y, bounds.width, bounds.height, C(0x252E2E));
+            for (var n = -3; n <= 3; n++)
+                Line(point + along * n * 0.12f - across * 0.14f, point + along * n * 0.12f + across * 0.14f, 0.045f, C(0x758080));
+        }
         private void Crossing(Rect bounds, bool verticalTraffic, Color color)
         {
             CrossingBounds.Add(bounds);
@@ -241,8 +262,8 @@ namespace ZombieSurvival.Presentation
             var count = Mathf.Max(3, Mathf.FloorToInt(span / 0.9f));
             var spacing = span / count; var stripe = spacing * 0.58f;
             for (var i = 0; i < count; i++)
-                if (verticalTraffic) Rect(bounds.x + (i + 0.5f) * spacing - stripe / 2, bounds.y, stripe, bounds.height, color);
-                else Rect(bounds.x, bounds.y + (i + 0.5f) * spacing - stripe / 2, bounds.width, stripe, color);
+                if (verticalTraffic) RoadPaint(bounds.x + (i + 0.5f) * spacing - stripe / 2, bounds.y, stripe, bounds.height, color);
+                else RoadPaint(bounds.x, bounds.y + (i + 0.5f) * spacing - stripe / 2, bounds.width, stripe, color);
         }
         private bool GroundClear(Rect bounds, bool corridorOnly = false)
         {
@@ -336,7 +357,9 @@ namespace ZombieSurvival.Presentation
             var reduced = UI.SettingsUI.Data?.reducedEffects == true;
             for (var i = 0; i < lamps.Count; i++) { var color = lamps[i].color; color.a = reduced ? 0.5f : 0.42f + Mathf.Sin(Time.time * 2.4f + i * 3) * 0.13f; lamps[i].color = color; }
         }
-        private void OnDestroy() { if (mesh != null) Destroy(mesh); foreach (var sign in signMeshes) if (sign != null) Destroy(sign); if (paint != null) Destroy(paint); }
+        private void OnDestroy() { Release(mesh); foreach (var sign in signMeshes) Release(sign); Release(paint); }
+        private static void Release(Object resource)
+        { if (resource != null) { if (Application.isPlaying) Destroy(resource); else DestroyImmediate(resource); } }
         private void Rect(float x, float y, float w, float h, Color color)
         { Quad(new Vector2(x, y), new Vector2(x + w, y), new Vector2(x + w, y + h), new Vector2(x, y + h), color); }
         private void Outline(float x, float y, float w, float h, float thickness, Color color)
