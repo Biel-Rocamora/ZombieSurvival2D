@@ -11,7 +11,7 @@ namespace ZombieSurvival.UI
         public static void Apply(bool display)
         {
             if (Data == null) Load(); Data.Validate(); AudioListener.volume = Data.volume;
-            if (display && !Application.isBatchMode && !SaveManager.IsValidation) Screen.fullScreen = Data.fullscreen;
+            if (display && !Application.isBatchMode && !SaveManager.IsValidation && Application.platform!=RuntimePlatform.WebGLPlayer) Screen.fullScreen = Data.fullscreen;
             foreach (var marker in Object.FindObjectsByType<PlayerDirectionIndicator>()) { marker.ShowIndicators = Data.indicators; marker.ShowDistances = Data.distances; }
         }
         public static bool Save() { Apply(true); var ok = SaveManager.Write("settings.json", Data); Feedback = ok ? "Opciones guardadas" : SaveManager.LastError; return ok; }

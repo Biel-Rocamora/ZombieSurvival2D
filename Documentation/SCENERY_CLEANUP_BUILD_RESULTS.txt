@@ -1,0 +1,5 @@
+STREET BUILD PASSED
+2026-12-18T17:44:09.4010398+01:00
+Windows x64, Development; MainMenu, NetworkTest, LocalTest.
+Archive: Builds/ZombieSurvival2D-Escenario-Limpio-LAN.zip
+Size: 88777967 bytes

@@ -1,0 +1,5 @@
+STREET BUILD PASSED
+2026-12-18T19:37:38.8375215+01:00
+Windows x64, Development; MainMenu, NetworkTest, LocalTest.
+Archive: Builds/ZombieSurvival2D-Personajes-Modernos-LAN.zip
+Size: 91067663 bytes

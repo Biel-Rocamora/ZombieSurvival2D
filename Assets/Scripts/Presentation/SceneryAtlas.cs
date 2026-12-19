@@ -43,7 +43,7 @@ namespace ZombieSurvival.Presentation
         }
         public static string Name(MapTheme theme, int kind)
         {
-            var names = theme == MapTheme.City ? new[] { "Coche calcinado", "Autobus abandonado", "Camion accidentado", "Edificio derrumbado", "Marquesina destrozada", "Barricada urbana" }
+            var names = theme == MapTheme.City ? new[] { "Coche calcinado", "Autobus abandonado", "Camion accidentado", "Mobiliario y escombros interiores", "Marquesina destrozada", "Barricada urbana" }
                 : theme == MapTheme.Hospital ? new[] { "Cama y monitor", "Mesa de quirofano", "Escaner medico", "Recepcion", "Ambulancia", "Armario de farmacia" }
                 : new[] { "Tanque abandonado", "Torre de guardia", "Puesto de sacos", "Tienda de suministros", "Vehiculo blindado", "Cajas de municion" };
             return names[kind];

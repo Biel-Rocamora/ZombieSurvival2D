@@ -1,0 +1,4 @@
+2026-12-18T19:36:29.9692253+01:00
+PASS: eight distinct paintings (two survivors, six zombie types), all ten poses, finite skin vertices, unchanged gameplay transforms/colliders.
+PASS: walking deforms limbs continuously; 357 vertices per actor; contact shadows/appearance checked in captures.
+MODERN ACTORS PASSED

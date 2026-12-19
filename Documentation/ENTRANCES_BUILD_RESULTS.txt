@@ -1,0 +1,5 @@
+STREET BUILD PASSED
+2026-12-19T15:27:50.2675599+01:00
+Windows x64, Development; MainMenu, NetworkTest, LocalTest.
+Archive: Builds/ZombieSurvival2D-Entradas-Limpias-LAN.zip
+Size: 89677405 bytes

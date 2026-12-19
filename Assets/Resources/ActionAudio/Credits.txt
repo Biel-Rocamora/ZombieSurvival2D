@@ -1,0 +1,11 @@
+Weapon shots: Q009, "Q009's weapon sounds".
+https://opengameart.org/content/q009s-weapon-sounds
+License: Creative Commons Attribution-ShareAlike 3.0 Unported.
+https://creativecommons.org/licenses/by-sa/3.0/
+Selected original OGG files are redistributed unchanged. See Q009-License.txt.
+This license applies to these audio assets; other project assets retain their licenses.
+
+Concrete footsteps, stone impacts and body impacts: Kenney, "Impact Sounds".
+https://kenney.nl/assets/impact-sounds
+License: Creative Commons CC0 1.0 Universal. See Kenney-License.txt.
+Selected original OGG files are redistributed unchanged.

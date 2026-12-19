@@ -1,0 +1,4 @@
+2026-12-18T22:25:30.5878717+01:00
+PASS: four survivor palettes and six zombie forms; 16 independent parts; ten poses; no portrait mesh or physics changes.
+PASS: forward/backward/strafe/diagonal at 2.5, 4.5 and 6.5 units/s; 1185 planted-foot contacts; aim stays upright through 360 degrees; hand remains at the weapon grip.
+ARTICULATED ACTORS PASSED

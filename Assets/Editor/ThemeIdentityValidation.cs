@@ -107,13 +107,7 @@ namespace ZombieSurvival.Editor
                         Require(art != null && art.bounds.size.x <= prop.width + 0.05f && art.bounds.size.y <= prop.height + 0.05f && Mathf.Max(art.bounds.size.x / prop.width, art.bounds.size.y / prop.height) > 0.99f && Mathf.Abs(art.transform.localScale.x - art.transform.localScale.y) < 0.0001f, "Illustration stretched or does not fit its reserved footprint");
                     }
                     var dressing = builder.GetComponentInChildren<RuinedSceneDressing>(); Require(dressing != null && dressing.MarkCount > 100, "Themed street/ward/compound dressing missing");
-                    Require(dressing.SignBounds.Count >= (theme == MapTheme.Hospital ? 12 : 4), "Missing contextual signs");
-                    foreach (var sign in dressing.SignBounds)
-                    {
-                        Require(sign.xMin >= 1 && sign.yMin >= 1 && sign.xMax <= local.Map.width - 1 && sign.yMax <= local.Map.height - 1, "Sign outside map");
-                        foreach (var prop in local.Map.props) Require(!sign.Overlaps(new Rect(prop.x, prop.y, prop.width, prop.height)), "Sign covers scenery object");
-                        foreach (var cell in local.Map.shopCells) Require(!sign.Contains(new Vector2(cell.x + 0.5f, cell.y + 0.5f)), "Sign covers shop");
-                    }
+                    Require(dressing.SignBounds.Count == 0 && dressing.GetComponentsInChildren<TextMesh>().Length == 0, "World name signs remain");
                     if (theme == MapTheme.City)
                     {
                         Require(dressing.CrossingBounds.Count == 16, "Missing crossing approaches");
@@ -123,7 +117,7 @@ namespace ZombieSurvival.Editor
                                     Require(local.Map.Open(x, y) && MapPlacementRules.CitySurface(local.Map, x, y) == 0, "Crosswalk extends onto pavement or building");
                     }
                     Require(typeof(AmmoSupplyWorld).GetMethod("OnGUI", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance) == null, "Ammo still draws floating labels");
-                    report.AppendLine("PASS: " + theme + ": signs stay inside map, clear of objects/shops; " + dressing.CrossingBounds.Count + " crossings on carriageway; pictorial supply stations");
+                    report.AppendLine("PASS: " + theme + ": no world name signs; " + dressing.CrossingBounds.Count + " crossings on carriageway; pictorial supply stations");
                     var camera = local.Cameras[0]; camera.GetComponent<PlayerCameraController>().enabled = false;
                     var originalViewport = camera.rect;
                     foreach (var count in new[] { 1, 2, 3, 4 }) foreach (var viewport in SplitScreenLayout.ForCount(count))

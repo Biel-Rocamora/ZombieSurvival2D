@@ -1,0 +1,5 @@
+STREET BUILD PASSED
+2026-12-18T20:03:15.4721038+01:00
+Windows x64, Development; MainMenu, NetworkTest, LocalTest.
+Archive: Builds/ZombieSurvival2D-Personajes-Articulados-LAN.zip
+Size: 88792226 bytes

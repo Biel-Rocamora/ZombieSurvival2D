@@ -27,16 +27,25 @@ namespace ZombieSurvival.Persistence
         public static string LastError { get; private set; }
         public static T Read<T>(string file) where T : new()
         {
+#if UNITY_WEBGL && !UNITY_EDITOR
+            try { LastError=null;return JsonUtility.FromJson<T>(PlayerPrefs.GetString("ZS.Profile."+file,"{}"))??new T(); }
+            catch(Exception e){LastError="No se pudo leer el perfil: "+e.Message;return new T();}
+#else
             try { LastError = null; var path = Path.Combine(Root, file); return File.Exists(path) ? JsonUtility.FromJson<T>(File.ReadAllText(path)) ?? new T() : new T(); }
             catch (Exception e) when (e is IOException || e is UnauthorizedAccessException || e is ArgumentException) { LastError = "No se pudo leer " + file + ": " + e.Message; return new T(); }
+#endif
         }
         public static bool Write<T>(string file, T value)
         {
             try
             {
+#if UNITY_WEBGL && !UNITY_EDITOR
+                PlayerPrefs.SetString("ZS.Profile."+file,JsonUtility.ToJson(value));PlayerPrefs.Save();
+#else
                 Directory.CreateDirectory(Root); var path = Path.Combine(Root, file); var temp = path + ".tmp";
                 File.WriteAllText(temp, JsonUtility.ToJson(value, true));
                 if (File.Exists(path)) File.Replace(temp, path, path + ".bak"); else File.Move(temp, path);
+#endif
                 LastError = null; return true;
             }
             catch (Exception e) when (e is IOException || e is UnauthorizedAccessException) { LastError = "No se pudo guardar: " + e.Message; return false; }

@@ -1,0 +1,8 @@
+STREET BUILD PASSED
+2026-12-18T22:26:41.0372412+01:00
+Windows x64, Development; MainMenu, NetworkTest, LocalTest.
+Archive: Builds/ZombieSurvival2D-Pies-y-Sonidos-LAN.zip
+Size: 89675899 bytes
+ZIP integrity verified; Assembly-CSharp matches packaged build.
+SHA256: 49bec3e1e82e36c4306f704efa46dcc2b1e1a1eb496f380d1261e181ae330388
+Audio credits and full licenses included.

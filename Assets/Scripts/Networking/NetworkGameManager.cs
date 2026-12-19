@@ -375,7 +375,7 @@ namespace ZombieSurvival.Networking
                 if (IsPlaying && (!TestMode || WaveTestMode)) waves.Tick(Time.deltaTime);
                 foreach (var actor in players.Values) if (!IsPlaying || Time.realtimeSinceStartup - actor.LastInput > 0.25f) actor.GetComponent<PlayerController2D>().SetMovementInput(Vector2.zero, false);
                 snapshotTime -= Time.unscaledDeltaTime;
-                if (snapshotTime <= 0) { snapshotTime = 1f / (ZombieSurvival.UI.SettingsUI.Data?.synchronizationHz ?? 10); Latest = Capture(); Broadcast("snapshot", JsonUtility.ToJson(Latest)); }
+                if (snapshotTime <= 0) { snapshotTime = 1f / (IsPlaying ? ZombieSurvival.UI.SettingsUI.Data?.synchronizationHz ?? 10 : 2); Latest = Capture(); Broadcast("snapshot", JsonUtility.ToJson(Latest)); }
             }
             if (!TestMode) ReadInput();
         }

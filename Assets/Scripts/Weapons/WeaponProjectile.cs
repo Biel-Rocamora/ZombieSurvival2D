@@ -48,9 +48,10 @@ namespace ZombieSurvival.Weapons
             foreach (var hit in hits)
             {
                 if (Ignore(hit.collider, instigator)) continue;
-                if (!cosmetic) hit.collider.GetComponentInParent<IDamageable>()?.ReceiveDamage(
+                var target=hit.collider.GetComponentInParent<IDamageable>();
+                if (!cosmetic) target?.ReceiveDamage(
                     new DamageInfo(instigator, damage, hit.point, direction, true));
-                world.Impact(hit.point);
+                world.Impact(hit.point, target != null);
                 Finish();
                 return;
             }

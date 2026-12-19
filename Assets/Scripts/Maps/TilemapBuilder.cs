@@ -55,7 +55,7 @@ namespace ZombieSurvival.Maps
                     var cx = i % map.width; var cy = i / map.width;
                     surface = MapPlacementRules.CitySurface(map, cx, cy) == 0 ? 0 : 1;
                 }
-                ground[i] = map.floors[i] || props[i] ? IllustratedArt.Floor(map.theme, surface) : null;
+                ground[i] = map.floors[i] || props[i] ? IllustratedArt.Floor(map.theme, surface, i % map.width, i / map.width) : null;
                 var x = i % map.width; var y = i / map.width;
                 var mask = (map.Open(x, y + 1) ? 1 : 0) | (map.Open(x + 1, y) ? 2 : 0) |
                     (map.Open(x, y - 1) ? 4 : 0) | (map.Open(x - 1, y) ? 8 : 0);

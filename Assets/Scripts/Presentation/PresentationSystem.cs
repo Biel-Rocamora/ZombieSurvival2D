@@ -51,10 +51,10 @@ namespace ZombieSurvival.Presentation
             music = gameObject.AddComponent<AudioSource>(); music.playOnAwake = false; music.loop = true;
         }
         private void OnDestroy() { if (worlds.TryGetValue(gameObject.scene, out var value) && value == this) worlds.Remove(gameObject.scene); }
-        public static void Emit(GameObject context, Cue cue, Vector2 position, Vector2 direction = default, bool replicate = true)
+        public static void Emit(GameObject context, Cue cue, Vector2 position, Vector2 direction = default, bool replicate = true, AudioFamily audioFamily = AudioFamily.Default)
         {
             if (context == null) return; var system = For(context.scene); if (system == null || system.library == null) return;
-            var message = new VisualEvent { cue = cue, position = position, direction = direction }; system.Play(message);
+            var message = new VisualEvent { cue = cue, position = position, direction = direction, audioFamily = audioFamily }; system.Play(message);
             if (replicate && system.network != null && system.network.Session.Manager.IsServer) system.network.SendVisual(message);
         }
         public void Receive(VisualEvent message)
@@ -65,7 +65,7 @@ namespace ZombieSurvival.Presentation
         private static bool Finite(Vector2 p) => !float.IsNaN(p.x) && !float.IsNaN(p.y) && !float.IsInfinity(p.x) && !float.IsInfinity(p.y);
         public void Play(VisualEvent message)
         {
-            if (library == null) return; EventCount++; Sound(message.cue, message.position);
+            if (library == null) return; EventCount++; Sound(message.cue, message.position, message.audioFamily);
             if (message.cue == Cue.Hurt || message.cue == Cue.Heal || message.cue == Cue.Attack)
                 foreach (var actor in UnityEngine.Object.FindObjectsByType<ActorPresentation>())
                     if (actor.gameObject.scene == gameObject.scene && Vector2.Distance(actor.transform.position, message.position) < 0.6f)
@@ -82,7 +82,8 @@ namespace ZombieSurvival.Presentation
             if (message.cue == Cue.Shot || message.cue == Cue.Explosion || message.cue == Cue.Heal || message.cue == Cue.Spawn)
                 Particle(message.position, Vector2.zero, new Color(color.r, color.g, color.b, 0.5f), message.cue == Cue.Explosion ? 3 : 0.7f, 0.14f, true);
             if (message.cue == Cue.Shot) Particle(message.position, (message.direction == Vector2.zero ? Vector2.right : new Vector2(message.direction.y, -message.direction.x)) * 1.4f, new Color(0.9f, 0.72f, 0.3f), 0.045f, 0.8f, false);
-            if (message.cue == Cue.Death) { Particle(message.position, Vector2.zero, new Color(0.45f, 0.1f, 0.2f), 1, 0.6f, false); particles[(particleIndex - 1) % particles.Length].sprite = library.zombieFrames[(int)ActorPose.Dead * 2 + 1]; }
+            // The actor now performs its own fall; do not spawn the old cartoon corpse on top.
+            if (message.cue == Cue.Death) Particle(message.position, Vector2.zero, new Color(0.32f, 0.12f, 0.09f, 0.55f), 0.45f, 0.65f, false);
         }
         private void Particle(Vector2 point, Vector2 heading, Color color, float scale, float seconds, bool glow)
         {
@@ -90,9 +91,12 @@ namespace ZombieSurvival.Presentation
             particles[i].color = color; particles[i].transform.position = point; particles[i].transform.localScale = Vector3.one * scale;
             particles[i].transform.rotation = Quaternion.Euler(0, 0, i * 47); velocity[i] = heading; life[i] = duration[i] = seconds; particles[i].gameObject.SetActive(true);
         }
-        private void Sound(Cue cue, Vector2 point)
+        private void Sound(Cue cue, Vector2 point, AudioFamily family)
         {
-            var index = (int)cue; if (index >= library.sounds.Length || library.sounds[index] == null) return;
+            var index = (int)cue;
+            var clip = ActionAudio.Pick(cue,family);
+            if(clip==null)clip=index<library.sounds.Length?library.sounds[index]:null;
+            if(clip==null)return;
             var settings = SettingsUI.Data; var gain = settings?.effectsVolume ?? 0.8f;
             var distance = float.MaxValue; var pan = 0f;
             if (cameraBuffer.Length < Camera.allCamerasCount) cameraBuffer = new Camera[Camera.allCamerasCount];
@@ -105,10 +109,10 @@ namespace ZombieSurvival.Presentation
             }
             }
             var ui = cue == Cue.Button || cue == Cue.Victory || cue == Cue.Defeat;
-            var volume = gain * (ui ? 0.6f : Mathf.Clamp01(1 - distance / 24) * (cue == Cue.Step ? 0.17f : 0.5f));
+            var volume = gain * (ui ? 0.6f : Mathf.Clamp01(1 - distance / 24) * (cue == Cue.Step ? 0.32f : cue == Cue.Shot ? 0.72f : 0.5f));
             if (volume <= 0) return; PlayedSounds++;
             if (Application.isBatchMode) return;
-            var voice = voices[voiceIndex++ % voices.Length]; voice.Stop(); voice.clip = library.sounds[index]; voice.volume = volume; voice.panStereo = ui ? 0 : pan; voice.pitch = 1; voice.Play();
+            var voice = voices[voiceIndex++ % voices.Length]; voice.Stop(); voice.clip = clip; voice.volume = volume; voice.panStereo = ui ? 0 : pan; voice.pitch = cue==Cue.Step?0.97f+(EventCount%7)*0.01f:1; voice.Play();
         }
         public void Tick(float seconds)
         {

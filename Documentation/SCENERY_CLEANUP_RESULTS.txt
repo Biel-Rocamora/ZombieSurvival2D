@@ -1,0 +1,5 @@
+PASS: City: 100 layouts, no world name signs, unchanged map/checksum.
+PASS: Hospital: 100 layouts, no world name signs, unchanged map/checksum.
+PASS: Military: 100 layouts, no world name signs, unchanged map/checksum.
+PASS: both stations have transparent outer margins; city interior uses furniture instead of the building atlas.
+SCENERY CLEANUP PASSED

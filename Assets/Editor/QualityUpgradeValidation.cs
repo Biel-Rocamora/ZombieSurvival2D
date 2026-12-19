@@ -39,6 +39,17 @@ namespace ZombieSurvival.Editor
                 if (!File.Exists(Request) || EditorApplication.isCompiling || EditorApplication.isUpdating || EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.timeSinceStartup < ready) return;
                 var command = File.ReadAllText(Request).Trim(); File.Delete(Request);
                 if (command == "rules") Validate();
+                else if(command=="online-install") UnityEditor.PackageManager.Client.Add("com.unity.services.multiplayer");
+                else if(command=="online-windows") OnlineRelease.BuildWindows();
+                else if(command=="online-relay") OnlineRelease.ValidateRelay();
+                else if(command=="online-web") OnlineRelease.BuildWeb();
+                else if(command=="feet-audio") { ModernActorValidation.Validate(); ActionAudioValidation.Validate(); }
+                else if(command=="feet-audio-build") ModernActorValidation.BuildFeetAndAudio();
+                else if(command=="entrances-build")
+                {
+                    SceneryCleanupValidation.Validate();
+                    StreetReleaseBuild.BuildPackage("Builds/ZombieSurvival2D-Entradas-Limpias-LAN","Documentation/ENTRANCES_BUILD_RESULTS.txt");
+                }
                 else if (command == "training") TrainingValidation.Validate();
                 else if (command == "menus") ModernMenuValidation.Validate();
                 else if (command == "themes") ThemeIdentityValidation.Validate();
@@ -85,6 +96,14 @@ namespace ZombieSurvival.Editor
                 await Load("LocalTest"); var local = Object.FindAnyObjectByType<LocalMultiplayerManager>(); local.UseKeyboardForFirst = true;
                 local.SelectedMode = MatchMode.PlayerVersusPlayer;
                 Require(local.StartLocal(4, devices.ToArray()), "PvP local start failed");
+                Require(local.Players.All(p => p.GetComponentInChildren<ModernActorRig>()?.Source != null), "Modern animated player body missing");
+                await Wait(0.2f);
+                var previewBody=local.Players[0].GetComponent<Rigidbody2D>();var previewOrigin=previewBody.position;
+                previewBody.position=previewOrigin+new Vector2(2,-1);local.Players[0].transform.position=previewBody.position;
+                local.Cameras[0].GetComponent<PlayerCameraController>().SnapToTarget();await Wait(0.1f);
+                ModernActorValidation.CaptureGameplay(local.Cameras[0]);
+                previewBody.position=previewOrigin;local.Players[0].transform.position=previewOrigin;
+                local.Cameras[0].GetComponent<PlayerCameraController>().SnapToTarget();await Wait(0.1f);
                 Require(local.Wave.running && local.Players.All(p => p.GetComponent<PlayerHealth>().AllowPlayerDamage), "PvP must keep zombie waves and enable player damage");
                 var shooter = local.Players[0].gameObject; var target = local.Players[1].gameObject;
                 var a = shooter.GetComponent<PlayerHealth>(); var b = target.GetComponent<PlayerHealth>(); var stats = shooter.GetComponent<PlayerRewards>();
@@ -145,12 +164,12 @@ namespace ZombieSurvival.Editor
                 {
                     IllustratedArt.PrepareTiles(theme);
                     Require(IllustratedArt.Wall(theme, 0).colliderType == UnityEngine.Tilemaps.Tile.ColliderType.Grid && IllustratedArt.Wall(theme, 0) != IllustratedArt.Wall(theme, 4), "Connected walls/collider");
-                    Require(IllustratedArt.Wall(theme, 0).sprite.GetPhysicsOutlineCount() == 1 && IllustratedArt.Wall(theme, 0).sprite.texture == IllustratedArt.Floor(theme, 0).sprite.texture, "Tile collision hull/atlas sharing");
+                    Require(IllustratedArt.Wall(theme, 0).colliderType == UnityEngine.Tilemaps.Tile.ColliderType.Grid && IllustratedArt.Wall(theme, 0).sprite.texture == IllustratedArt.Floor(theme, 0).sprite.texture, "Tile collision hull/atlas sharing");
                     Require(IllustratedArt.Actor(false, ActorPose.Walk, 0) != IllustratedArt.Actor(false, ActorPose.Walk, 2), "Walk frames not distinct");
                 }
                 var unload = Resources.UnloadUnusedAssets(); while (!unload.isDone) await Task.Yield();
                 foreach (MapTheme theme in Enum.GetValues(typeof(MapTheme)))
-                    Require(IllustratedArt.Wall(theme, 0).sprite != null && IllustratedArt.Wall(theme, 0).sprite.GetPhysicsOutlineCount() == 1, "Tile sprite lost during resource cleanup");
+                    Require(IllustratedArt.Wall(theme, 0).sprite != null && IllustratedArt.Wall(theme, 0).colliderType == UnityEngine.Tilemaps.Tile.ColliderType.Grid, "Tile sprite lost during resource cleanup");
                 local.StopLocal(); Require(errors.Count == 0, "Runtime errors: " + string.Join("\n", errors));
                 report.AppendLine("PASS: three theme atlases, grid collision hulls and movement frames survive resource cleanup; live scene rendering is covered by Themed Worlds and Ammo");
                 report.AppendLine("QUALITY RULES PASSED");

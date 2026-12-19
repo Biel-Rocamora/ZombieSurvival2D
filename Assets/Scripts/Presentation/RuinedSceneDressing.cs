@@ -10,13 +10,10 @@ namespace ZombieSurvival.Presentation
         private readonly List<int> triangles = new List<int>();
         private readonly List<Color> colors = new List<Color>();
         private readonly List<SpriteRenderer> lamps = new List<SpriteRenderer>();
-        private readonly List<Mesh> signMeshes = new List<Mesh>();
-        private readonly List<MeshRenderer> signPanels = new List<MeshRenderer>();
         public readonly List<Rect> SignBounds = new List<Rect>();
         public readonly List<Rect> CrossingBounds = new List<Rect>();
         private Mesh mesh;
         private Material paint;
-        private Font font;
         private MapDescription map;
         private bool clipWeather;
         private int weatherZone;
@@ -24,7 +21,7 @@ namespace ZombieSurvival.Presentation
         private static Color C(uint value, float alpha = 1) { var c = IllustratedArt.Hex(value); c.a = alpha; return c; }
         public void Build(MapDescription description, Material material)
         {
-            map = description; font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            map = description;
             if (map.theme == MapTheme.City) City(); else if (map.theme == MapTheme.Hospital) Hospital(); else Military();
             Weathering();
             var obj = new GameObject("Batched road markings, damage and vegetation", typeof(MeshFilter), typeof(MeshRenderer)); obj.transform.SetParent(transform, false);
@@ -35,7 +32,6 @@ namespace ZombieSurvival.Presentation
             obj.GetComponent<MeshFilter>().sharedMesh = mesh;
             paint = new Material(material) { name = "Scenery paint", mainTexture = Texture2D.whiteTexture, hideFlags = HideFlags.DontSaveInEditor | HideFlags.DontSaveInBuild };
             var renderer = obj.GetComponent<MeshRenderer>(); renderer.sharedMaterial = paint; renderer.sortingOrder = -6;
-            foreach (var panel in signPanels) panel.sharedMaterial = paint;
         }
         private void City()
         {
@@ -69,23 +65,14 @@ namespace ZombieSurvival.Presentation
                     StreetDrain(new Vector2(x + side * (hx + 0.18f), y - hy - 3.1f), true);
                     StreetDrain(new Vector2(x - hx - 3.1f, y + side * (hy + 0.18f)), false);
                 }
-                // Street plates belong to the pavement, not the centre of an intersection.
-                PavementSign(x + hx + 3.2f, y + hy + 1.35f, "CALLE " + (System.Array.IndexOf(ys, y) + 1).ToString("00"));
             }
             foreach (var room in map.rooms)
             {
-                RoomSign(room,
-                    room.role == 0 ? "MERCADO - CERRADO" : room.role == 1 ? "VIVIENDAS" : "CARGA / APARCAMIENTO", C(0x514132), C(0xD9B371));
                 if (room.role == 2)
                 {
                     for (var x = room.x + 1; x < room.x + room.width - 2; x += 3)
                     { Rect(x, room.y + 1, 0.08f, Mathf.Min(4, room.height - 2), C(0xB8B8A0, 0.6f)); }
                     continue;
-                }
-                // Boarded windows, alternating along the real building footprint.
-                for (var x = room.x + 2; x < room.x + room.width - 2; x += 4)
-                {
-                    Rect(x, room.y - 0.75f, 1.8f, 0.5f, C(0x142D31)); Line(new Vector2(x, room.y - 0.7f), new Vector2(x + 1.8f, room.y - 0.25f), 0.14f, C(0xA47C4D));
                 }
             }
             foreach (var prop in map.props)
@@ -116,8 +103,6 @@ namespace ZombieSurvival.Presentation
             for (var i = 0; i < map.rooms.Length; i++)
             {
                 var room = map.rooms[i]; var accent = room.role == 2 ? red : room.role == 1 ? blue : green;
-                RoomSign(room,
-                    room.role == 0 ? "URGENCIAS / " + (i + 1).ToString("00") : room.role == 1 ? "QUIROFANO / UCI" : "DIAGNOSTICO / AISLAMIENTO", accent, C(0xF4E9D1));
                 var entrance = new Vector2(room.x - 1 + (room.width + 2) / 2 + 0.5f, room.y - 0.5f);
                 Rect(entrance.x - 1.5f, entrance.y, 3, 0.4f, accent);
                 Cross(new Vector2(room.x + 1.5f, room.y + room.height - 2.5f), 1.0f, accent);
@@ -146,8 +131,6 @@ namespace ZombieSurvival.Presentation
             Outline(1.6f, 1.6f, map.width - 3.2f, map.height - 3.2f, 0.1f, C(0xB6BBA6));
             foreach (var room in map.rooms)
             {
-                RoomSign(room,
-                    room.role == 0 ? "BARRACONES" : room.role == 1 ? "ARMERIA / SUMINISTROS" : "PUESTO DE MANDO", C(0x313D32), yellow);
                 for (var x = room.x; x < room.x + room.width; x++) Rect(x, room.y - 1.2f, 0.45f, 0.35f, (x % 2 == 0) ? yellow : C(0x28322C));
             }
             for (var i = 0; i < map.playerSpawns.Length; i++)
@@ -286,65 +269,6 @@ namespace ZombieSurvival.Presentation
                 if (GroundClear(segment, true)) Rect(segment.x, segment.y, segment.width, segment.height, color);
             }
         }
-        private void PavementSign(float x, float y, string text)
-        {
-            foreach (var offset in new[] { 0f, 5.2f, -5.2f })
-            {
-                var bounds = new Rect(x + offset - 2.4f, y - 0.32f, 4.8f, 0.64f);
-                if (!GroundClear(bounds)) continue;
-                var pavement = true;
-                for (var py = Mathf.FloorToInt(bounds.yMin); py <= Mathf.FloorToInt(bounds.yMax); py++)
-                    for (var px = Mathf.FloorToInt(bounds.xMin); px <= Mathf.FloorToInt(bounds.xMax); px++) if (MapPlacementRules.CitySurface(map, px, py) != 1) pavement = false;
-                if (!pavement) continue;
-                var clear = true;
-                foreach (var cell in map.shopCells) if (bounds.Overlaps(new Rect(cell.x - 0.5f, cell.y - 0.5f, 2, 2))) clear = false;
-                foreach (var cell in map.playerSpawns) if (bounds.Overlaps(new Rect(cell.x - 0.5f, cell.y - 0.5f, 2, 2))) clear = false;
-                if (!clear) continue;
-                Sign(bounds.center.x, bounds.center.y, bounds.width, bounds.height, text, C(0x214D49), C(0xE2D6AF)); return;
-            }
-        }
-        private void RoomSign(MapRoom room, string text, Color background, Color foreground)
-        {
-            if (map.theme == MapTheme.City && room.role == 2)
-            {
-                var bounds = new Rect(room.x + 0.3f, room.y + room.height - 1.0f, Mathf.Min(8, room.width - 0.6f), 0.64f);
-                if (GroundClear(bounds)) Sign(bounds.center.x, bounds.center.y, bounds.width, bounds.height, text, background, foreground);
-                return;
-            }
-            // Use an actual uninterrupted wall run. Never cover the central doorway.
-            var best = new Rect();
-            foreach (var y in new[] { room.y + room.height, room.y - 1 })
-            {
-                var start = -1;
-                for (var x = room.x - 1; x <= room.x + room.width + 1; x++)
-                {
-                    var solid = x <= room.x + room.width && !map.Open(x, y);
-                    if (solid && start < 0) start = x;
-                    if (solid || start < 0) continue;
-                    if (x - start > best.width) best = new Rect(start, y, x - start, 1);
-                    start = -1;
-                }
-            }
-            if (best.width < 1.5f) return;
-            Sign(best.center.x, best.center.y, Mathf.Min(9, best.width - 0.25f), 0.66f, text, background, foreground);
-        }
-        private void Sign(float x, float y, float w, float h, string text, Color background, Color foreground)
-        {
-            SignBounds.Add(new Rect(x - w / 2, y - h / 2, w, h));
-            var panel = new GameObject("Mounted sign panel", typeof(MeshFilter), typeof(MeshRenderer)); panel.transform.SetParent(transform, false);
-            var panelMesh = new Mesh { name = "Sign panel", hideFlags = HideFlags.DontSaveInEditor | HideFlags.DontSaveInBuild };
-            panelMesh.vertices = new[] { new Vector3(x - w / 2, y - h / 2), new Vector3(x + w / 2, y - h / 2), new Vector3(x + w / 2, y + h / 2), new Vector3(x - w / 2, y + h / 2) };
-            panelMesh.triangles = new[] { 0, 2, 1, 0, 3, 2 }; panelMesh.uv = new Vector2[4];
-            var tint = QualitySettings.activeColorSpace == ColorSpace.Linear ? background.linear : background;
-            panelMesh.colors = new[] { tint, tint, tint, tint }; panelMesh.RecalculateBounds();
-            panel.GetComponent<MeshFilter>().sharedMesh = panelMesh; var panelRenderer = panel.GetComponent<MeshRenderer>(); panelRenderer.sortingOrder = 2;
-            signMeshes.Add(panelMesh); signPanels.Add(panelRenderer);
-            var obj = new GameObject(text, typeof(TextMesh)); obj.transform.SetParent(transform, false); obj.transform.localPosition = new Vector3(x, y, 0);
-            var label = obj.GetComponent<TextMesh>(); label.text = text; label.font = font; label.fontSize = 64; label.characterSize = 0.1f;
-            label.anchor = TextAnchor.MiddleCenter; label.alignment = TextAlignment.Center; label.color = foreground;
-            var renderer = obj.GetComponent<MeshRenderer>(); renderer.sharedMaterial = font.material; renderer.sortingOrder = 3;
-            var bounds = renderer.bounds.size; if (bounds.x > 0 && bounds.y > 0) obj.transform.localScale = Vector3.one * Mathf.Min(w * 0.9f / bounds.x, h * 0.68f / bounds.y);
-        }
         private void Lamp(Vector2 point, Color color, float size)
         {
             if (lamps.Count >= 12) return;
@@ -357,7 +281,7 @@ namespace ZombieSurvival.Presentation
             var reduced = UI.SettingsUI.Data?.reducedEffects == true;
             for (var i = 0; i < lamps.Count; i++) { var color = lamps[i].color; color.a = reduced ? 0.5f : 0.42f + Mathf.Sin(Time.time * 2.4f + i * 3) * 0.13f; lamps[i].color = color; }
         }
-        private void OnDestroy() { Release(mesh); foreach (var sign in signMeshes) Release(sign); Release(paint); }
+        private void OnDestroy() { Release(mesh); Release(paint); }
         private static void Release(Object resource)
         { if (resource != null) { if (Application.isPlaying) Destroy(resource); else DestroyImmediate(resource); } }
         private void Rect(float x, float y, float w, float h, Color color)

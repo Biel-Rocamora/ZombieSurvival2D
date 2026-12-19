@@ -28,21 +28,21 @@ namespace ZombieSurvival.Presentation
         public static void PrepareTiles(MapTheme theme)
         {
             var healthy = atlases.TryGetValue(theme, out var cached) && cached != null;
-            for (var i = 0; i < 22 && healthy; i++)
+            for (var i = 0; i < 112 && healthy; i++)
             {
-                var key = i < 6 ? (int)theme * 100 + i : 1000 + (int)theme * 100 + i - 6;
+                var key = i < 96 ? FloorKey(theme, i / 16, i % 16) : 1000 + (int)theme * 100 + i - 96;
                 healthy = tiles.TryGetValue(key, out var tile) && tile != null && tile.sprite != null && tileSprites.TryGetValue(key, out var sprite) && sprite != null;
             }
             if (healthy) return;
             // Rebuild source canvases together; a surviving packed atlas cannot be
             // used as the source texture of an individual tile when repacking.
-            for (var i = 0; i < 22; i++)
+            for (var i = 0; i < 112; i++)
             {
-                var key = i < 6 ? (int)theme * 100 + i : 1000 + (int)theme * 100 + i - 6;
+                var key = i < 96 ? FloorKey(theme, i / 16, i % 16) : 1000 + (int)theme * 100 + i - 96;
                 tiles.Remove(key); tileSprites.Remove(key);
             }
-            var bank = new Tile[22]; var sources = new Texture2D[22];
-            for (var i = 0; i < bank.Length; i++) { bank[i] = i < 6 ? Floor(theme, i) : Wall(theme, i - 6); sources[i] = bank[i].sprite.texture; }
+            var bank = new Tile[112]; var sources = new Texture2D[112];
+            for (var i = 0; i < bank.Length; i++) { bank[i] = i < 96 ? Floor(theme, i / 16, i % 4, i % 16 / 4) : Wall(theme, i - 96); sources[i] = bank[i].sprite.texture; }
             var atlas = new Texture2D(2, 2, TextureFormat.RGBA32, false) { name = "Illustrated " + theme + " tile atlas", filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp, hideFlags = RuntimeAssetFlags };
             var regions = atlas.PackTextures(sources, 2, 1024, false);
             // Extrude one texel into atlas padding to prevent dark grid seams
@@ -65,9 +65,9 @@ namespace ZombieSurvival.Presentation
                 var previous = bank[i].sprite; var uv = regions[i];
                 bank[i].sprite = Sprite.Create(atlas, new Rect(uv.x * atlas.width, uv.y * atlas.height, uv.width * atlas.width, uv.height * atlas.height), Vector2.one * 0.5f, uv.width * atlas.width, 0, SpriteMeshType.FullRect);
                 bank[i].sprite.name = previous.name; bank[i].sprite.hideFlags = RuntimeAssetFlags;
-                var key = i < 6 ? (int)theme * 100 + i : 1000 + (int)theme * 100 + i - 6;
+                var key = i < 96 ? FloorKey(theme, i / 16, i % 16) : 1000 + (int)theme * 100 + i - 96;
                 tileSprites[key] = bank[i].sprite;
-                bank[i].sprite.OverridePhysicsOutline(new List<Vector2[]> { new[] { new Vector2(-0.5f, -0.5f), new Vector2(-0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, -0.5f) } });
+                // Walls use Tile.ColliderType.Grid; sprites need no custom physics outline.
                 if (Application.isPlaying) { Object.Destroy(previous); Object.Destroy(sources[i]); }
                 else { Object.DestroyImmediate(previous); Object.DestroyImmediate(sources[i]); }
             }
@@ -76,14 +76,22 @@ namespace ZombieSurvival.Presentation
             atlas.Apply(false, false); atlases[theme] = atlas;
         }
 
-        public static Tile Floor(MapTheme theme, int surface)
+        private static int FloorKey(MapTheme theme, int surface, int phase) => (int)theme * 10000 + surface * 16 + phase;
+        public static Tile Floor(MapTheme theme, int surface, int cellX = 0, int cellY = 0)
         {
-            var key = (int)theme * 100 + surface;
+            var phaseX = ((cellX % 4) + 4) % 4; var phaseY = ((cellY % 4) + 4) % 4;
+            var key = FloorKey(theme, surface, phaseX + phaseY * 4);
             if (tiles.TryGetValue(key, out var cached) && cached != null && cached.sprite != null) return cached;
             var exterior = theme == MapTheme.City ? Hex(0x30393B) : theme == MapTheme.Hospital ? Hex(0xB4C0B7) : Hex(0x726952);
             var interior = theme == MapTheme.City ? surface == 2 ? Hex(0x816D54) : surface == 3 ? Hex(0x6B7772) : Hex(0x5F6260) : theme == MapTheme.Hospital ? surface == 2 ? Hex(0x93B5AA) : surface == 3 ? Hex(0x577F7C) : Hex(0xB1A791) : surface == 2 ? Hex(0x6C6250) : surface == 3 ? Hex(0x565D5A) : Hex(0x465657);
             var basis = surface >= 2 ? interior : surface == 1 ? theme == MapTheme.City ? Hex(0x8B8D7D) : theme == MapTheme.Military ? Hex(0x777A6A) : exterior : exterior;
             var c = new Canvas(64, 64);
+            if (PaintedWorldArt.HasMaterials)
+            {
+                c.Fill((x, y) => PaintedWorldArt.Material(theme, Mathf.Min(surface, 4), (phaseX + (x + 0.5f) / 64f) / 4f, (phaseY + (y + 0.5f) / 64f) / 4f));
+                var painted = Tile(c.Sprite("Painted " + theme + " material " + surface + " phase " + (phaseX + phaseY * 4), 64, true), false);
+                tileSprites[key] = painted.sprite; return tiles[key] = painted;
+            }
             c.Fill((x, y) => { var hash = unchecked((uint)((int)x * 73856093 ^ (int)y * 19349663)); return Color.Lerp(basis, hash % 2 == 0 ? Color.white : Color.black, (hash % 23) / 650f); });
             if (theme == MapTheme.Hospital || theme == MapTheme.City && surface == 1)
             {
@@ -102,8 +110,9 @@ namespace ZombieSurvival.Presentation
             if (tiles.TryGetValue(key, out var cached) && cached != null && cached.sprite != null) return cached;
             var fill = theme == MapTheme.City ? Hex(0x645A4E) : theme == MapTheme.Hospital ? Hex(0x52726F) : Hex(0x595F49);
             var c = new Canvas(64, 64);
-            c.Fill((x, y) => Color.Lerp(fill, Ink, 0.035f));
-            if (theme == MapTheme.City) for (var y = 0; y < 64; y += 16) { c.Box(0, y, 64, 1, Color.Lerp(fill, Ink, 0.2f)); c.Box(y % 32 == 0 ? 17 : 47, y, 1, 16, Color.Lerp(fill, Ink, 0.2f)); }
+            var paintedWall = PaintedWorldArt.HasMaterials;
+            c.Fill((x, y) => paintedWall ? PaintedWorldArt.Material(theme, 5, (x + 0.5f) / 64f, (y + 0.5f) / 64f) : Color.Lerp(fill, Ink, 0.035f));
+            if (!paintedWall && theme == MapTheme.City) for (var y = 0; y < 64; y += 16) { c.Box(0, y, 64, 1, Color.Lerp(fill, Ink, 0.2f)); c.Box(y % 32 == 0 ? 17 : 47, y, 1, 16, Color.Lerp(fill, Ink, 0.2f)); }
             if ((mask & 1) != 0) { c.Box(0, 61, 64, 3, Ink); c.Box(0, 58, 64, 3, Color.Lerp(fill, Color.white, 0.35f)); }
             if ((mask & 2) != 0) { c.Box(61, 0, 3, 64, Ink); c.Box(58, 0, 3, 64, Color.Lerp(fill, Ink, 0.2f)); }
             if ((mask & 4) != 0) { c.Box(0, 0, 64, 10, Ink); c.Box(0, 3, 64, 7, Color.Lerp(fill, Ink, 0.5f)); }
@@ -113,6 +122,8 @@ namespace ZombieSurvival.Presentation
 
         public static Sprite Prop(MapTheme theme, int kind)
         {
+            // City slot 3 is placed inside rooms: a complete building is not interior furniture.
+            if (theme == MapTheme.City && kind == 3) return InteriorDebris();
             var painted = SceneryAtlas.Get(theme, kind); if (painted != null) return painted;
             var key = 2000 + (int)theme * 100 + kind;
             if (sprites.TryGetValue(key, out var cached) && cached != null) return cached;
@@ -151,27 +162,75 @@ namespace ZombieSurvival.Presentation
         {
             var key = shop ? 3000 : 3001;
             if (sprites.TryGetValue(key, out var cached) && cached != null) return cached;
-            var c = new Canvas(128, 128); var accent = shop ? Hex(0xE6AE66) : Hex(0x81C4BD);
-            c.Ellipse(64, 59, 57, 48, new Color(accent.r, accent.g, accent.b, 0.14f));
-            c.Panel(22, 24, 84, 72, 10, accent); c.Panel(28, 30, 72, 57, 7, Hex(0x40585B));
+            var c = new Canvas(192, 192);
+            var wood = Hex(0x866344); var brass = Hex(0xC4A466); var steel = Hex(0x81918B);
+            // Only a short contact shadow under the object: no surrounding colored disc.
+            c.Round(24, 24, 148, 129, 8, new Color(0.06f, 0.07f, 0.06f, 0.28f));
             if (shop)
             {
-                // Striped market canopy, counter and goods: identifiable without a word label.
-                c.Panel(29, 68, 70, 27, 4, Hex(0xF1D9AB));
-                for (var x = 30; x < 95; x += 22) c.Box(x, 70, 11, 23, Hex(0xCC7755));
-                c.Box(30, 36, 5, 33, accent); c.Box(93, 36, 5, 33, accent);
-                c.Panel(37, 39, 52, 16, 3, Hex(0x9C704A));
-                c.Box(42, 56, 23, 5, Hex(0xDCE2CA)); c.Box(46, 49, 5, 10, Hex(0xDCE2CA));
-                c.Box(74, 56, 6, 14, Hex(0xA6C2A3)); c.Box(70, 60, 14, 6, Hex(0xA6C2A3));
-                c.Ellipse(84, 36, 8, 8, Hex(0xF1CC72)); c.Ellipse(84, 36, 4, 4, Hex(0xA7773C));
+                // Salvaged trader's counter, striped canvas and displayed equipment.
+                c.Panel(24, 32, 144, 126, 5, wood);
+                for (var x = 35; x < 165; x += 22) c.Box(x, 38, 2, 112, Hex(0x543F30));
+                c.Panel(33, 54, 126, 66, 3, Hex(0x3E4B43));
+                c.Panel(34, 127, 124, 38, 4, Hex(0xC2B28D));
+                for (var x = 37; x < 153; x += 30)
+                {
+                    c.Box(x, 131, 14, 29, Hex(0x9A5845));
+                    c.Round(x, 123, 14, 10, 3, Hex(0x754536));
+                }
+                c.Box(39, 162, 114, 2, Hex(0xDED0AA));
+                c.Panel(28, 42, 8, 90, 2, Hex(0x645A43)); c.Panel(156, 42, 8, 90, 2, Hex(0x645A43));
+                // Rifle across the felt worktop, knife, medical pouch and spare magazine.
+                c.Limb(49, 96, 123, 96, 5, Ink); c.Limb(78, 97, 135, 97, 2, steel);
+                c.Panel(48, 89, 26, 12, 2, wood); c.Panel(82, 83, 9, 15, 2, Hex(0x53615D));
+                c.Limb(48, 67, 74, 67, 3, brass); c.Limb(75, 67, 96, 67, 3, steel);
+                c.Panel(118, 64, 28, 22, 4, Hex(0x78836A)); c.Box(130, 68, 4, 14, Hex(0xD1CCAF)); c.Box(125, 73, 14, 4, Hex(0xD1CCAF));
+                c.Panel(24, 31, 144, 14, 3, Hex(0x5E4937));
+                c.Ellipse(111, 44, 9, 9, Ink); c.Ellipse(111, 45, 7, 7, brass); c.Ellipse(111, 45, 4, 4, Hex(0xDCC58E));
             }
             else
             {
-                c.Box(30, 32, 5, 49, accent); c.Box(93, 32, 5, 49, accent);
-                c.Panel(47, 91, 34, 9, 3, Hex(0x40585B));
-                for (var x = 40; x < 90; x += 20) { c.Panel(x, 40, 13, 32, 3, Hex(0xD6B67E)); c.Ellipse(x + 6.5f, 74, 6, 9, Hex(0xE8D4A0)); c.Box(x + 1, 41, 11, 3, Hex(0x9D7849)); }
+                // Open olive steel ammunition chest, hinged lid and cartridge trays.
+                c.Panel(29, 120, 134, 43, 5, Hex(0x727A52));
+                c.Panel(38, 128, 116, 26, 3, Hex(0x48523D));
+                c.Panel(68, 160, 56, 11, 3, Hex(0x59634C)); c.Box(77, 162, 38, 5, Ink);
+                c.Panel(24, 37, 144, 88, 6, Hex(0x68734D));
+                c.Panel(33, 52, 126, 65, 3, Hex(0x303B32));
+                foreach (var y in new[] { 57, 86 }) for (var x = 43; x <= 143; x += 20)
+                {
+                    c.Panel(x, y, 11, 23, 3, Hex(0x92753D));
+                    c.Box(x + 2, y + 3, 3, 15, brass); c.Ellipse(x + 5.5f, y + 22, 4.5f, 6, Hex(0xB37A4B));
+                    c.Box(x + 1, y + 1, 9, 3, Hex(0xD5BD83));
+                }
+                c.Panel(24, 32, 144, 21, 4, Hex(0x535F41));
+                foreach (var x in new[] { 32, 151 }) c.Panel(x, 38, 8, 77, 2, steel);
+                foreach (var x in new[] { 51, 132 }) c.Panel(x, 117, 10, 11, 2, Hex(0x9C9C7D));
+                c.Panel(75, 34, 42, 12, 2, Ink); c.Box(80, 36, 32, 5, steel);
             }
-            return sprites[key] = c.Sprite(shop ? "Illustrated shop" : "Illustrated ammo", 80);
+            foreach (var x in new[] { 29, 163 }) foreach (var y in new[] { 39, 117 }) c.Ellipse(x, y, 2, 2, steel);
+            c.Patina(shop ? 31u : 71u);
+            return sprites[key] = c.Sprite(shop ? "Salvaged trader counter" : "Open ammunition chest", 120);
+        }
+
+        private static Sprite InteriorDebris()
+        {
+            const int key = 2303;
+            if (sprites.TryGetValue(key, out var cached) && cached != null) return cached;
+            var c = new Canvas(256, 256); var wood = Hex(0x796149); var cloth = Hex(0x606B5A);
+            c.Round(12, 14, 233, 222, 8, new Color(0.04f, 0.05f, 0.04f, 0.24f));
+            // Broken shelving and a battered sofa cover the existing four-cell obstacle.
+            c.Panel(16, 136, 224, 102, 4, wood);
+            foreach (var x in new[] { 24, 88, 158, 228 }) c.Box(x, 143, 4, 86, Hex(0x423D30));
+            c.Box(23, 182, 208, 6, Hex(0xAA8A5E));
+            for (var x = 29; x < 220; x += 18) c.Panel(x, 192, 11, 31 - x % 9, 1, x % 3 == 0 ? cloth : Hex(0xA17D53));
+            c.Panel(20, 20, 213, 106, 12, Hex(0x424B40));
+            c.Panel(32, 34, 78, 71, 8, cloth); c.Panel(118, 34, 78, 71, 8, Hex(0x70735B));
+            c.Panel(22, 26, 17, 91, 5, Hex(0x838068)); c.Panel(202, 26, 20, 91, 5, Hex(0x77785E));
+            c.Limb(126, 45, 161, 67, 3, Ink); c.Limb(156, 65, 174, 60, 2, Hex(0xA59670));
+            c.Limb(38, 145, 146, 132, 7, Ink); c.Limb(38, 146, 146, 133, 4, Hex(0xA4885D));
+            c.Panel(175, 143, 43, 28, 3, Hex(0x948D73));
+            c.Patina(107);
+            return sprites[key] = c.Sprite("Ruined interior furniture", 64);
         }
 
         public static Sprite Weapon(Weapons.WeaponData weapon)
@@ -230,10 +289,20 @@ namespace ZombieSurvival.Presentation
             tile.colliderType = solid ? UnityEngine.Tilemaps.Tile.ColliderType.Grid : UnityEngine.Tilemaps.Tile.ColliderType.None; return tile;
         }
 
-        private sealed class Canvas
+        internal sealed class Canvas
         {
             private readonly int width, height; private readonly Color[] pixels;
             public Canvas(int w, int h) { width = w; height = h; pixels = new Color[w * h]; }
+            public void Patina(uint seed)
+            {
+                for (var y = 0; y < height; y++) for (var x = 0; x < width; x++)
+                {
+                    var i = y * width + x; var color = pixels[i]; if (color.a < 0.95f) continue;
+                    var hash = unchecked((uint)(x * 73856093 ^ y * 19349663) ^ seed);
+                    var shade = 0.96f + hash % 11 * 0.006f + (Mathf.PerlinNoise(x * 0.06f, y * 0.06f) - 0.5f) * 0.12f;
+                    color.r *= shade; color.g *= shade; color.b *= shade; pixels[i] = color;
+                }
+            }
             public void Fill(System.Func<float, float, Color> color) { for (var y = 0; y < height; y++) for (var x = 0; x < width; x++) pixels[y * width + x] = color(x, y); }
             private void Shape(float x0, float y0, float x1, float y1, Color color, System.Func<float, float, float> distance)
             {
@@ -246,6 +315,22 @@ namespace ZombieSurvival.Presentation
                     }
             }
             public void Box(float x, float y, float w, float h, Color color) => Round(x, y, w, h, 0, color);
+            public void Polygon(Vector2[] outline, Color color)
+            {
+                var min=outline[0];var max=min;
+                foreach(var p in outline){min=Vector2.Min(min,p);max=Vector2.Max(max,p);}
+                Shape(min.x,min.y,max.x,max.y,color,(x,y)=>
+                {
+                    var point=new Vector2(x,y);var inside=false;var distance=float.MaxValue;
+                    for(var i=0;i<outline.Length;i++)
+                    {
+                        var a=outline[i];var b=outline[(i+1)%outline.Length];var delta=b-a;
+                        distance=Mathf.Min(distance,Vector2.Distance(point,a+delta*Mathf.Clamp01(Vector2.Dot(point-a,delta)/Mathf.Max(0.001f,delta.sqrMagnitude))));
+                        if((a.y>y)!=(b.y>y)&&x<(b.x-a.x)*(y-a.y)/(b.y-a.y)+a.x)inside=!inside;
+                    }
+                    return inside?-distance:distance;
+                });
+            }
             public void Round(float x, float y, float w, float h, float radius, Color color)
             {
                 if (w <= 0 || h <= 0) return; var r = Mathf.Min(radius, Mathf.Min(w, h) / 2);

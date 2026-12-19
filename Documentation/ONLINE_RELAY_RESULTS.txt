@@ -1,0 +1,16 @@
+2026-12-19T16:28:14.3640975+01:00
+{
+    "success": true,
+    "detail": "Relay: two players, ready lobby, live match, matching map and wave snapshots [DTLS]",
+    "checksum": "06c1ee636c7d213741a5175c71fd095baa3e6c31f71e5e770dddd99663b67e23",
+    "role": "host",
+    "players": 2
+}
+{
+    "success": true,
+    "detail": "Relay: two players, ready lobby, live match, matching map and wave snapshots [DTLS]",
+    "checksum": "06c1ee636c7d213741a5175c71fd095baa3e6c31f71e5e770dddd99663b67e23",
+    "role": "client",
+    "players": 2
+}
+RELAY INTERNET PASSED: two Windows processes communicate through the live Relay service over DTLS, including map checksum, ready state and live match snapshots. Browser WSS and separate physical networks remain unverified.

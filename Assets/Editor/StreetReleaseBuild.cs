@@ -18,6 +18,12 @@ namespace ZombieSurvival.Editor
             if (EditorApplication.isPlayingOrWillChangePlaymode)
                 throw new InvalidOperationException("Sal de Play antes de crear la build.");
             StreetVisualValidation.Validate();
+            BuildPackage(Folder, "Documentation/STREET_BUILD_RESULTS.txt");
+        }
+
+        public static void BuildPackage(string folder, string reportPath)
+        {
+            var archive = folder + ".zip";
             var report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
             {
                 scenes = new[]
@@ -27,20 +33,22 @@ namespace ZombieSurvival.Editor
                     CompleteProjectGenerator.Root + "/Scenes/LocalTest.unity"
                 },
                 target = BuildTarget.StandaloneWindows64,
-                locationPathName = Folder + "/ZombieSurvival2D.exe",
+                locationPathName = folder + "/ZombieSurvival2D.exe",
                 options = BuildOptions.Development
             });
             if (report.summary.result != BuildResult.Succeeded)
                 throw new InvalidOperationException("Street build failed: " + report.summary.result);
-            var pending = Archive + ".pending";
+            var credits=Path.Combine(folder,"Audio-Credits");Directory.CreateDirectory(credits);
+            foreach(var file in Directory.GetFiles("Assets/Resources/ActionAudio","*.txt"))File.Copy(file,Path.Combine(credits,Path.GetFileName(file)),true);
+            var pending = archive + ".pending";
             if (File.Exists(pending)) File.Delete(pending);
-            ZipFile.CreateFromDirectory(Folder, pending, System.IO.Compression.CompressionLevel.Optimal, true);
-            File.Copy(pending, Archive, true); File.Delete(pending);
-            File.WriteAllText("Documentation/STREET_BUILD_RESULTS.txt",
+            ZipFile.CreateFromDirectory(folder, pending, System.IO.Compression.CompressionLevel.Optimal, true);
+            File.Copy(pending, archive, true); File.Delete(pending);
+            File.WriteAllText(reportPath,
                 "STREET BUILD PASSED\n" + DateTimeOffset.Now.ToString("O") + "\n" +
                 "Windows x64, Development; MainMenu, NetworkTest, LocalTest.\n" +
-                "Archive: " + Archive + "\nSize: " + new FileInfo(Archive).Length + " bytes\n");
-            Debug.Log("STREET BUILD PASSED: " + Path.GetFullPath(Archive));
+                "Archive: " + archive + "\nSize: " + new FileInfo(archive).Length + " bytes\n");
+            Debug.Log("WINDOWS BUILD PASSED: " + Path.GetFullPath(archive));
         }
     }
 }

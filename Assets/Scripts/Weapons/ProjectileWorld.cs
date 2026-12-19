@@ -82,9 +82,9 @@ namespace ZombieSurvival.Weapons
                 if (impactTimes[i] <= 0) impacts[i].gameObject.SetActive(false);
             }
         }
-        public void Impact(Vector2 point)
+        public void Impact(Vector2 point, bool flesh = false)
         {
-            Presentation.PresentationSystem.Emit(gameObject, Presentation.Cue.Impact, point, replicate: false);
+            Presentation.PresentationSystem.Emit(gameObject, Presentation.Cue.Impact, point, replicate: false, audioFamily: flesh ? Presentation.AudioFamily.Flesh : Presentation.AudioFamily.Default);
             if (impactSprite == null) return;
             var index = impactIndex++ % impacts.Length;
             if (impacts[index] == null)

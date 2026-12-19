@@ -17,6 +17,7 @@ namespace ZombieSurvival.Presentation
     {
         public int sequence;
         public Cue cue;
+        public AudioFamily audioFamily;
         public Vector2 position, direction;
     }
 }

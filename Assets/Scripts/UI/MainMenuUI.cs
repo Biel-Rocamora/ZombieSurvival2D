@@ -28,7 +28,7 @@ namespace ZombieSurvival.UI
         private static ZombieSurvival.Maps.MapTheme? pendingTraining;
         private static bool pendingTrainingKeyboard;
         public bool InGame => network != null ? network.IsPlaying : local != null && local.Running && local.Result == null;
-        public static bool IsVerification => Environment.GetCommandLineArgs().Contains("--zs-role");
+        public static bool IsVerification => Environment.GetCommandLineArgs().Contains("--zs-role") || Environment.GetCommandLineArgs().Contains("--zs-relay-test");
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] private static void Reset() { Instance = null; pendingPage = null; pendingTraining = null; }
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)] private static void Register() { SceneManager.sceneLoaded -= Loaded; SceneManager.sceneLoaded += Loaded; }
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)] private static void Initial() => Install();
@@ -187,7 +187,7 @@ namespace ZombieSurvival.UI
                 if (NeonUI.Button("ENTRENAMIENTO · 1 JUGADOR")) Navigate(MenuPage.Training);
                 if (NeonUI.Button("OPCIONES")) Navigate(MenuPage.Settings);
                 if (NeonUI.Button("ESTADÍSTICAS")) Navigate(MenuPage.Statistics); if (NeonUI.Button("CRÉDITOS")) Navigate(MenuPage.Credits);
-                if (NeonUI.Button("SALIR")) { if (Application.isEditor) quitMessage = "En Unity, detén Play para salir."; else Application.Quit(); }
+                if (NeonUI.Button("SALIR")) { if (Application.isEditor) quitMessage = "En Unity, detén Play para salir."; else if(Application.platform==RuntimePlatform.WebGLPlayer) quitMessage="Para salir, cierra la pestaña del navegador."; else Application.Quit(); }
                 if (!string.IsNullOrEmpty(quitMessage)) GUILayout.Label(quitMessage, NeonUI.Muted);
             }
             else
@@ -217,7 +217,7 @@ namespace ZombieSurvival.UI
             var cardH = compact ? Mathf.Clamp((Screen.height - 205) / 2, 70, 145) : 222;
             NeonUI.HomeHero(new Rect(left, top + (compact ? 0 : 35), compact ? width : width * .35f, compact ? 58 : 400), compact);
             if (NeonUI.ModeCard(new Rect(cardsX, cardsY, cardW, cardH), "RED LOCAL", "Reune a tu grupo y sobrevive en LAN.", "2 - 4", NeonUI.Cyan, 0)) OpenNetwork(false);
-            if (NeonUI.ModeCard(new Rect(cardsX + cardW + gap, cardsY, cardW, cardH), "ONLINE", "Conecta con tus amigos por IP.", "2 - 4", NeonUI.Lavender, 1)) OpenNetwork(true);
+            if (NeonUI.ModeCard(new Rect(cardsX + cardW + gap, cardsY, cardW, cardH), "ONLINE", "Crea una sala y comparte su codigo.", "2 - 4", NeonUI.Lavender, 1)) OpenNetwork(true);
             if (NeonUI.ModeCard(new Rect(cardsX, cardsY + cardH + gap, cardW, cardH), "PANTALLA DIVIDIDA", "Misma pantalla. Cada uno a su manera.", "2 - 4", NeonUI.Pink, 2)) OpenLocal();
             if (NeonUI.ModeCard(new Rect(cardsX + cardW + gap, cardsY + cardH + gap, cardW, cardH), "ENTRENAMIENTO", "Explora, equipa y prepara tus pruebas.", "SOLO", NeonUI.Gold, 3)) Navigate(MenuPage.Training);
             var footerY = cardsY + cardH * 2 + gap + (compact ? 18 : 32);
@@ -227,7 +227,7 @@ namespace ZombieSurvival.UI
             if (NeonUI.Button(new Rect(left + itemW + gap, footerY, itemW, itemH), "ESTADISTICAS")) Navigate(MenuPage.Statistics);
             if (NeonUI.Button(new Rect(left + (itemW + gap) * 2, footerY, itemW, itemH), "CREDITOS")) Navigate(MenuPage.Credits);
             if (NeonUI.Button(new Rect(left + (itemW + gap) * 3, footerY, itemW, itemH), "SALIR"))
-            { if (Application.isEditor) quitMessage = "En Unity, deten Play para salir."; else Application.Quit(); }
+            { if (Application.isEditor) quitMessage = "En Unity, deten Play para salir."; else if(Application.platform==RuntimePlatform.WebGLPlayer) quitMessage="Para salir, cierra la pestaña del navegador."; else Application.Quit(); }
             if (!string.IsNullOrEmpty(quitMessage)) GUI.Label(new Rect(left, footerY + 43, width, 24), quitMessage, NeonUI.Muted);
             if (Screen.height >= 600) GUI.Label(new Rect(left, Screen.height - 36, width, 24), "ZOMBIE SURVIVAL 2D     /     MUEVETE. RESISTE. REPITE.", NeonUI.Small);
         }

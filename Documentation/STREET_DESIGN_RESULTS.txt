@@ -1,5 +1,5 @@
-PASS: 48x48: matching artwork bounds, 16 crossings, unchanged checksum, border/spawn collision. Build 1059ms.
-PASS: 80x80: matching artwork bounds, 16 crossings, unchanged checksum, border/spawn collision. Build 1403ms.
-PASS: 128x128: matching artwork bounds, 16 crossings, unchanged checksum, border/spawn collision. Build 2799ms.
+PASS: 48x48: matching artwork bounds, 16 crossings, unchanged checksum, border/spawn collision. Build 631ms.
+PASS: 80x80: matching artwork bounds, 16 crossings, unchanged checksum, border/spawn collision. Build 1936ms.
+PASS: 128x128: matching artwork bounds, 16 crossings, unchanged checksum, border/spawn collision. Build 2566ms.
 PASS: hospital and military have no city surface after rebuilding.
 STREET DESIGN PASSED

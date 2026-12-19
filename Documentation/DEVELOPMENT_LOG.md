@@ -168,3 +168,41 @@ Cierre de senaletica: regresion de tienda, municion y PvP superada a las 20:41:0
 2026-12-18 - Mejora limitada a calles: superficie continua de asfalto, losas de acera, bordillos con juntas/sombra y cunetas; pintura vial desgastada y desagues despejados. Integrada en TilemapBuilder, sin alterar datos del mapa ni colisiones. Compilacion directa de juego/editor correcta. Ejecucion visual bloqueada por conexion rechazada al servicio de licencias de Unity; se incluye Validate Street Design para completar la comprobacion en el editor. Detalles y limites en STREET_DESIGN.md. Sin nueva build, commit ni push.
 
 2026-12-18 - Cierre de calles mediante control del escritorio: Unity abierto desde Hub, validacion 48/80/128 superada, capturas revisadas y build Windows empaquetada. ZIP verificado por CRC y DLL por SHA256. Play Mode comprobado con cambio Ciudad/Hospital/Ciudad y salida de Play. Inicio standalone bloqueado por timeout de aprobacion del control del PC. Se restaura solo la referencia temporal de preloadedAssets modificada por el proceso de build. Sin commit ni push.
+
+2026-12-18 - Limpieza visual solicitada: retirados nombres de calles/edificios en tres escenarios; el sprite de edificio asignado a interiores se sustituye por mobiliario destrozado sin cambiar las colisiones. Tienda y municion redibujadas, sin disco de color y sin letras. Se incorpora validacion de 300 mapas, margenes transparentes y ausencia de rotulos, mas empaquetado Windows propio. Se corrige una llamada redundante a contornos fisicos rechazada por Unity 6.7; las paredes siguen usando collider Grid.
+
+Cierre de limpieza visual: 300 mapas, ausencia de rotulos, muebles interiores y transparencias de estaciones correctos; regresion de tienda/municion/PvP superada. Build final a las 17:44:09 y ZIP completo verificado; no se ha hecho commit/push.
+
+2026-12-18 - Personajes: creado atlas original con dos supervivientes y seis zombis. Integracion de malla animada continua para extremidades, respiracion y acciones, sin modificar la fisica. Se detecta y corrige durante la prueba de partida la incompatibilidad de adjuntar MeshRenderer a un objeto con SpriteRenderer; la nueva piel reside en un hijo independiente. Se preserva el apuntado y los controladores de juego.
+
+Verificacion de personajes: ocho identidades/diez poses superadas; regresion de partida superada a las 19:35:54 con cuatro cuerpos animados activos y sin errores. Se revisan captura de marcha y captura real del mapa. Se inicia el empaquetado Windows de Personajes Modernos.
+
+Cierre de personajes: build Windows superada a las 19:37:38, ZIP final verificado por CRC y hash de ensamblado. Incluye todos los cambios previos del escenario. Se conserva el arte nuevo en Resources y se restaura la referencia temporal de build en ProjectSettings. Sin commit ni push.
+
+2026-12-18 - Correccion tras rechazo visual: se retira la imagen completa y se reemplaza por un modelo cenital de 16 piezas por actor. Pies apoyados en coordenadas mundiales, articulaciones conectadas, torso alineado con el apuntado y manos ligadas al arma. Pruebas de 1185 apoyos/giro 360 y regresion de partida superadas. Build Personajes-Articulados a las 20:03:15 verificada por CRC/hash; GIF de 78 cuadros para revisar el movimiento. Se restaura solo la referencia temporal de preloadedAssets. Sin commit ni push.
+
+
+## 2026-12-18 - Corrección de pies y nuevos efectos de sonido
+
+Se corrige la postura retrasada de ambos pies y se limita el giro de las punteras respecto al cuerpo. Se conserva el apoyo en el suelo al caminar, correr, retroceder y desplazarse lateralmente. Se redibuja la bota con puntera ancha y talón estrecho.
+
+Se incorporan 27 clips OGG de Kenney (CC0) y Q009 (CC BY-SA 3.0), con atribución y licencias incluidas en la build. Cuatro familias de disparo, cinco pasos de hormigón y dos tipos de impacto con cinco variantes cada uno sustituyen los antiguos sonidos tonales.
+
+Verificación: ModernActorValidation pasa 1185 comprobaciones de apoyo, recorridos en cinco direcciones a tres velocidades, giro completo y orientación de punteras. ActionAudioValidation verifica clips, variantes y serialización; QualityUpgradeValidation pasa daño de proyectiles real, tienda, munición, PvP y reinicio Survival. La muestra Audio-Preview.wav reúne los nuevos efectos; sus segmentos Q009 conservan licencia CC BY-SA 3.0 y sus segmentos Kenney CC0.
+
+
+## 2026-12-19 - Entradas sin paneles superpuestos
+
+Se elimina de RuinedSceneDressing.City el dibujo repetido de rectángulos verde oscuro con tablas diagonales marrones que aparecía frente a las fachadas y puertas. Se retira el elemento completo señalado por el usuario. Cambio exclusivamente visual; no altera el mapa ni sus colisiones.
+
+
+## 2026-12-19 - Online por Relay y exportacion web
+
+Se instala Web Build Support para Unity 6000.7.0f1 y Multiplayer Services 2.6.0. ONLINE usa autenticacion anonima y asignaciones Relay para anfitrion y tres invitados. Windows usa DTLS y navegador WSS a traves de Relay; LAN conserva UDP e IP. El menu permite crear sala, compartir codigo, unirse y cancelar solicitudes pendientes. Se invalida una solicitud al salir para evitar conexiones que terminen despues de abandonar el menu.
+
+Se adapta el perfil web a PlayerPrefs y se evita aplicar automaticamente pantalla completa al cargar opciones en navegador. Se añaden herramientas de compilacion Windows y Web/itch.io, junto con una prueba entre dos procesos que exige conexion Relay, mismo mapa, sala preparada, partida activa y snapshots de oleadas. Los resultados concretos se registran en ONLINE_*_RESULTS.txt.
+
+La publicacion sigue pendiente mientras no se verifique el acceso a itch.io. No se ha anunciado una URL publica ni se han aceptado nuevas condiciones de facturacion.
+
+
+Resultado final del bloque online: prueba real de dos procesos Windows por Relay/DTLS superada con sala preparada, mismo checksum y partida/oleadas activas. La exportacion Web termino correctamente y se verificaron integridad ZIP, index.html en raiz, limites de itch.io y servicio HTTP con MIME WebAssembly correcto. ZIP web: 30027975 bytes; SHA256 3e66f7e7b664b4adc559933b7c70c66d271b12facb2412ed74aaa800412bb288. La ejecucion en Chrome sigue pendiente: la autorizacion de control de esa aplicacion caduco. El usuario confirma que aun no tiene cuenta de itch.io; publicacion pendiente de crearla y acceder. No se afirma que la version web haya sido jugada ni publicada. La compilacion original termino antes de reiniciarla con generacion compacta; no se cambio esa opcion ni se repitio la build terminada.

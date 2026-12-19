@@ -1,0 +1,14 @@
+{
+  "zip": "Builds\\ZombieSurvival2D-Web-itch.zip",
+  "zip_bytes": 30027975,
+  "sha256": "3e66f7e7b664b4adc559933b7c70c66d271b12facb2412ed74aaa800412bb288",
+  "files": 22,
+  "extracted_bytes": 101708825,
+  "largest_file": 78032624,
+  "index_at_root": true,
+  "zip_integrity": "PASS",
+  "itch_limits": "PASS",
+  "browser_runtime": "NOT VERIFIED: Chrome app control approval timed out",
+  "published": false,
+  "http_package": "PASS"
+}
