@@ -1,3 +1,4 @@
+using L = ZombieSurvival.UI.GameLanguage;
 using System;
 using System.Linq;
 using UnityEngine;
@@ -90,7 +91,7 @@ namespace ZombieSurvival.Player
         }
         public void AdvanceUpgrade(UpgradeKind kind)
         {
-            if (Actor != null) feedback = Actor.GetComponent<PlayerUpgrades>().Advance(kind) ? "Mejora aplicada: " + ShopCatalog.UpgradeName(kind) : "Mejora al maximo.";
+            if (Actor != null) feedback = Actor.GetComponent<PlayerUpgrades>().Advance(kind) ? "Mejora aplicada: " + ShopCatalog.UpgradeKey(kind) : "Mejora al maximo.";
         }
         public void TeleportToShop()
         {
@@ -130,7 +131,7 @@ namespace ZombieSurvival.Player
             {
                 if (!PanelOpen)
                 {
-                    GUI.Label(new Rect(16, 110, 620, 30), "ENTRENAMIENTO | " + MapThemeLibrary.Name(local.Map.theme) + " | Zombis " + local.Spawner.ActiveCount + "/25", NeonUI.Small);
+                    GUI.Label(new Rect(16, 110, 620, 30), L.Text("ENTRENAMIENTO | ") + MapThemeLibrary.Name(local.Map.theme) + " | Zombis " + local.Spawner.ActiveCount + "/25", NeonUI.Small);
                     if (NeonUI.Button(new Rect(Screen.width - 225, 12, 213, 38), "F1 / SELECT")) OpenPanel();
                     return;
                 }
@@ -138,24 +139,24 @@ namespace ZombieSurvival.Player
                 NeonUI.Background(0);
                 var width = Mathf.Min(900, Screen.width - 24); var height = Mathf.Min(740, Screen.height - 24);
                 GUILayout.BeginArea(new Rect((Screen.width - width) / 2, (Screen.height - height) / 2, width, height), GUI.skin.box);
-                GUILayout.Label("ENTRENAMIENTO", NeonUI.Title);
-                GUILayout.Label("1 jugador | Simulacion pausada mientras usas el panel", NeonUI.Muted);
+                GUILayout.Label(L.Text("ENTRENAMIENTO"), NeonUI.Title);
+                GUILayout.Label(L.Text("1 jugador | Simulacion pausada mientras usas el panel"), NeonUI.Muted);
                 GUILayout.BeginHorizontal();
-                var labels = new[] { "MAPAS", "ZOMBIS", "ARMAS", "JUGADOR" };
+                var labels = new[] { L.Text("MAPAS"), L.Text("ZOMBIS"), L.Text("ARMAS"), L.Text("JUGADOR") };
                 for (var i = 0; i < labels.Length; i++) if (NeonUI.Button((tab == i ? "> " : "") + labels[i])) { tab = i; scroll = Vector2.zero; }
                 GUILayout.EndHorizontal();
                 scroll = GUILayout.BeginScrollView(scroll);
                 if (tab == 0)
                 {
-                    GUILayout.Label("Explora los tres entornos. Cambiar mapa o reiniciar restaura el jugador y elimina los zombis.", NeonUI.Muted);
+                    GUILayout.Label(L.Text("Explora los tres entornos. Cambiar mapa o reiniciar restaura el jugador y elimina los zombis."), NeonUI.Muted);
                     foreach (MapTheme theme in Enum.GetValues(typeof(MapTheme)))
-                        if (NeonUI.Button("CARGAR: " + MapThemeLibrary.Name(theme))) { ChangeMap(theme); GUIUtility.ExitGUI(); }
-                    if (NeonUI.Button("REINICIAR ENTRENAMIENTO")) { ChangeMap(local.Map.theme); GUIUtility.ExitGUI(); }
+                        if (NeonUI.Button(L.Text("CARGAR: ") + MapThemeLibrary.Name(theme))) { ChangeMap(theme); GUIUtility.ExitGUI(); }
+                    if (NeonUI.Button(L.Text("REINICIAR ENTRENAMIENTO"))) { ChangeMap(local.Map.theme); GUIUtility.ExitGUI(); }
                 }
                 if (tab == 1)
                 {
-                    var names = new[] { "Normal", "Corredor", "Tanque", "Toxico", "Explosivo", "Jefe" };
-                    GUILayout.Label("Tipo de zombi", NeonUI.Subtitle);
+                    var names = new[] { L.Text("Normal"), L.Text("Corredor"), L.Text("Tanque"), L.Text("Toxico"), L.Text("Explosivo"), L.Text("Jefe") };
+                    GUILayout.Label(L.Text("Tipo de zombi"), NeonUI.Subtitle);
                     for (var row = 0; row < 2; row++)
                     {
                         GUILayout.BeginHorizontal();
@@ -163,37 +164,37 @@ namespace ZombieSurvival.Player
                         GUILayout.EndHorizontal();
                     }
                     GUILayout.BeginHorizontal();
-                    foreach (var count in new[] { 1, 5, 10 }) if (NeonUI.Button((quantity == count ? "> " : "") + count + " zombis")) quantity = count;
+                    foreach (var count in new[] { 1, 5, 10 }) if (NeonUI.Button((quantity == count ? "> " : "") + count + L.Text(" zombis"))) quantity = count;
                     GUILayout.EndHorizontal();
-                    if (NeonUI.Button("GENERAR CERCA DEL JUGADOR")) { var made = local.SpawnTrainingZombies(zombieType, quantity); feedback = "Generados " + made + "/" + quantity + ". Maximo 25 vivos; se respetan paredes y distancia segura."; }
-                    if (NeonUI.Button(local.Wave.running ? "DETENER OLEADAS" : "ACTIVAR OLEADAS")) local.SetTrainingWaves(!local.Wave.running);
-                    if (NeonUI.Button("ELIMINAR ZOMBIS Y DETENER OLEADAS")) { local.ClearTrainingZombies(); feedback = "Zona despejada."; }
-                    GUILayout.Label("Vivos: " + local.Spawner.ActiveCount + "/25. Al cerrar el panel empezaran a moverse.", NeonUI.Muted);
+                    if (NeonUI.Button(L.Text("GENERAR CERCA DEL JUGADOR"))) { var made = local.SpawnTrainingZombies(zombieType, quantity); feedback = "Generados " + made + "/" + quantity + ". Maximo 25 vivos; se respetan paredes y distancia segura."; }
+                    if (NeonUI.Button(local.Wave.running ? L.Text("DETENER OLEADAS") : L.Text("ACTIVAR OLEADAS"))) local.SetTrainingWaves(!local.Wave.running);
+                    if (NeonUI.Button(L.Text("ELIMINAR ZOMBIS Y DETENER OLEADAS"))) { local.ClearTrainingZombies(); feedback = "Zona despejada."; }
+                    GUILayout.Label(L.Text("Vivos: ") + local.Spawner.ActiveCount + L.Text("/25. Al cerrar el panel empezaran a moverse."), NeonUI.Muted);
                 }
                 if (tab == 2)
                 {
-                    GUILayout.Label("Equipar gratis (reemplaza el arma de su ranura)", NeonUI.Muted);
-                    foreach (var weapon in Weapons) if (NeonUI.Button(weapon.displayName + " | Daño " + weapon.damage + " | Cargador " + weapon.magazineSize)) Equip(weapon);
-                    if (NeonUI.Button("LLENAR RESERVA")) Refill();
-                    if (NeonUI.Button("VACIAR ARMAS Y RESERVA")) EmptyAmmo();
-                    if (NeonUI.Button("RESERVA INFINITA: " + (UnlimitedReserve ? "SI" : "NO"))) SetUnlimitedReserve(!UnlimitedReserve);
-                    GUILayout.Label("La reserva infinita mantiene la recarga real del arma. Desactivala para comprobar las cajas y la tienda.", NeonUI.Muted);
+                    GUILayout.Label(L.Text("Equipar gratis (reemplaza el arma de su ranura)"), NeonUI.Muted);
+                    foreach (var weapon in Weapons) if (NeonUI.Button(L.Text(weapon.displayName) + L.Text(" | Daño ") + weapon.damage + L.Text(" | Cargador ") + weapon.magazineSize)) Equip(weapon);
+                    if (NeonUI.Button(L.Text("LLENAR RESERVA"))) Refill();
+                    if (NeonUI.Button(L.Text("VACIAR ARMAS Y RESERVA"))) EmptyAmmo();
+                    if (NeonUI.Button(L.Text("RESERVA INFINITA: ") + (UnlimitedReserve ? L.Text("SI") : L.Text("NO")))) SetUnlimitedReserve(!UnlimitedReserve);
+                    GUILayout.Label(L.Text("La reserva infinita mantiene la recarga real del arma. Desactivala para comprobar las cajas y la tienda."), NeonUI.Muted);
                 }
                 if (tab == 3)
                 {
-                    if (NeonUI.Button("INVULNERABILIDAD: " + (Invulnerable ? "SI" : "NO"))) SetInvulnerable(!Invulnerable);
-                    if (NeonUI.Button("CURAR / REAPARECER")) Heal();
-                    if (NeonUI.Button("RECIBIR 25 DE DAÑO")) TestDamage(25);
-                    if (NeonUI.Button("PROBAR MUERTE Y REAPARICION")) TestDamage(1000);
-                    if (NeonUI.Button("+10.000 MONEDAS")) GrantCoins();
-                    if (NeonUI.Button("IR A LA TIENDA")) TeleportToShop();
+                    if (NeonUI.Button(L.Text("INVULNERABILIDAD: ") + (Invulnerable ? L.Text("SI") : L.Text("NO")))) SetInvulnerable(!Invulnerable);
+                    if (NeonUI.Button(L.Text("CURAR / REAPARECER"))) Heal();
+                    if (NeonUI.Button(L.Text("RECIBIR 25 DE DAÑO"))) TestDamage(25);
+                    if (NeonUI.Button(L.Text("PROBAR MUERTE Y REAPARICION"))) TestDamage(1000);
+                    if (NeonUI.Button(L.Text("+10.000 MONEDAS"))) GrantCoins();
+                    if (NeonUI.Button(L.Text("IR A LA TIENDA"))) TeleportToShop();
                     foreach (UpgradeKind kind in Enum.GetValues(typeof(UpgradeKind)))
-                        if (NeonUI.Button(ShopCatalog.UpgradeName(kind) + " " + Actor.GetComponent<PlayerUpgrades>().Levels.Get(kind) + "/3: MEJORAR")) AdvanceUpgrade(kind);
-                    GUILayout.Label("Movimiento, carrera, esquiva, recarga, cuchillo, suministros y compras usan los controles normales. Si mueres reapareces a los cinco segundos.", NeonUI.Muted);
+                        if (NeonUI.Button(ShopCatalog.UpgradeName(kind) + " " + Actor.GetComponent<PlayerUpgrades>().Levels.Get(kind) + L.Text("/3: MEJORAR"))) AdvanceUpgrade(kind);
+                    GUILayout.Label(L.Text("Movimiento, carrera, esquiva, recarga, cuchillo, suministros y compras usan los controles normales. Si mueres reapareces a los cinco segundos."), NeonUI.Muted);
                 }
                 GUILayout.EndScrollView();
-                GUILayout.Label(feedback, NeonUI.Muted);
-                if (NeonUI.Button("VOLVER A PRACTICAR (F1 / SELECT)")) ClosePanel();
+                GUILayout.Label(L.Message(feedback), NeonUI.Muted);
+                if (NeonUI.Button(L.Text("VOLVER A PRACTICAR (F1 / SELECT)"))) ClosePanel();
                 GUILayout.EndArea();
             }
         }

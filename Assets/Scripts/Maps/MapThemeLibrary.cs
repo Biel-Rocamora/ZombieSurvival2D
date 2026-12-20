@@ -1,3 +1,4 @@
+using L = ZombieSurvival.UI.GameLanguage;
 using System;
 using UnityEngine;
 using UnityEngine.Tilemaps;
@@ -16,7 +17,7 @@ namespace ZombieSurvival.Maps
     {
         public MapThemeVisuals[] themes;
         public TileBase propCollider;
-        public static string Name(MapTheme theme) => theme == MapTheme.City ? "Ciudad abandonada" : theme == MapTheme.Hospital ? "Hospital infectado" : "Base militar";
+        public static string Name(MapTheme theme) => theme == MapTheme.City ? L.Text("Ciudad abandonada") : theme == MapTheme.Hospital ? L.Text("Hospital infectado") : L.Text("Base militar");
         public MapThemeVisuals Get(MapTheme theme) => Array.Find(themes, t => t.theme == theme);
     }
 }

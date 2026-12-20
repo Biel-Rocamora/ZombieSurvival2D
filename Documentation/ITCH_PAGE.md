@@ -5,6 +5,8 @@ Publicado el 19 de diciembre de 2026 como version en desarrollo, gratuita y juga
 URL publica: https://thexvandal.itch.io/zombie-survival-2d
 ID del proyecto: 5673493
 
+20-12-2026: se implementan catalan predeterminado y castellano seleccionable en el codigo fuente. La build publica sigue siendo la anterior; pendiente recompilar y reemplazar el ZIP tras resolver el arranque/licencia de Unity. Detalles: LANGUAGES.md.
+
 Verificacion: acceso publico comprobado en Chrome de incognito sin iniciar sesion. La build arranca desde itch.io. Dos pestanas de Chrome se conectaron mediante Unity Relay (WSS), sincronizaron ambos estados de preparado y entraron en la partida como J1 y J2. Prueba realizada en un solo ordenador; queda pendiente la prueba entre dos redes fisicas distintas.
 
 Cuenta de itch.io: TheXVandal

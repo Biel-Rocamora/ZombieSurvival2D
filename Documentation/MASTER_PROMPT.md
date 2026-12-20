@@ -29,9 +29,9 @@
 
 **Duración objetivo de las partidas:** Entre 5 y 12 minutos.
 
-**Idioma principal:** Español.
+**Idioma principal:** Catalán.
 
-**Idioma secundario:** Catalán.
+**Idioma secundario:** Castellano, seleccionable en la configuración del juego.
 
 ---
 

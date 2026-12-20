@@ -1,3 +1,4 @@
+using L = ZombieSurvival.UI.GameLanguage;
 using System;
 using System.Linq;
 using UnityEngine;
@@ -84,13 +85,13 @@ namespace ZombieSurvival.UI
                 var distance = NearestShop(out var point); var delta = point - (Vector2)transform.position;
                 var direction = Mathf.Abs(delta.x) > Mathf.Abs(delta.y) ? delta.x > 0 ? ">" : "<" : delta.y > 0 ? "^" : "v";
                 var key = keyboard ? SettingsUI.Data?.interactKey ?? "E" : SettingsUI.PadLabel(SettingsUI.Data?.padInteract ?? "buttonNorth");
-                if (!float.IsInfinity(distance)) NeonUI.Tag(new Rect(area.x + 8, area.yMax - 105, Mathf.Min(370, area.width - 16), 28), distance <= ShopService.InteractionDistance ? key + ": ABRIR TIENDA" : "TIENDA " + direction + " " + Mathf.CeilToInt(distance) + " m (acercate)", NeonUI.Cyan);
-                if (guidanceUntil > Time.unscaledTime) NeonUI.Tag(new Rect(area.x + 8, area.yMax - 138, Mathf.Min(440, area.width - 16), 28), Feedback, NeonUI.Cyan);
+                if (!float.IsInfinity(distance)) NeonUI.Tag(new Rect(area.x + 8, area.yMax - 105, Mathf.Min(370, area.width - 16), 28), distance <= ShopService.InteractionDistance ? key + L.Text(": ABRIR TIENDA") : L.Text("TIENDA ") + direction + " " + Mathf.CeilToInt(distance) + L.Text(" m (acercate)"), NeonUI.Cyan);
+                if (guidanceUntil > Time.unscaledTime) NeonUI.Tag(new Rect(area.x + 8, area.yMax - 138, Mathf.Min(440, area.width - 16), 28), GameLanguage.Message(Feedback), NeonUI.Cyan);
                 var supplies = ZombieSurvival.Gameplay.AmmoSupplyWorld.For(gameObject.scene);
-                if (supplies != null) GUI.Label(new Rect(area.x + 8, area.yMax - 75, area.width - 16, 24), "MUNICION GRATIS: " + Mathf.CeilToInt(supplies.Nearest(transform.position)) + " m", NeonUI.Small);
-                if (ammoFeedbackUntil > Time.unscaledTime) NeonUI.Tag(new Rect(area.x + 8, area.yMax - 170, Mathf.Min(460, area.width - 16), 28), ammoFeedback, NeonUI.Cyan);
+                if (supplies != null) GUI.Label(new Rect(area.x + 8, area.yMax - 75, area.width - 16, 24), L.Text("MUNICION GRATIS: ") + Mathf.CeilToInt(supplies.Nearest(transform.position)) + " m", NeonUI.Small);
+                if (ammoFeedbackUntil > Time.unscaledTime) NeonUI.Tag(new Rect(area.x + 8, area.yMax - 170, Mathf.Min(460, area.width - 16), 28), GameLanguage.Message(ammoFeedback), NeonUI.Cyan);
                 else if (inventory?.Current != null && !inventory.Current.Data.IsMelee && inventory.Current.Magazine + inventory.Current.Reserve == 0)
-                    NeonUI.Tag(new Rect(area.x + 8, area.yMax - 170, Mathf.Min(460, area.width - 16), 28), "SIN MUNICION: busca una caja turquesa", NeonUI.Cyan);
+                    NeonUI.Tag(new Rect(area.x + 8, area.yMax - 170, Mathf.Min(460, area.width - 16), 28), L.Text("SIN MUNICION: busca una caja turquesa"), NeonUI.Cyan);
                 return;
             }
             GUI.depth = -10;
@@ -101,20 +102,20 @@ namespace ZombieSurvival.UI
             GUI.Box(new Rect(8, top, area.width - 16, height), GUIContent.none);
             GUILayout.BeginArea(new Rect(16, top + 8, area.width - 32, Mathf.Max(24, height - 48)));
             scroll = GUILayout.BeginScrollView(scroll);
-            GUILayout.Label("TIENDA | Monedas " + coins() + (keyboard ? "" : " | A: comprar"));
-            replace = NeonUI.Toggle(replace, "Confirmar reemplazo de arma (LB)");
-            GUILayout.Label(Feedback);
+            GUILayout.Label(L.Text("TIENDA | Monedas ") + coins() + (keyboard ? "" : L.Text(" | A: comprar")));
+            replace = NeonUI.Toggle(replace, L.Text("Confirmar reemplazo de arma (LB)"));
+            GUILayout.Label(GameLanguage.Message(Feedback));
             var rows = catalog.Products(levels()).ToArray();
             for (var i = 0; i < rows.Length; i++)
             {
                 var product = rows[i]; var old = GUI.backgroundColor;
                 if (!keyboard && selected == i) GUI.backgroundColor = Color.yellow;
-                if (NeonUI.Button(product.label + " | " + product.price + " monedas", GUILayout.Height(26))) Buy(product.id, replace);
+                if (NeonUI.Button(GameLanguage.Text(product.label) + " | " + product.price + L.Text(" monedas"), GUILayout.Height(26))) Buy(product.id, replace);
                 GUI.backgroundColor = old; GUILayout.Label(product.detail, GUILayout.Height(30));
             }
             GUILayout.EndScrollView();
             GUILayout.EndArea();
-            if (NeonUI.Button(new Rect(16, top + height - 34, area.width - 32, 26), keyboard ? "CERRAR (" + (SettingsUI.Data?.interactKey ?? "E") + " / Esc)" : "CERRAR (Y / B)")) Close();
+            if (NeonUI.Button(new Rect(16, top + height - 34, area.width - 32, 26), keyboard ? L.Text("CERRAR (") + (SettingsUI.Data?.interactKey ?? "E") + " / Esc)" : L.Text("CERRAR (Y / B)"))) Close();
             GUI.enabled = oldEnabled; GUI.EndGroup();
         }
     }

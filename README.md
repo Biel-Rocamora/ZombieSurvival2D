@@ -260,3 +260,6 @@ Los botones de disparo, cuerpo a cuerpo, esquiva, recarga, carrera y tienda del 
 Los indicadores fuera de pantalla muestran numero/nombre y distancia en filas separadas, ademas de flechas con numero. La identificacion funciona sin depender solo del color. Los avisos importantes (oleada, municion/recarga, reaparicion y resultado) se muestran como texto. El juego no aplica sacudidas de camara.
 El anfitrion puede ajustar snapshots a 10-30 Hz (10 por defecto). A* reutiliza buffers por mapa y salida por zombi; los recálculos se escalonan en cinco grupos. Audio reutiliza el buffer de camaras; los efectos mantienen el pool fijo.
 Validacion: Tools > Zombie Survival > Validate Phase 15 Full Suite. Incluye opciones/teclado/mando virtual, menus, cuatro vistas con 25 enemigos vivos y regresiones de zombis, pantalla dividida, interfaz y cuatro procesos de red. Las mediciones del editor no certifican el rendimiento de una partida real en otros equipos. Guia: Documentation/PHASE15_ACCESSIBILITY_GUIDE.md.
+
+## Idiomas (20-12-2026)
+Catalan predeterminado y castellano seleccionable desde OPCIONS / OPCIONES > IDIOMA. La eleccion se guarda automaticamente en el perfil local. Implementacion y estado de las nuevas builds: Documentation/LANGUAGES.md.

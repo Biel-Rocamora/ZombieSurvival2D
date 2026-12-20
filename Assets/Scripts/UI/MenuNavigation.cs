@@ -1,3 +1,4 @@
+using L = ZombieSurvival.UI.GameLanguage;
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -64,14 +65,14 @@ namespace ZombieSurvival.UI
         }
         public static float Slider(float value, float min, float max)
         {
-            var index = Next(); if (Focused(index)) GUILayout.Label("< Ajustar con izquierda/derecha >", NeonUI.Small);
+            var index = Next(); if (Focused(index)) GUILayout.Label(L.Text("< Ajustar con izquierda/derecha >"), NeonUI.Small);
             value = GUILayout.HorizontalSlider(value, min, max); Reveal(index);
             if (Focused(index) && Event.current.type == EventType.Repaint) { value = Mathf.Clamp(value + horizontal * (max - min) / 20, min, max); horizontal = 0; }
             return value;
         }
         public static int Toolbar(int value, string[] labels)
         {
-            var index = Next(); if (Focused(index)) GUILayout.Label("< Seleccionar con izquierda/derecha >", NeonUI.Small);
+            var index = Next(); if (Focused(index)) GUILayout.Label(L.Text("< Seleccionar con izquierda/derecha >"), NeonUI.Small);
             value = GUILayout.Toolbar(value, labels); Reveal(index);
             if (Focused(index) && Event.current.type == EventType.Repaint) { value = (value + horizontal + labels.Length) % labels.Length; horizontal = 0; }
             return value;
@@ -81,7 +82,7 @@ namespace ZombieSurvival.UI
             var index = Next(); value = GUILayout.TextField(value, maxLength); Reveal(index);
             if (Focused(index))
             {
-                GUILayout.Label("< letra " + Alphabet[character] + " >   A: anadir   X: borrar", NeonUI.Small);
+                GUILayout.Label(L.Text("< letra ") + Alphabet[character] + L.Text(" >   A: anadir   X: borrar"), NeonUI.Small);
                 if (Event.current.type == EventType.Repaint)
                 {
                     character = (character + horizontal + Alphabet.Length) % Alphabet.Length; horizontal = 0;

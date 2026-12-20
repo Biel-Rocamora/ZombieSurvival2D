@@ -1,3 +1,4 @@
+using L = ZombieSurvival.UI.GameLanguage;
 using System;
 using ZombieSurvival.Zombies;
 namespace ZombieSurvival.Gameplay
@@ -7,8 +8,8 @@ namespace ZombieSurvival.Gameplay
         public int number, total, spawned, active;
         public bool running, resting;
         public float restRemaining;
-        public string Label => !running ? "" : resting ? "Descanso: " + Math.Ceiling(restRemaining) + "s | Siguiente oleada " + (number + 1)
-            : "Oleada " + number + " | Pendientes " + (total - spawned) + " | Vivos " + active;
+        public string Label => !running ? "" : resting ? L.Text("Descanso: ") + Math.Ceiling(restRemaining) + L.Text("s | Siguiente oleada ") + (number + 1)
+            : L.Text("Oleada ") + number + L.Text(" | Pendientes ") + (total - spawned) + L.Text(" | Vivos ") + active;
     }
     // Called only by the authority. Failed/blocked spawns do not consume the wave budget.
     public sealed class WaveDirector

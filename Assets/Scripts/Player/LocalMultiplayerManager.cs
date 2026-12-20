@@ -1,3 +1,4 @@
+using L = ZombieSurvival.UI.GameLanguage;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -165,13 +166,13 @@ namespace ZombieSurvival.Player
             if (Running && Result != null) { VictoryScreenUI.Draw(Result, StopLocal, () => StartLocal(players.Count, activeDevices)); return; }
             if (!Running)
             {
-                GUILayout.BeginArea(new Rect(15, 15, 520, 240), GUI.skin.box); GUILayout.Label("PANTALLA DIVIDIDA LOCAL");
-                SelectedTheme = (MapTheme)GUILayout.Toolbar((int)SelectedTheme, new[] { "Ciudad", "Hospital", "Base militar" });
+                GUILayout.BeginArea(new Rect(15, 15, 520, 240), GUI.skin.box); GUILayout.Label(L.Text("PANTALLA DIVIDIDA LOCAL"));
+                SelectedTheme = (MapTheme)GUILayout.Toolbar((int)SelectedTheme, new[] { L.Text("Ciudad"), "Hospital", L.Text("Base militar") });
                 selected = GUILayout.Toolbar(selected - 2, new[] { "2 jugadores", "3 jugadores", "4 jugadores" }) + 2;
                 UseKeyboardForFirst = GUILayout.Toggle(UseKeyboardForFirst, "J1 con teclado y ratón (desmarcar para solo mandos)");
-                GUILayout.Label(message); GUILayout.Label("Mandos detectados: " + Gamepad.all.Count);
-                if (GUILayout.Button("INICIAR")) StartLocal(selected);
-                if (GUILayout.Button("VOLVER A RED")) SceneManager.LoadScene("NetworkTest"); GUILayout.EndArea();
+                GUILayout.Label(L.Message(message)); GUILayout.Label(L.Text("Mandos detectados: ") + Gamepad.all.Count);
+                if (GUILayout.Button(L.Text("INICIAR"))) StartLocal(selected);
+                if (GUILayout.Button(L.Text("VOLVER A RED"))) SceneManager.LoadScene("NetworkTest"); GUILayout.EndArea();
             }
             else
             {
@@ -181,10 +182,10 @@ namespace ZombieSurvival.Player
                 }
                 if (AccessibleInput.Standings) VictoryScreenUI.DrawStandings(match.Standings(), ActiveMode);
                 GUILayout.BeginArea(new Rect(10, Screen.height - 42, Screen.width - 20, 38), GUI.skin.box); GUILayout.BeginHorizontal();
-                if (GUILayout.Button("Indicadores")) foreach (var camera in cameras) { var marker = camera.GetComponent<PlayerDirectionIndicator>(); marker.ShowIndicators = !marker.ShowIndicators; }
-                if (GUILayout.Button("Distancias")) foreach (var camera in cameras) { var marker = camera.GetComponent<PlayerDirectionIndicator>(); marker.ShowDistances = !marker.ShowDistances; }
-                if (GUILayout.Button("VOLVER AL MENÚ LOCAL")) StopLocal(); GUILayout.EndHorizontal(); GUILayout.EndArea();
-                foreach (var actor in players) if (!actor.GetComponent<LocalPlayerInput>().DeviceAvailable) GUI.Label(new Rect(10, Screen.height - 70, 500, 25), "J" + actor.Number + ": dispositivo desconectado");
+                if (GUILayout.Button(L.Text("Indicadores"))) foreach (var camera in cameras) { var marker = camera.GetComponent<PlayerDirectionIndicator>(); marker.ShowIndicators = !marker.ShowIndicators; }
+                if (GUILayout.Button(L.Text("Distancias"))) foreach (var camera in cameras) { var marker = camera.GetComponent<PlayerDirectionIndicator>(); marker.ShowDistances = !marker.ShowDistances; }
+                if (GUILayout.Button(L.Text("VOLVER AL MENÚ LOCAL"))) StopLocal(); GUILayout.EndHorizontal(); GUILayout.EndArea();
+                foreach (var actor in players) if (!actor.GetComponent<LocalPlayerInput>().DeviceAvailable) GUI.Label(new Rect(10, Screen.height - 70, 500, 25), "J" + actor.Number + L.Text(": dispositivo desconectado"));
             }
         }
     }

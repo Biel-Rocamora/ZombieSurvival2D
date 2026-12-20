@@ -1,3 +1,4 @@
+using L = ZombieSurvival.UI.GameLanguage;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -24,9 +25,9 @@ namespace ZombieSurvival.Gameplay
         public IEnumerable<ShopProduct> Products(UpgradeLevels levels)
         {
             foreach (var weapon in weapons) if (weapon != null && !weapon.IsMelee) yield return new ShopProduct { id = "weapon/" + weapon.name, label = weapon.displayName,
-                price = weapon.price, weapon = weapon, detail = "Daño " + weapon.damage + " | " + weapon.roundsPerMinute + " RPM | Cargador " + weapon.magazineSize + " | Reserva " + weapon.maxReserve };
-            yield return new ShopProduct { id = "ammo", label = "Munición", price = ammoPrice, detail = "Llenar reserva del arma equipada; no recarga el cargador" };
-            yield return new ShopProduct { id = "medkit", label = "Botiquín", price = medkitPrice, detail = "Recuperar 50 HP, hasta tu máximo" };
+                price = weapon.price, weapon = weapon, detail = L.Text("Daño ") + weapon.damage + " | " + weapon.roundsPerMinute + L.Text(" RPM | Cargador ") + weapon.magazineSize + L.Text(" | Reserva ") + weapon.maxReserve };
+            yield return new ShopProduct { id = "ammo", label = L.Text("Munición"), price = ammoPrice, detail = L.Text("Llenar reserva del arma equipada; no recarga el cargador") };
+            yield return new ShopProduct { id = "medkit", label = L.Text("Botiquín"), price = medkitPrice, detail = L.Text("Recuperar 50 HP, hasta tu máximo") };
             foreach (UpgradeKind kind in Enum.GetValues(typeof(UpgradeKind)))
             {
                 var level = levels.Get(kind);
@@ -34,7 +35,8 @@ namespace ZombieSurvival.Gameplay
                 yield return new ShopProduct { id = "upgrade/" + kind, label = UpgradeName(kind) + " " + level + "/3", detail = effects, price = UpgradePrice(level), upgrade = kind };
             }
         }
-        public static string UpgradeName(UpgradeKind kind) => kind == UpgradeKind.Health ? "Salud" : kind == UpgradeKind.Speed ? "Velocidad" : kind == UpgradeKind.Damage ? "Daño" : kind == UpgradeKind.Reload ? "Recarga" : "Resistencia";
+        public static string UpgradeName(UpgradeKind kind) => L.Text(UpgradeKey(kind));
+        public static string UpgradeKey(UpgradeKind kind) => kind == UpgradeKind.Health ? "Salud" : kind == UpgradeKind.Speed ? "Velocidad" : kind == UpgradeKind.Damage ? "Daño" : kind == UpgradeKind.Reload ? "Recarga" : "Resistencia";
     }
     [Serializable] public sealed class PurchaseRequest { public int sequence, round; public string product; public bool replace; }
     [Serializable] public sealed class PurchaseResult { public int sequence; public bool success; public string message; }
@@ -76,7 +78,7 @@ namespace ZombieSurvival.Gameplay
             else if (request.product == "ammo") inventory.Current.AddReserve(inventory.Current.Data.maxReserve);
             else health.Heal(50);
             Presentation.PresentationSystem.Emit(actor, Presentation.Cue.Purchase, actor.transform.position);
-            result.success = true; result.message = "Comprado: " + product.label; return result;
+            result.success = true; result.message = "Compra realizada"; return result;
         }
     }
 }

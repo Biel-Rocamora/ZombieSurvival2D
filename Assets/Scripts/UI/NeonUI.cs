@@ -1,3 +1,4 @@
+using L = ZombieSurvival.UI.GameLanguage;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -154,11 +155,11 @@ namespace ZombieSurvival.UI
         {
             hero.fontSize=compact?31:Mathf.Clamp(Mathf.RoundToInt(r.width*.18f),38,76);hero.normal.textColor=Color.white;
             if(compact){GUI.Label(r,"ZOMBIE SURVIVAL",hero);return;}
-            Tag(new Rect(r.x,r.y,Mathf.Min(270,r.width),30),"PvP + ZOMBIS / SUPERVIVENCIA",Cyan);
+            Tag(new Rect(r.x,r.y,Mathf.Min(270,r.width),30),L.Text("PvP + ZOMBIS / SUPERVIVENCIA"),Cyan);
             GUI.Label(new Rect(r.x,r.y+60,r.width+12,100),"ZOMBIE",hero);hero.normal.textColor=Pink;
             GUI.Label(new Rect(r.x,r.y+60+hero.fontSize,r.width+12,110),"SURVIVAL",hero);
-            GUI.Label(new Rect(r.x+3,r.y+95+hero.fontSize*2,r.width-16,95),"Tres mundos en ruinas.\nUna oportunidad para sobrevivir.",Muted);
-            Tag(new Rect(r.x,r.y+95+hero.fontSize*2+Muted.fontSize*2.7f+16,220,31),"ELIGE COMO JUGAR  >",Gold);
+            GUI.Label(new Rect(r.x+3,r.y+95+hero.fontSize*2,r.width-16,95),L.Text("Tres mundos en ruinas.\nUna oportunidad para sobrevivir."),Muted);
+            Tag(new Rect(r.x,r.y+95+hero.fontSize*2+Muted.fontSize*2.7f+16,220,31),L.Text("ELIGE COMO JUGAR  >"),Gold);
         }
     }
 }

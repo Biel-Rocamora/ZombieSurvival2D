@@ -1,0 +1,5 @@
+PASS: Catalan default, menus, maps, waves, training, server responses and protected inserted values.
+PASS: 340 catalog entries with matching format placeholders.
+PASS: immediate switching both ways and saved preference after reload.
+PASS: old profiles migrate to Catalan without altering player names or existing settings; invalid language falls back safely.
+LANGUAGE VALIDATION PASSED

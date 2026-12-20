@@ -4,7 +4,8 @@ namespace ZombieSurvival.Persistence
 {
     [Serializable] public sealed class SettingsData
     {
-        public int version = 2;
+        public int version = 3;
+        public string language = "ca";
         public float interfaceScale = 1, aimSensitivity = 1;
         public bool highContrast, reducedEffects;
         public int synchronizationHz = 10;
@@ -23,7 +24,9 @@ namespace ZombieSurvival.Persistence
         private static string Pad(string value, string fallback) => Array.IndexOf(PadButtons, value) >= 0 ? value : fallback;
         public void Validate()
         {
+            language = UI.GameLanguage.Normalize(language);
             if (version < 2) { musicVolume = 0.6f; effectsVolume = 0.8f; version = 2; }
+            if (version < 3) version = 3;
             interfaceScale = Safe(interfaceScale, 1, 1, 1.5f);
             aimSensitivity = Safe(aimSensitivity, 1, 0.25f, 3);
             synchronizationHz = Mathf.Clamp(synchronizationHz, 10, 30);

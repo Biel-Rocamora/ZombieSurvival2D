@@ -53,7 +53,7 @@ namespace ZombieSurvival.Editor
                 report.AppendLine("PASS: idempotent GUIDs, 17 original mono WAVs, finite/non-silent/unclipped samples, two 8s loops, 40 animation frames and all nine character prefabs");
                 SaveManager.ValidationRoot = Path.GetFullPath("Temp/AudioProfile-" + Guid.NewGuid().ToString("N")); Directory.CreateDirectory(SaveManager.Root);
                 File.WriteAllText(Path.Combine(SaveManager.Root, "settings.json"), "{\"version\":1,\"volume\":0.4}"); SettingsUI.Load();
-                Require(SettingsUI.Data.version == 2 && Mathf.Approximately(SettingsUI.Data.musicVolume, 0.6f) && Mathf.Approximately(SettingsUI.Data.effectsVolume, 0.8f), "Audio settings migration");
+                Require(SettingsUI.Data.version >= 2 && Mathf.Approximately(SettingsUI.Data.musicVolume, 0.6f) && Mathf.Approximately(SettingsUI.Data.effectsVolume, 0.8f), "Audio settings migration");
                 SettingsUI.Data.musicVolume = 0.1f; SettingsUI.Data.effectsVolume = 0; Require(SettingsUI.Save(), "Audio settings save"); SettingsUI.Load(); Require(SettingsUI.Data.effectsVolume == 0 && Mathf.Approximately(SettingsUI.Data.musicVolume, 0.1f), "Independent gains lost");
                 var op = EditorSceneManager.LoadSceneAsyncInPlayMode(CompleteProjectGenerator.Root + "/Scenes/PresentationTest.unity", new LoadSceneParameters(LoadSceneMode.Single)); while (!op.isDone) await Task.Yield(); await Wait(0.2f);
                 var system = PresentationSystem.For(SceneManager.GetActiveScene()); var actor = Object.FindAnyObjectByType<PlayerHealth>(); var spawner = Object.FindAnyObjectByType<ZombieSpawner>(); spawner.SetAuthority(false); spawner.Clear();

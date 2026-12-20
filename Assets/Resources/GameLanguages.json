@@ -1,0 +1,1364 @@
+{
+  "entries": [
+    {
+      "spanish": "OPCIONES",
+      "catalan": "OPCIONS"
+    },
+    {
+      "spanish": "ESTADISTICAS",
+      "catalan": "ESTADÍSTIQUES"
+    },
+    {
+      "spanish": "ESTADÍSTICAS",
+      "catalan": "ESTADÍSTIQUES"
+    },
+    {
+      "spanish": "CREDITOS",
+      "catalan": "CRÈDITS"
+    },
+    {
+      "spanish": "CRÉDITOS",
+      "catalan": "CRÈDITS"
+    },
+    {
+      "spanish": "SALIR",
+      "catalan": "SORTIR"
+    },
+    {
+      "spanish": "VOLVER",
+      "catalan": "TORNAR"
+    },
+    {
+      "spanish": "MENÚ PRINCIPAL",
+      "catalan": "MENÚ PRINCIPAL"
+    },
+    {
+      "spanish": "MENú PRINCIPAL",
+      "catalan": "MENÚ PRINCIPAL"
+    },
+    {
+      "spanish": "MENU PRINCIPAL",
+      "catalan": "MENÚ PRINCIPAL"
+    },
+    {
+      "spanish": "RED LOCAL",
+      "catalan": "XARXA LOCAL"
+    },
+    {
+      "spanish": "JUGAR ONLINE",
+      "catalan": "JUGAR EN LÍNIA"
+    },
+    {
+      "spanish": "ONLINE",
+      "catalan": "EN LÍNIA"
+    },
+    {
+      "spanish": "PANTALLA DIVIDIDA",
+      "catalan": "PANTALLA DIVIDIDA"
+    },
+    {
+      "spanish": "PANTALLA DIVIDIDA LOCAL",
+      "catalan": "PANTALLA DIVIDIDA LOCAL"
+    },
+    {
+      "spanish": "ENTRENAMIENTO",
+      "catalan": "ENTRENAMENT"
+    },
+    {
+      "spanish": "ENTRENAMIENTO · 1 JUGADOR",
+      "catalan": "ENTRENAMENT · 1 JUGADOR"
+    },
+    {
+      "spanish": "SOLO",
+      "catalan": "SOL"
+    },
+    {
+      "spanish": "Reune a tu grupo y sobrevive en LAN.",
+      "catalan": "Reuneix el teu grup i sobreviu en LAN."
+    },
+    {
+      "spanish": "Crea una sala y comparte su codigo.",
+      "catalan": "Crea una sala i comparteix-ne el codi."
+    },
+    {
+      "spanish": "Misma pantalla. Cada uno a su manera.",
+      "catalan": "La mateixa pantalla. Cadascú a la seva manera."
+    },
+    {
+      "spanish": "Explora, equipa y prepara tus pruebas.",
+      "catalan": "Explora, equipa't i prepara les teves proves."
+    },
+    {
+      "spanish": "Tres mundos en ruinas.\nUna oportunidad para sobrevivir.",
+      "catalan": "Tres mons en ruïnes.\nUna oportunitat per sobreviure."
+    },
+    {
+      "spanish": "ELIGE COMO JUGAR  >",
+      "catalan": "TRIA COM VOLS JUGAR  >"
+    },
+    {
+      "spanish": "PvP + ZOMBIS / SUPERVIVENCIA",
+      "catalan": "PvP + ZOMBIS / SUPERVIVÈNCIA"
+    },
+    {
+      "spanish": "ZOMBIE SURVIVAL 2D     /     MUEVETE. RESISTE. REPITE.",
+      "catalan": "ZOMBIE SURVIVAL 2D     /     MOU-TE. RESISTEIX. REPETEIX."
+    },
+    {
+      "spanish": "ZOMBIE SURVIVAL 2D  /  ENTRENAMIENTO: 1  /  MULTIJUGADOR: 2-4",
+      "catalan": "ZOMBIE SURVIVAL 2D  /  ENTRENAMENT: 1  /  MULTIJUGADOR: 2-4"
+    },
+    {
+      "spanish": "SOBREVIVE. COMPITE. ENTRENA.",
+      "catalan": "SOBREVIU. COMPETEIX. ENTRENA'T."
+    },
+    {
+      "spanish": "ESC: MENU",
+      "catalan": "ESC: MENÚ"
+    },
+    {
+      "spanish": "PAUSA",
+      "catalan": "PAUSA"
+    },
+    {
+      "spanish": "CONTINUAR",
+      "catalan": "CONTINUAR"
+    },
+    {
+      "spanish": "Entrenamiento en pausa.",
+      "catalan": "Entrenament en pausa."
+    },
+    {
+      "spanish": "La partida en red continúa. Tu jugador sigue siendo vulnerable.",
+      "catalan": "La partida en xarxa continua. El teu jugador continua sent vulnerable."
+    },
+    {
+      "spanish": "Partida local detenida para todos los jugadores.",
+      "catalan": "Partida local aturada per a tots els jugadors."
+    },
+    {
+      "spanish": "¿Abandonar la sesión? Si eres anfitrión se cerrará para todos.",
+      "catalan": "Vols abandonar la sessió? Si n'ets l'amfitrió, es tancarà per a tothom."
+    },
+    {
+      "spanish": "CONFIRMAR · MENÚ PRINCIPAL",
+      "catalan": "CONFIRMAR · MENÚ PRINCIPAL"
+    },
+    {
+      "spanish": "CANCELAR",
+      "catalan": "CANCEL·LAR"
+    },
+    {
+      "spanish": "En Unity, detén Play para salir.",
+      "catalan": "A Unity, atura el mode Play per sortir."
+    },
+    {
+      "spanish": "En Unity, deten Play para salir.",
+      "catalan": "A Unity, atura el mode Play per sortir."
+    },
+    {
+      "spanish": "Para salir, cierra la pestaña del navegador.",
+      "catalan": "Per sortir, tanca la pestanya del navegador."
+    },
+    {
+      "spanish": "Un jugador. Explora, equipa armas y prepara tus propias pruebas.",
+      "catalan": "Un jugador. Explora, equipa armes i prepara les teves proves."
+    },
+    {
+      "spanish": "CONTROLES: ",
+      "catalan": "CONTROLS: "
+    },
+    {
+      "spanish": "TECLADO Y RATON",
+      "catalan": "TECLAT I RATOLÍ"
+    },
+    {
+      "spanish": "MANDO",
+      "catalan": "COMANDAMENT"
+    },
+    {
+      "spanish": "F1 / Select abre el panel: zombis, armas, oleadas, salud, monedas y mejoras. Sin limite de bajas ni resultados guardados.",
+      "catalan": "F1 / Select obre el panell: zombis, armes, onades, salut, monedes i millores. Sense límit de baixes ni resultats desats."
+    },
+    {
+      "spanish": "ENTRAR AL ENTRENAMIENTO",
+      "catalan": "ENTRAR A L'ENTRENAMENT"
+    },
+    {
+      "spanish": "Conecta un mando o selecciona teclado y raton.",
+      "catalan": "Connecta un comandament o selecciona teclat i ratolí."
+    },
+    {
+      "spanish": "Historial de participantes de este equipo · hasta 100 registros",
+      "catalan": "Historial de participants d'aquest equip · fins a 100 registres"
+    },
+    {
+      "spanish": " participaciones · ",
+      "catalan": " participacions · "
+    },
+    {
+      "spanish": " victorias · ",
+      "catalan": " victòries · "
+    },
+    {
+      "spanish": " bajas",
+      "catalan": " baixes"
+    },
+    {
+      "spanish": " bajas / ",
+      "catalan": " baixes / "
+    },
+    {
+      "spanish": " bajas · ",
+      "catalan": " baixes · "
+    },
+    {
+      "spanish": " muertes · ",
+      "catalan": " morts · "
+    },
+    {
+      "spanish": "Completa una partida para registrar tus resultados.",
+      "catalan": "Completa una partida per registrar els teus resultats."
+    },
+    {
+      "spanish": "VICTORIA",
+      "catalan": "VICTÒRIA"
+    },
+    {
+      "spanish": "FIN",
+      "catalan": "FINAL"
+    },
+    {
+      "spanish": "Proceso, herramientas y decisiones documentados en Documentation/.",
+      "catalan": "Procés, eines i decisions documentats a Documentation/."
+    },
+    {
+      "spanish": "Proyecto académico · Biel Rocamora\nDesarrollo asistido por OpenAI Codex.\nMotor Unity 6 · Universal Render Pipeline · Unity Transport / Netcode for GameObjects.\nArte de entornos original generado por C#.\nInspiración estética: acción cenital oscura y neón. Sin recursos extraídos de Hotline Miami.",
+      "catalan": "Projecte acadèmic · Biel Rocamora\nDesenvolupament assistit per OpenAI Codex.\nMotor Unity 6 · Universal Render Pipeline · Unity Transport / Netcode for GameObjects.\nArt d'entorns original generat amb C#.\nInspiració estètica: acció zenital fosca i neó. Sense recursos extrets de Hotline Miami."
+    },
+    {
+      "spanish": "AUDIO Y PANTALLA",
+      "catalan": "ÀUDIO I PANTALLA"
+    },
+    {
+      "spanish": "Volumen general: ",
+      "catalan": "Volum general: "
+    },
+    {
+      "spanish": "Música: ",
+      "catalan": "Música: "
+    },
+    {
+      "spanish": "Efectos: ",
+      "catalan": "Efectes: "
+    },
+    {
+      "spanish": "ACCESIBILIDAD",
+      "catalan": "ACCESSIBILITAT"
+    },
+    {
+      "spanish": "Escala del texto: ",
+      "catalan": "Escala del text: "
+    },
+    {
+      "spanish": "Sensibilidad de apuntado con mando: ",
+      "catalan": "Sensibilitat de punteria amb comandament: "
+    },
+    {
+      "spanish": "Texto de alto contraste",
+      "catalan": "Text d'alt contrast"
+    },
+    {
+      "spanish": "Reducir efectos y fondo animado",
+      "catalan": "Reduir els efectes i el fons animat"
+    },
+    {
+      "spanish": "El juego no aplica sacudidas de camara. Avisos de oleada, recarga y resultados siempre visibles.",
+      "catalan": "El joc no aplica sacsejades de càmera. Avisos d'onada, recàrrega i resultats sempre visibles."
+    },
+    {
+      "spanish": "Sincronizacion del anfitrion (Hz): ",
+      "catalan": "Sincronització de l'amfitrió (Hz): "
+    },
+    {
+      "spanish": "CONTROLES DE TECLADO",
+      "catalan": "CONTROLS DEL TECLAT"
+    },
+    {
+      "spanish": "Arriba",
+      "catalan": "Amunt"
+    },
+    {
+      "spanish": "Abajo",
+      "catalan": "Avall"
+    },
+    {
+      "spanish": "Izquierda",
+      "catalan": "Esquerra"
+    },
+    {
+      "spanish": "Derecha",
+      "catalan": "Dreta"
+    },
+    {
+      "spanish": "Disparar",
+      "catalan": "Disparar"
+    },
+    {
+      "spanish": "Cuerpo a cuerpo",
+      "catalan": "Cos a cos"
+    },
+    {
+      "spanish": "Arma principal",
+      "catalan": "Arma principal"
+    },
+    {
+      "spanish": "Arma secundaria",
+      "catalan": "Arma secundària"
+    },
+    {
+      "spanish": "Cuchillo",
+      "catalan": "Ganivet"
+    },
+    {
+      "spanish": "Tienda",
+      "catalan": "Botiga"
+    },
+    {
+      "spanish": "Clasificacion",
+      "catalan": "Classificació"
+    },
+    {
+      "spanish": "Correr",
+      "catalan": "Córrer"
+    },
+    {
+      "spanish": "Esquivar",
+      "catalan": "Esquivar"
+    },
+    {
+      "spanish": "Recargar",
+      "catalan": "Recarregar"
+    },
+    {
+      "spanish": "Selecciona una accion y pulsa una tecla. Escape cancela. Se intercambian teclas repetidas.",
+      "catalan": "Selecciona una acció i prem una tecla. Esc cancel·la. Les tecles repetides s'intercanvien."
+    },
+    {
+      "spanish": "CONTROLES DE MANDO (JUEGO)",
+      "catalan": "CONTROLS DEL COMANDAMENT (JOC)"
+    },
+    {
+      "spanish": "Pulsa para recorrer los botones disponibles. Los menus conservan A: aceptar, B: volver y Start: pausa.",
+      "catalan": "Prem per recórrer els botons disponibles. Als menús: A per acceptar, B per tornar i Start per pausar."
+    },
+    {
+      "spanish": "Pantalla completa",
+      "catalan": "Pantalla completa"
+    },
+    {
+      "spanish": "INDICADORES",
+      "catalan": "INDICADORS"
+    },
+    {
+      "spanish": "Mostrar indicadores de jugadores",
+      "catalan": "Mostrar els indicadors dels jugadors"
+    },
+    {
+      "spanish": "Mostrar distancias",
+      "catalan": "Mostrar les distàncies"
+    },
+    {
+      "spanish": "PERFIL",
+      "catalan": "PERFIL"
+    },
+    {
+      "spanish": "Nombre de jugador",
+      "catalan": "Nom del jugador"
+    },
+    {
+      "spanish": "Los cambios se aplican al guardar. El volumen se previsualiza al mover el control.",
+      "catalan": "Els canvis s'apliquen en desar. El volum i l'idioma es previsualitzen immediatament."
+    },
+    {
+      "spanish": "GUARDAR OPCIONES",
+      "catalan": "DESAR LES OPCIONS"
+    },
+    {
+      "spanish": "Opciones guardadas",
+      "catalan": "Opcions desades"
+    },
+    {
+      "spanish": " [PULSA CONTROL]",
+      "catalan": " [PREM UN CONTROL]"
+    },
+    {
+      "spanish": "Esa tecla ya pertenece a otra accion. Elige una tecla libre.",
+      "catalan": "Aquesta tecla ja pertany a una altra acció. Tria una tecla lliure."
+    },
+    {
+      "spanish": "A (inferior)",
+      "catalan": "A (inferior)"
+    },
+    {
+      "spanish": "X (izquierda)",
+      "catalan": "X (esquerra)"
+    },
+    {
+      "spanish": "Y (superior)",
+      "catalan": "Y (superior)"
+    },
+    {
+      "spanish": "B (derecha)",
+      "catalan": "B (dreta)"
+    },
+    {
+      "spanish": "Pulsar stick izquierdo",
+      "catalan": "Prémer el joystick esquerre"
+    },
+    {
+      "spanish": "Pulsar stick derecho",
+      "catalan": "Prémer el joystick dret"
+    },
+    {
+      "spanish": "< Ajustar con izquierda/derecha >",
+      "catalan": "< Ajustar amb esquerra/dreta >"
+    },
+    {
+      "spanish": "< Seleccionar con izquierda/derecha >",
+      "catalan": "< Seleccionar amb esquerra/dreta >"
+    },
+    {
+      "spanish": "< letra ",
+      "catalan": "< lletra "
+    },
+    {
+      "spanish": " >   A: anadir   X: borrar",
+      "catalan": " >   A: afegir   X: esborrar"
+    },
+    {
+      "spanish": "MODO DE PARTIDA",
+      "catalan": "MODE DE PARTIDA"
+    },
+    {
+      "spanish": "SUPERVIVENCIA",
+      "catalan": "SUPERVIVÈNCIA"
+    },
+    {
+      "spanish": "PvP + ZOMBIS",
+      "catalan": "PvP + ZOMBIS"
+    },
+    {
+      "spanish": "Todos contra todos con zombis. Gana quien elimine a 10 jugadores. Los zombis dan monedas, no puntos PvP.",
+      "catalan": "Tots contra tots amb zombis. Guanya qui elimini 10 jugadors. Els zombis donen monedes, no punts PvP."
+    },
+    {
+      "spanish": "Compite por llegar a 30 bajas de zombis. Sin fuego entre jugadores.",
+      "catalan": "Competeix per arribar a 30 baixes de zombis. Sense foc entre jugadors."
+    },
+    {
+      "spanish": "CIUDAD",
+      "catalan": "CIUTAT"
+    },
+    {
+      "spanish": "HOSPITAL",
+      "catalan": "HOSPITAL"
+    },
+    {
+      "spanish": "BASE MILITAR",
+      "catalan": "BASE MILITAR"
+    },
+    {
+      "spanish": "Ciudad",
+      "catalan": "Ciutat"
+    },
+    {
+      "spanish": "Ciudad abandonada",
+      "catalan": "Ciutat abandonada"
+    },
+    {
+      "spanish": "Hospital infectado",
+      "catalan": "Hospital infectat"
+    },
+    {
+      "spanish": "Base militar",
+      "catalan": "Base militar"
+    },
+    {
+      "spanish": "Crea una sala y comparte su codigo. El anfitrion debe mantener el juego abierto durante la partida.",
+      "catalan": "Crea una sala i comparteix-ne el codi. L'amfitrió ha de mantenir el joc obert durant la partida."
+    },
+    {
+      "spanish": "Conecta equipos en la misma red. Usa la IP local del anfitrion y el mismo puerto UDP.",
+      "catalan": "Connecta equips a la mateixa xarxa. Fes servir la IP local de l'amfitrió i el mateix port UDP."
+    },
+    {
+      "spanish": "Nombre",
+      "catalan": "Nom"
+    },
+    {
+      "spanish": "Ambientacion al crear sala",
+      "catalan": "Ambientació en crear la sala"
+    },
+    {
+      "spanish": "CREAR SALA ONLINE",
+      "catalan": "CREAR SALA EN LÍNIA"
+    },
+    {
+      "spanish": "Codigo de sala",
+      "catalan": "Codi de sala"
+    },
+    {
+      "spanish": "UNIRSE CON CODIGO",
+      "catalan": "UNIR-SE AMB CODI"
+    },
+    {
+      "spanish": "CANCELAR CONEXION",
+      "catalan": "CANCEL·LAR LA CONNEXIÓ"
+    },
+    {
+      "spanish": "En navegador utiliza JUGAR ONLINE para conectar con tus amigos.",
+      "catalan": "Al navegador, fes servir JUGAR EN LÍNIA per connectar amb els teus amics."
+    },
+    {
+      "spanish": "IP del anfitrion",
+      "catalan": "IP de l'amfitrió"
+    },
+    {
+      "spanish": "Puerto UDP",
+      "catalan": "Port UDP"
+    },
+    {
+      "spanish": "CREAR PARTIDA",
+      "catalan": "CREAR PARTIDA"
+    },
+    {
+      "spanish": "UNIRSE A PARTIDA",
+      "catalan": "UNIR-SE A UNA PARTIDA"
+    },
+    {
+      "spanish": "Introduce una direccion IP valida y un puerto entre 1 y 65535.",
+      "catalan": "Introdueix una adreça IP vàlida i un port entre 1 i 65535."
+    },
+    {
+      "spanish": "SALA DE ESPERA",
+      "catalan": "SALA D'ESPERA"
+    },
+    {
+      "spanish": "Sala de ",
+      "catalan": "Sala de "
+    },
+    {
+      "spanish": "anfitrión",
+      "catalan": "amfitrió"
+    },
+    {
+      "spanish": "CODIGO DE SALA: ",
+      "catalan": "CODI DE SALA: "
+    },
+    {
+      "spanish": "Comparte este codigo para que tus amigos se unan desde ONLINE.",
+      "catalan": "Comparteix aquest codi perquè els teus amics s'hi uneixin des d'EN LÍNIA."
+    },
+    {
+      "spanish": "COPIAR CODIGO",
+      "catalan": "COPIAR EL CODI"
+    },
+    {
+      "spanish": "ID de sesion: ",
+      "catalan": "ID de sessió: "
+    },
+    {
+      "spanish": "Para unirse en LAN se usa la IP y el puerto del anfitrion.",
+      "catalan": "Per unir-se en LAN cal fer servir la IP i el port de l'amfitrió."
+    },
+    {
+      "spanish": "V PREPARADO",
+      "catalan": "V A PUNT"
+    },
+    {
+      "spanish": "ESPERANDO",
+      "catalan": "ESPERANT"
+    },
+    {
+      "spanish": "Modo: PvP + ZOMBIS",
+      "catalan": "Mode: PvP + ZOMBIS"
+    },
+    {
+      "spanish": "Modo: SUPERVIVENCIA",
+      "catalan": "Mode: SUPERVIVÈNCIA"
+    },
+    {
+      "spanish": "Mapa actual: ",
+      "catalan": "Mapa actual: "
+    },
+    {
+      "spanish": " · Semilla ",
+      "catalan": " · Llavor "
+    },
+    {
+      "spanish": "Recibiendo mapa.",
+      "catalan": "Rebent el mapa."
+    },
+    {
+      "spanish": "Siguiente partida: ",
+      "catalan": "Partida següent: "
+    },
+    {
+      "spanish": "CANCELAR PREPARADO",
+      "catalan": "CANCEL·LAR A PUNT"
+    },
+    {
+      "spanish": "ESTOY PREPARADO",
+      "catalan": "ESTIC A PUNT"
+    },
+    {
+      "spanish": "INICIAR PARTIDA",
+      "catalan": "INICIAR PARTIDA"
+    },
+    {
+      "spanish": "Se necesitan entre 2 y 4 jugadores, todos preparados.",
+      "catalan": "Calen entre 2 i 4 jugadors, tots a punt."
+    },
+    {
+      "spanish": "ABANDONAR SALA",
+      "catalan": "ABANDONAR LA SALA"
+    },
+    {
+      "spanish": "2 JUGADORES",
+      "catalan": "2 JUGADORS"
+    },
+    {
+      "spanish": "3 JUGADORES",
+      "catalan": "3 JUGADORS"
+    },
+    {
+      "spanish": "4 JUGADORES",
+      "catalan": "4 JUGADORS"
+    },
+    {
+      "spanish": "J1 con teclado y ratón",
+      "catalan": "J1 amb teclat i ratolí"
+    },
+    {
+      "spanish": "Mandos detectados: ",
+      "catalan": "Comandaments detectats: "
+    },
+    {
+      "spanish": " · Necesarios: ",
+      "catalan": " · Necessaris: "
+    },
+    {
+      "spanish": "WASD mover · Shift correr · Espacio esquivar · R recargar · E tienda\nMando: sticks mover/apuntar · RT disparar · A esquivar · X recargar · Y tienda · Start pausa",
+      "catalan": "WASD moure · Maj córrer · Espai esquivar · R recarregar · E botiga\nComandament: joysticks moure/apuntar · RT disparar · A esquivar · X recarregar · Y botiga · Start pausa"
+    },
+    {
+      "spanish": "INICIAR PARTIDA LOCAL",
+      "catalan": "INICIAR PARTIDA LOCAL"
+    },
+    {
+      "spanish": "Sin conexión",
+      "catalan": "Sense connexió"
+    },
+    {
+      "spanish": "En navegador utiliza ONLINE y un codigo de sala.",
+      "catalan": "Al navegador, fes servir EN LÍNIA i un codi de sala."
+    },
+    {
+      "spanish": "Introduce el codigo de sala de 6 caracteres.",
+      "catalan": "Introdueix el codi de sala de 6 caràcters."
+    },
+    {
+      "spanish": "Conectando con Unity Relay...",
+      "catalan": "Connectant amb Unity Relay..."
+    },
+    {
+      "spanish": "Sala online creada",
+      "catalan": "Sala en línia creada"
+    },
+    {
+      "spanish": "Conectando a la sala...",
+      "catalan": "Connectant a la sala..."
+    },
+    {
+      "spanish": "No se pudo acceder a Relay. Comprueba el codigo, que la sala siga abierta y la conexion a Internet.",
+      "catalan": "No s'ha pogut accedir a Relay. Comprova el codi, que la sala continuï oberta i la connexió a Internet."
+    },
+    {
+      "spanish": "No se pudo iniciar ONLINE. Revisa la conexion y la configuracion de servicios de Unity.",
+      "catalan": "No s'ha pogut iniciar EN LÍNIA. Revisa la connexió i la configuració dels serveis de Unity."
+    },
+    {
+      "spanish": "No se pudo iniciar la conexión",
+      "catalan": "No s'ha pogut iniciar la connexió"
+    },
+    {
+      "spanish": "Sala creada",
+      "catalan": "Sala creada"
+    },
+    {
+      "spanish": "Conectando...",
+      "catalan": "Connectant..."
+    },
+    {
+      "spanish": "Conectado",
+      "catalan": "Connectat"
+    },
+    {
+      "spanish": "Desconectado: {0}",
+      "catalan": "Desconnectat: {0}"
+    },
+    {
+      "spanish": "La sala no responde. Comprueba el codigo y vuelve a intentarlo.",
+      "catalan": "La sala no respon. Comprova el codi i torna-ho a provar."
+    },
+    {
+      "spanish": "Sesión cerrada",
+      "catalan": "Sessió tancada"
+    },
+    {
+      "spanish": "Jugador desconectado; se ha detenido la partida.",
+      "catalan": "Jugador desconnectat; s'ha aturat la partida."
+    },
+    {
+      "spanish": "Versiones de protocolo incompatibles",
+      "catalan": "Versions de protocol incompatibles"
+    },
+    {
+      "spanish": "Un teclado/ratón y un mando distinto para cada jugador adicional.",
+      "catalan": "Un teclat/ratolí i un comandament diferent per a cada jugador addicional."
+    },
+    {
+      "spanish": "Se necesitan {0} mandos diferentes conectados.",
+      "catalan": "Calen {0} comandaments diferents connectats."
+    },
+    {
+      "spanish": "Sin arma",
+      "catalan": "Sense arma"
+    },
+    {
+      "spanish": " BAJAS PvP",
+      "catalan": " BAIXES PvP"
+    },
+    {
+      "spanish": " BAJAS ZOMBI",
+      "catalan": " BAIXES ZOMBI"
+    },
+    {
+      "spanish": " · RECARGANDO",
+      "catalan": " · RECARREGANT"
+    },
+    {
+      "spanish": "  · OBJETIVO: ",
+      "catalan": "  · OBJECTIU: "
+    },
+    {
+      "spanish": "LIBRE",
+      "catalan": "LLIURE"
+    },
+    {
+      "spanish": "Descanso: ",
+      "catalan": "Descans: "
+    },
+    {
+      "spanish": "s | Siguiente oleada ",
+      "catalan": "s | Onada següent "
+    },
+    {
+      "spanish": "Oleada ",
+      "catalan": "Onada "
+    },
+    {
+      "spanish": " | Pendientes ",
+      "catalan": " | Pendents "
+    },
+    {
+      "spanish": " | Vivos ",
+      "catalan": " | Vius "
+    },
+    {
+      "spanish": "La partida continúa mientras compras",
+      "catalan": "La partida continua mentre compres"
+    },
+    {
+      "spanish": " BALAS DE RESERVA | ",
+      "catalan": " BALES DE RESERVA | "
+    },
+    {
+      "spanish": ": RECARGAR",
+      "catalan": ": RECARREGAR"
+    },
+    {
+      "spanish": "Acercate al punto TIENDA naranja: {0} m",
+      "catalan": "Acosta't al punt BOTIGA taronja: {0} m"
+    },
+    {
+      "spanish": ": ABRIR TIENDA",
+      "catalan": ": OBRIR LA BOTIGA"
+    },
+    {
+      "spanish": "TIENDA ",
+      "catalan": "BOTIGA "
+    },
+    {
+      "spanish": " m (acercate)",
+      "catalan": " m (acosta-t'hi)"
+    },
+    {
+      "spanish": "MUNICION GRATIS: ",
+      "catalan": "MUNICIÓ GRATIS: "
+    },
+    {
+      "spanish": "SIN MUNICION: busca una caja turquesa",
+      "catalan": "SENSE MUNICIÓ: busca una caixa turquesa"
+    },
+    {
+      "spanish": "TIENDA | Monedas ",
+      "catalan": "BOTIGA | Monedes "
+    },
+    {
+      "spanish": " | A: comprar",
+      "catalan": " | A: comprar"
+    },
+    {
+      "spanish": "Confirmar reemplazo de arma (LB)",
+      "catalan": "Confirmar la substitució de l'arma (LB)"
+    },
+    {
+      "spanish": " monedas",
+      "catalan": " monedes"
+    },
+    {
+      "spanish": "CERRAR (",
+      "catalan": "TANCAR ("
+    },
+    {
+      "spanish": "CERRAR (Y / B)",
+      "catalan": "TANCAR (Y / B)"
+    },
+    {
+      "spanish": "Daño ",
+      "catalan": "Dany "
+    },
+    {
+      "spanish": " | Cargador ",
+      "catalan": " | Carregador "
+    },
+    {
+      "spanish": " | Reserva ",
+      "catalan": " | Reserva "
+    },
+    {
+      "spanish": "Munición",
+      "catalan": "Munició"
+    },
+    {
+      "spanish": "Botiquín",
+      "catalan": "Farmaciola"
+    },
+    {
+      "spanish": "Llenar reserva del arma equipada; no recarga el cargador",
+      "catalan": "Omplir la reserva de l'arma equipada; no recarrega el carregador"
+    },
+    {
+      "spanish": "Recuperar 50 HP, hasta tu máximo",
+      "catalan": "Recuperar 50 HP, fins al teu màxim"
+    },
+    {
+      "spanish": "Salud",
+      "catalan": "Salut"
+    },
+    {
+      "spanish": "Velocidad",
+      "catalan": "Velocitat"
+    },
+    {
+      "spanish": "Daño",
+      "catalan": "Dany"
+    },
+    {
+      "spanish": "Recarga",
+      "catalan": "Recàrrega"
+    },
+    {
+      "spanish": "Resistencia",
+      "catalan": "Resistència"
+    },
+    {
+      "spanish": "Compra rechazada",
+      "catalan": "Compra rebutjada"
+    },
+    {
+      "spanish": "Solicitud duplicada o antigua",
+      "catalan": "Sol·licitud duplicada o antiga"
+    },
+    {
+      "spanish": "Acércate a la tienda con el jugador vivo",
+      "catalan": "Acosta't a la botiga amb el jugador viu"
+    },
+    {
+      "spanish": "Producto no disponible",
+      "catalan": "Producte no disponible"
+    },
+    {
+      "spanish": "Ya tienes esa arma",
+      "catalan": "Ja tens aquesta arma"
+    },
+    {
+      "spanish": "Confirma reemplazar el arma de esa ranura",
+      "catalan": "Confirma la substitució de l'arma d'aquesta ranura"
+    },
+    {
+      "spanish": "Mejora al máximo",
+      "catalan": "Millora al màxim"
+    },
+    {
+      "spanish": "Reserva llena o arma no válida",
+      "catalan": "Reserva plena o arma no vàlida"
+    },
+    {
+      "spanish": "Salud completa",
+      "catalan": "Salut completa"
+    },
+    {
+      "spanish": "Monedas insuficientes",
+      "catalan": "Monedes insuficients"
+    },
+    {
+      "spanish": "Compra realizada",
+      "catalan": "Compra feta"
+    },
+    {
+      "spanish": "CLASIFICACIÓN · OBJETIVO ",
+      "catalan": "CLASSIFICACIÓ · OBJECTIU "
+    },
+    {
+      "spanish": " · Daño ",
+      "catalan": " · Dany "
+    },
+    {
+      "spanish": "GANADOR: ",
+      "catalan": "GUANYADOR: "
+    },
+    {
+      "spanish": "PvP + ZOMBIS | 10 bajas de jugadores",
+      "catalan": "PvP + ZOMBIS | 10 baixes de jugadors"
+    },
+    {
+      "spanish": "SUPERVIVENCIA | 30 bajas de zombis",
+      "catalan": "SUPERVIVÈNCIA | 30 baixes de zombis"
+    },
+    {
+      "spanish": " · Ronda ",
+      "catalan": " · Ronda "
+    },
+    {
+      "spanish": "  /  VICTORIA",
+      "catalan": "  /  VICTÒRIA"
+    },
+    {
+      "spanish": " disparos · Precisión ",
+      "catalan": " trets · Precisió "
+    },
+    {
+      "spanish": "VOLVER A JUGAR",
+      "catalan": "TORNAR A JUGAR"
+    },
+    {
+      "spanish": "VOLVER A LA SALA",
+      "catalan": "TORNAR A LA SALA"
+    },
+    {
+      "spanish": "Abre el panel con F1. ESC: pausa. Sin limite de bajas ni estadisticas guardadas.",
+      "catalan": "Obre el panell amb F1. ESC: pausa. Sense límit de baixes ni estadístiques desades."
+    },
+    {
+      "spanish": "F1: panel de entrenamiento. Las cajas turquesas dan reserva; R recarga el arma.",
+      "catalan": "F1: panell d'entrenament. Les caixes turqueses donen reserva; R recarrega l'arma."
+    },
+    {
+      "spanish": "Equipada: {0}",
+      "catalan": "Equipada: {0}"
+    },
+    {
+      "spanish": "Reserva llena. Pulsa recargar para llenar el cargador.",
+      "catalan": "Reserva plena. Prem recarregar per omplir el carregador."
+    },
+    {
+      "spanish": "Armas vacias: prueba una caja turquesa o compra municion.",
+      "catalan": "Armes buides: prova una caixa turquesa o compra munició."
+    },
+    {
+      "spanish": "Salud restaurada.",
+      "catalan": "Salut restaurada."
+    },
+    {
+      "spanish": "+10.000 monedas para probar la tienda.",
+      "catalan": "+10.000 monedes per provar la botiga."
+    },
+    {
+      "spanish": "Reaparicion en cinco segundos al continuar.",
+      "catalan": "Reaparició en cinc segons en continuar."
+    },
+    {
+      "spanish": "Daño recibido: prueba curacion o botiquin.",
+      "catalan": "Dany rebut: prova la curació o la farmaciola."
+    },
+    {
+      "spanish": "Mejora aplicada: {0}",
+      "catalan": "Millora aplicada: {0}"
+    },
+    {
+      "spanish": "Mejora al maximo.",
+      "catalan": "Millora al màxim."
+    },
+    {
+      "spanish": "Estas junto a la tienda. Cierra el panel y usa tu tecla de interaccion (E por defecto).",
+      "catalan": "Ets al costat de la botiga. Tanca el panell i prem la tecla d'interacció (E per defecte)."
+    },
+    {
+      "spanish": "ENTRENAMIENTO | ",
+      "catalan": "ENTRENAMENT | "
+    },
+    {
+      "spanish": "1 jugador | Simulacion pausada mientras usas el panel",
+      "catalan": "1 jugador | Simulació pausada mentre fas servir el panell"
+    },
+    {
+      "spanish": "MAPAS",
+      "catalan": "MAPES"
+    },
+    {
+      "spanish": "ZOMBIS",
+      "catalan": "ZOMBIS"
+    },
+    {
+      "spanish": "ARMAS",
+      "catalan": "ARMES"
+    },
+    {
+      "spanish": "JUGADOR",
+      "catalan": "JUGADOR"
+    },
+    {
+      "spanish": "Explora los tres entornos. Cambiar mapa o reiniciar restaura el jugador y elimina los zombis.",
+      "catalan": "Explora els tres entorns. Canviar de mapa o reiniciar restaura el jugador i elimina els zombis."
+    },
+    {
+      "spanish": "CARGAR: ",
+      "catalan": "CARREGAR: "
+    },
+    {
+      "spanish": "REINICIAR ENTRENAMIENTO",
+      "catalan": "REINICIAR L'ENTRENAMENT"
+    },
+    {
+      "spanish": "Normal",
+      "catalan": "Normal"
+    },
+    {
+      "spanish": "Corredor",
+      "catalan": "Corredor"
+    },
+    {
+      "spanish": "Tanque",
+      "catalan": "Tanc"
+    },
+    {
+      "spanish": "Toxico",
+      "catalan": "Tòxic"
+    },
+    {
+      "spanish": "Explosivo",
+      "catalan": "Explosiu"
+    },
+    {
+      "spanish": "Jefe",
+      "catalan": "Cap"
+    },
+    {
+      "spanish": "Tipo de zombi",
+      "catalan": "Tipus de zombi"
+    },
+    {
+      "spanish": " zombis",
+      "catalan": " zombis"
+    },
+    {
+      "spanish": "GENERAR CERCA DEL JUGADOR",
+      "catalan": "GENERAR A PROP DEL JUGADOR"
+    },
+    {
+      "spanish": "Generados {0}/{1}. Maximo 25 vivos; se respetan paredes y distancia segura.",
+      "catalan": "Generats {0}/{1}. Màxim 25 vius; es respecten les parets i la distància de seguretat."
+    },
+    {
+      "spanish": "DETENER OLEADAS",
+      "catalan": "ATURAR LES ONADES"
+    },
+    {
+      "spanish": "ACTIVAR OLEADAS",
+      "catalan": "ACTIVAR LES ONADES"
+    },
+    {
+      "spanish": "ELIMINAR ZOMBIS Y DETENER OLEADAS",
+      "catalan": "ELIMINAR ELS ZOMBIS I ATURAR LES ONADES"
+    },
+    {
+      "spanish": "Zona despejada.",
+      "catalan": "Zona buida."
+    },
+    {
+      "spanish": "Vivos: ",
+      "catalan": "Vius: "
+    },
+    {
+      "spanish": "/25. Al cerrar el panel empezaran a moverse.",
+      "catalan": "/25. En tancar el panell començaran a moure's."
+    },
+    {
+      "spanish": "Equipar gratis (reemplaza el arma de su ranura)",
+      "catalan": "Equipar gratis (substitueix l'arma de la seva ranura)"
+    },
+    {
+      "spanish": " | Daño ",
+      "catalan": " | Dany "
+    },
+    {
+      "spanish": "LLENAR RESERVA",
+      "catalan": "OMPLIR LA RESERVA"
+    },
+    {
+      "spanish": "VACIAR ARMAS Y RESERVA",
+      "catalan": "BUIDAR LES ARMES I LA RESERVA"
+    },
+    {
+      "spanish": "RESERVA INFINITA: ",
+      "catalan": "RESERVA INFINITA: "
+    },
+    {
+      "spanish": "SI",
+      "catalan": "SÍ"
+    },
+    {
+      "spanish": "NO",
+      "catalan": "NO"
+    },
+    {
+      "spanish": "La reserva infinita mantiene la recarga real del arma. Desactivala para comprobar las cajas y la tienda.",
+      "catalan": "La reserva infinita manté la recàrrega real de l'arma. Desactiva-la per comprovar les caixes i la botiga."
+    },
+    {
+      "spanish": "INVULNERABILIDAD: ",
+      "catalan": "INVULNERABILITAT: "
+    },
+    {
+      "spanish": "CURAR / REAPARECER",
+      "catalan": "CURAR / REAPARÈIXER"
+    },
+    {
+      "spanish": "RECIBIR 25 DE DAÑO",
+      "catalan": "REBRE 25 DE DANY"
+    },
+    {
+      "spanish": "PROBAR MUERTE Y REAPARICION",
+      "catalan": "PROVAR LA MORT I LA REAPARICIÓ"
+    },
+    {
+      "spanish": "+10.000 MONEDAS",
+      "catalan": "+10.000 MONEDES"
+    },
+    {
+      "spanish": "IR A LA TIENDA",
+      "catalan": "ANAR A LA BOTIGA"
+    },
+    {
+      "spanish": "/3: MEJORAR",
+      "catalan": "/3: MILLORAR"
+    },
+    {
+      "spanish": "Movimiento, carrera, esquiva, recarga, cuchillo, suministros y compras usan los controles normales. Si mueres reapareces a los cinco segundos.",
+      "catalan": "El moviment, la cursa, l'esquiva, la recàrrega, el ganivet, els subministraments i les compres fan servir els controls normals. Si mors, reapareixes al cap de cinc segons."
+    },
+    {
+      "spanish": "VOLVER A PRACTICAR (F1 / SELECT)",
+      "catalan": "TORNAR A PRACTICAR (F1 / SELECT)"
+    },
+    {
+      "spanish": "No se pudo leer el perfil: {0}",
+      "catalan": "No s'ha pogut llegir el perfil: {0}"
+    },
+    {
+      "spanish": "No se pudo leer {0}: {1}",
+      "catalan": "No s'ha pogut llegir {0}: {1}"
+    },
+    {
+      "spanish": "No se pudo guardar: {0}",
+      "catalan": "No s'ha pogut desar: {0}"
+    },
+    {
+      "spanish": "Indicadores",
+      "catalan": "Indicadors"
+    },
+    {
+      "spanish": "Distancias",
+      "catalan": "Distàncies"
+    },
+    {
+      "spanish": "DESCONECTAR",
+      "catalan": "DESCONNECTAR"
+    },
+    {
+      "spanish": "SUPERVIVENCIA LAN - HASTA CUATRO JUGADORES",
+      "catalan": "SUPERVIVÈNCIA LAN - FINS A QUATRE JUGADORS"
+    },
+    {
+      "spanish": "Nombre / IP del anfitrión / puerto",
+      "catalan": "Nom / IP de l'amfitrió / port"
+    },
+    {
+      "spanish": "CREAR SALA",
+      "catalan": "CREAR SALA"
+    },
+    {
+      "spanish": "UNIRSE",
+      "catalan": "UNIR-SE"
+    },
+    {
+      "spanish": "Preparado",
+      "catalan": "A punt"
+    },
+    {
+      "spanish": "Esperando",
+      "catalan": "Esperant"
+    },
+    {
+      "spanish": "NO PREPARADO",
+      "catalan": "NO ESTIC A PUNT"
+    },
+    {
+      "spanish": "PREPARADO",
+      "catalan": "A PUNT"
+    },
+    {
+      "spanish": "INICIAR (mínimo dos, todos preparados)",
+      "catalan": "INICIAR (mínim dos, tots a punt)"
+    },
+    {
+      "spanish": " | Semilla ",
+      "catalan": " | Llavor "
+    },
+    {
+      "spanish": " | Monedas ",
+      "catalan": " | Monedes "
+    },
+    {
+      "spanish": " | RECARGANDO",
+      "catalan": " | RECARREGANT"
+    },
+    {
+      "spanish": "INICIAR",
+      "catalan": "INICIAR"
+    },
+    {
+      "spanish": "VOLVER A RED",
+      "catalan": "TORNAR A LA XARXA"
+    },
+    {
+      "spanish": "VOLVER AL MENÚ LOCAL",
+      "catalan": "TORNAR AL MENÚ LOCAL"
+    },
+    {
+      "spanish": ": dispositivo desconectado",
+      "catalan": ": dispositiu desconnectat"
+    },
+    {
+      "spanish": "IDIOMA",
+      "catalan": "IDIOMA"
+    },
+    {
+      "spanish": "Idioma: ",
+      "catalan": "Idioma: "
+    },
+    {
+      "spanish": "Idioma guardado",
+      "catalan": "Idioma desat"
+    },
+    {
+      "spanish": "No se pudo guardar el idioma.",
+      "catalan": "No s'ha pogut desar l'idioma."
+    },
+    {
+      "spanish": "El idioma cambia al instante y se guarda automaticamente.",
+      "catalan": "L'idioma canvia a l'instant i es desa automàticament."
+    },
+    {
+      "spanish": "Equipada: ",
+      "catalan": "Equipada: "
+    },
+    {
+      "spanish": "Mejora aplicada: ",
+      "catalan": "Millora aplicada: "
+    },
+    {
+      "spanish": "+{0} BALAS DE RESERVA | {1}: RECARGAR",
+      "catalan": "+{0} BALES DE RESERVA | {1}: RECARREGAR"
+    },
+    {
+      "spanish": "Comprado: {0}",
+      "catalan": "Comprat: {0}"
+    },
+    {
+      "spanish": "Conexión rechazada",
+      "catalan": "Connexió rebutjada"
+    },
+    {
+      "spanish": "Sala llena o partida iniciada",
+      "catalan": "Sala plena o partida iniciada"
+    },
+    {
+      "spanish": " | Zombis ",
+      "catalan": " | Zombis "
+    },
+    {
+      "spanish": "✓ PREPARADO",
+      "catalan": "✓ A PUNT"
+    },
+    {
+      "spanish": "  [HOST]",
+      "catalan": "  [AMFITRIÓ]"
+    },
+    {
+      "spanish": "Recibiendo mapa…",
+      "catalan": "Rebent el mapa…"
+    },
+    {
+      "spanish": "JUGAR EN RED LOCAL",
+      "catalan": "JUGAR EN XARXA LOCAL"
+    },
+    {
+      "spanish": " muertes · Daño ",
+      "catalan": " morts · Dany "
+    },
+    {
+      "spanish": "En línea",
+      "catalan": "En línia"
+    },
+    {
+      "spanish": " RPM | Cargador ",
+      "catalan": " RPM | Carregador "
+    },
+    {
+      "spanish": "Sala completa ({0} jugadores).",
+      "catalan": "Sala plena ({0} jugadors)."
+    },
+    {
+      "spanish": "Desconectado: Sala completa ({0} jugadores).",
+      "catalan": "Desconnectat: sala plena ({0} jugadors)."
+    },
+    {
+      "spanish": "Munición ",
+      "catalan": "Munició "
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+using L = ZombieSurvival.UI.GameLanguage;
 using UnityEngine;
 using ZombieSurvival.Gameplay;
 using ZombieSurvival.Weapons;
@@ -16,10 +17,10 @@ namespace ZombieSurvival.UI
                 var pvp = component != null && component.GetComponent<Player.PlayerHealth>()?.AllowPlayerDamage == true;
                 var goal = pvp ? 10 : 30;
                 var training = (actor as Player.LocalPlayerView)?.IsTraining == true;
-                var current = inventory?.Current; var weapon = current?.Data != null ? current.Data.displayName : "Sin arma";
-                GUI.Label(new Rect(x + 10, y + 3, width - 18, 22), "J" + actor.Number + " · " + actor.DisplayName + "   |   " + actor.ViewKills + (training ? "" : "/" + goal) + (pvp ? " BAJAS PvP" : " BAJAS ZOMBI"), NeonUI.Small);
+                var current = inventory?.Current; var weapon = current?.Data != null ? GameLanguage.Text(current.Data.displayName) : L.Text("Sin arma");
+                GUI.Label(new Rect(x + 10, y + 3, width - 18, 22), "J" + actor.Number + " · " + actor.DisplayName + "   |   " + actor.ViewKills + (training ? "" : "/" + goal) + (pvp ? L.Text(" BAJAS PvP") : L.Text(" BAJAS ZOMBI")), NeonUI.Small);
                 GUI.Label(new Rect(x + 10, y + 26, width - 18, 24), "HP " + actor.ViewHealth + "/" + actor.ViewMaxHealth + "   $ " + actor.ViewCoins + "   " + weapon, NeonUI.Small);
-                GUI.Label(new Rect(x + 10, y + 49, width - 18, 24), "MUN " + actor.ViewAmmo + "/" + actor.ViewReserve + (current?.IsReloading == true ? " · RECARGANDO" : "") + "  · OBJETIVO: " + (training ? "LIBRE" : goal.ToString()), NeonUI.Small);
+                GUI.Label(new Rect(x + 10, y + 49, width - 18, 24), "MUN " + actor.ViewAmmo + "/" + actor.ViewReserve + (current?.IsReloading == true ? L.Text(" · RECARGANDO") : "") + L.Text("  · OBJETIVO: ") + (training ? L.Text("LIBRE") : goal.ToString()), NeonUI.Small);
                 NeonUI.Fill(new Rect(x + 10, y + 74, (width - 20) * Mathf.Clamp01((float)actor.ViewHealth / Mathf.Max(1, actor.ViewMaxHealth)), 3), NeonUI.Cyan);
             }
         }

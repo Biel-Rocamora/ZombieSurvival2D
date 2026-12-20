@@ -1,3 +1,4 @@
+using L = ZombieSurvival.UI.GameLanguage;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -423,29 +424,29 @@ namespace ZombieSurvival.Networking
                 if (Wave != null && Wave.running) GUI.Box(new Rect(10, 65, 430, 25), Wave.Label);
                 if (AccessibleInput.Standings) ZombieSurvival.UI.VictoryScreenUI.DrawStandings(Latest?.standings, ActiveMode);
                 GUILayout.BeginArea(new Rect(10, Screen.height - 45, 450, 40), GUI.skin.box); GUILayout.BeginHorizontal();
-                if (GUILayout.Button("Indicadores")) { var marker = view.GetComponent<ZombieSurvival.UI.PlayerDirectionIndicator>(); if (marker != null) marker.ShowIndicators = !marker.ShowIndicators; }
-                if (GUILayout.Button("Distancias")) { var marker = view.GetComponent<ZombieSurvival.UI.PlayerDirectionIndicator>(); if (marker != null) marker.ShowDistances = !marker.ShowDistances; }
-                if (GUILayout.Button("DESCONECTAR")) session.StopSession(); GUILayout.EndHorizontal(); GUILayout.EndArea(); return;
+                if (GUILayout.Button(L.Text("Indicadores"))) { var marker = view.GetComponent<ZombieSurvival.UI.PlayerDirectionIndicator>(); if (marker != null) marker.ShowIndicators = !marker.ShowIndicators; }
+                if (GUILayout.Button(L.Text("Distancias"))) { var marker = view.GetComponent<ZombieSurvival.UI.PlayerDirectionIndicator>(); if (marker != null) marker.ShowDistances = !marker.ShowDistances; }
+                if (GUILayout.Button(L.Text("DESCONECTAR"))) session.StopSession(); GUILayout.EndHorizontal(); GUILayout.EndArea(); return;
             }
             GUILayout.BeginArea(new Rect(12, 12, 550, 335), GUI.skin.box);
-            GUILayout.Label("SUPERVIVENCIA LAN - HASTA CUATRO JUGADORES"); GUILayout.Label(session.Status + " " + notice);
+            GUILayout.Label(L.Text("SUPERVIVENCIA LAN - HASTA CUATRO JUGADORES")); GUILayout.Label(L.Message(session.Status) + " " + L.Message(notice));
             if (!session.Manager.IsListening)
             {
-                SelectedTheme = (MapTheme)GUILayout.Toolbar((int)SelectedTheme, new[] { "Ciudad", "Hospital", "Base militar" });
-                GUILayout.Label("Nombre / IP del anfitrión / puerto"); playerName = GUILayout.TextField(playerName, 20); address = GUILayout.TextField(address, 64); port = GUILayout.TextField(port, 5);
+                SelectedTheme = (MapTheme)GUILayout.Toolbar((int)SelectedTheme, new[] { L.Text("Ciudad"), "Hospital", L.Text("Base militar") });
+                GUILayout.Label(L.Text("Nombre / IP del anfitrión / puerto")); playerName = GUILayout.TextField(playerName, 20); address = GUILayout.TextField(address, 64); port = GUILayout.TextField(port, 5);
                 if (ushort.TryParse(port, out var value) && value > 0)
-                { if (GUILayout.Button("CREAR SALA")) session.StartSession(true, address, value, playerName); if (GUILayout.Button("UNIRSE")) session.StartSession(false, address, value, playerName); }
-                if (GUILayout.Button("PANTALLA DIVIDIDA LOCAL")) { Destroy(session.gameObject); UnityEngine.SceneManagement.SceneManager.LoadScene("LocalTest"); }
+                { if (GUILayout.Button(L.Text("CREAR SALA"))) session.StartSession(true, address, value, playerName); if (GUILayout.Button(L.Text("UNIRSE"))) session.StartSession(false, address, value, playerName); }
+                if (GUILayout.Button(L.Text("PANTALLA DIVIDIDA LOCAL"))) { Destroy(session.gameObject); UnityEngine.SceneManagement.SceneManager.LoadScene("LocalTest"); }
             }
             else
             {
-                if (!IsPlaying && session.Manager.IsServer) SelectedTheme = (MapTheme)GUILayout.Toolbar((int)SelectedTheme, new[] { "Ciudad", "Hospital", "Base militar" });
-                foreach (var actor in players.Values) GUILayout.Label("J" + actor.State.number + " " + actor.State.name + " | " + (actor.State.ready ? "Preparado" : "Esperando") + " | " + actor.State.health + " HP | " + actor.State.kills + " bajas");
-                if (!IsPlaying && LocalPlayer != null && GUILayout.Button(LocalPlayer.State.ready ? "NO PREPARADO" : "PREPARADO")) Ready(!LocalPlayer.State.ready);
-                if (!IsPlaying && session.Manager.IsServer && GUILayout.Button("INICIAR (mínimo dos, todos preparados)")) TryStartMatch();
-                if (Map != null) GUILayout.Label(MapThemeLibrary.Name(Map.theme) + " | Semilla " + Map.seed + " | " + Map.Checksum().Substring(0, 12));
-                if (LocalPlayer != null) GUILayout.Label("Munición " + LocalPlayer.State.ammo + "/" + LocalPlayer.State.reserve + " | Monedas " + LocalPlayer.State.coins + (LocalPlayer.State.reload > 0 ? " | RECARGANDO" : ""));
-                if (GUILayout.Button("DESCONECTAR")) session.StopSession();
+                if (!IsPlaying && session.Manager.IsServer) SelectedTheme = (MapTheme)GUILayout.Toolbar((int)SelectedTheme, new[] { L.Text("Ciudad"), "Hospital", L.Text("Base militar") });
+                foreach (var actor in players.Values) GUILayout.Label("J" + actor.State.number + " " + actor.State.name + " | " + (actor.State.ready ? L.Text("Preparado") : L.Text("Esperando")) + " | " + actor.State.health + " HP | " + actor.State.kills + L.Text(" bajas"));
+                if (!IsPlaying && LocalPlayer != null && GUILayout.Button(LocalPlayer.State.ready ? L.Text("NO PREPARADO") : L.Text("PREPARADO"))) Ready(!LocalPlayer.State.ready);
+                if (!IsPlaying && session.Manager.IsServer && GUILayout.Button(L.Text("INICIAR (mínimo dos, todos preparados)"))) TryStartMatch();
+                if (Map != null) GUILayout.Label(MapThemeLibrary.Name(Map.theme) + L.Text(" | Semilla ") + Map.seed + " | " + Map.Checksum().Substring(0, 12));
+                if (LocalPlayer != null) GUILayout.Label(L.Text("Munición ") + LocalPlayer.State.ammo + "/" + LocalPlayer.State.reserve + L.Text(" | Monedas ") + LocalPlayer.State.coins + (LocalPlayer.State.reload > 0 ? L.Text(" | RECARGANDO") : ""));
+                if (GUILayout.Button(L.Text("DESCONECTAR"))) session.StopSession();
             }
             GUILayout.EndArea();
         }

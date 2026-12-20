@@ -1,3 +1,4 @@
+using L = ZombieSurvival.UI.GameLanguage;
 using UnityEngine;
 using ZombieSurvival.Persistence;
 namespace ZombieSurvival.UI
@@ -20,7 +21,7 @@ namespace ZombieSurvival.UI
         public static void CancelCapture() => capture = null;
         private static void Binding(string label, ref string value, bool mouse = false)
         {
-            if (NeonUI.Button(label + ": " + value + (capture == label ? " [PULSA CONTROL]" : ""))) { capture = label; return; }
+            if (NeonUI.Button(label + ": " + value + (capture == label ? L.Text(" [PULSA CONTROL]") : ""))) { capture = label; return; }
             if (capture != label) return;
             var evt = Event.current;
             if (evt.type == EventType.KeyDown && evt.keyCode == KeyCode.Escape) { CancelCapture(); evt.Use(); return; }
@@ -47,9 +48,9 @@ namespace ZombieSurvival.UI
         {
             switch (value)
             {
-                case "buttonSouth": return "A (inferior)"; case "buttonWest": return "X (izquierda)"; case "buttonNorth": return "Y (superior)"; case "buttonEast": return "B (derecha)";
+                case "buttonSouth": return L.Text("A (inferior)"); case "buttonWest": return L.Text("X (izquierda)"); case "buttonNorth": return L.Text("Y (superior)"); case "buttonEast": return L.Text("B (derecha)");
                 case "leftShoulder": return "LB"; case "rightShoulder": return "RB"; case "leftTrigger": return "LT"; case "rightTrigger": return "RT";
-                case "leftStickPress": return "Pulsar stick izquierdo"; case "rightStickPress": return "Pulsar stick derecho"; default: return value;
+                case "leftStickPress": return L.Text("Pulsar stick izquierdo"); case "rightStickPress": return L.Text("Pulsar stick derecho"); default: return value;
             }
         }
         private static void PadBinding(string label, ref string value)
@@ -63,33 +64,44 @@ namespace ZombieSurvival.UI
         public static void Draw()
         {
             if (Data == null) Load();
-            GUILayout.Label("AUDIO Y PANTALLA", NeonUI.Subtitle);
-            GUILayout.Label("Volumen general: " + Mathf.RoundToInt(Data.volume * 100) + "%"); Data.volume = MenuNavigation.Slider(Data.volume, 0, 1); AudioListener.volume = Data.volume;
-            GUILayout.Label("Música: " + Mathf.RoundToInt(Data.musicVolume * 100) + "%"); Data.musicVolume = MenuNavigation.Slider(Data.musicVolume, 0, 1);
-            GUILayout.Label("Efectos: " + Mathf.RoundToInt(Data.effectsVolume * 100) + "%"); Data.effectsVolume = MenuNavigation.Slider(Data.effectsVolume, 0, 1);
-            GUILayout.Space(12); GUILayout.Label("ACCESIBILIDAD", NeonUI.Subtitle);
-            GUILayout.Label("Escala del texto: " + Mathf.RoundToInt(Data.interfaceScale * 100) + "%"); Data.interfaceScale = MenuNavigation.Slider(Data.interfaceScale, 1, 1.5f);
-            GUILayout.Label("Sensibilidad de apuntado con mando: " + Data.aimSensitivity.ToString("0.00")); Data.aimSensitivity = MenuNavigation.Slider(Data.aimSensitivity, 0.25f, 3);
-            Data.highContrast = MenuNavigation.Toggle(Data.highContrast, "Texto de alto contraste");
-            Data.reducedEffects = MenuNavigation.Toggle(Data.reducedEffects, "Reducir efectos y fondo animado");
-            GUILayout.Label("El juego no aplica sacudidas de camara. Avisos de oleada, recarga y resultados siempre visibles.", NeonUI.Muted);
-            GUILayout.Label("Sincronizacion del anfitrion (Hz): " + Data.synchronizationHz); Data.synchronizationHz = Mathf.RoundToInt(MenuNavigation.Slider(Data.synchronizationHz, 10, 30));
-            GUILayout.Label("CONTROLES DE TECLADO", NeonUI.Subtitle);
-            Binding("Arriba", ref Data.upKey); Binding("Abajo", ref Data.downKey); Binding("Izquierda", ref Data.leftKey); Binding("Derecha", ref Data.rightKey);
-            Binding("Disparar", ref Data.fireKey, true); Binding("Cuerpo a cuerpo", ref Data.meleeKey, true);
-            Binding("Arma principal", ref Data.primaryKey); Binding("Arma secundaria", ref Data.secondaryKey); Binding("Cuchillo", ref Data.knifeKey); Binding("Tienda", ref Data.interactKey); Binding("Clasificacion", ref Data.standingsKey);
-            Binding("Correr", ref Data.sprintKey); Binding("Esquivar", ref Data.dodgeKey); Binding("Recargar", ref Data.reloadKey);
-            GUILayout.Label("Selecciona una accion y pulsa una tecla. Escape cancela. Se intercambian teclas repetidas.", NeonUI.Muted);
-            GUILayout.Label("CONTROLES DE MANDO (JUEGO)", NeonUI.Subtitle);
-            GUILayout.Label("Pulsa para recorrer los botones disponibles. Los menus conservan A: aceptar, B: volver y Start: pausa.", NeonUI.Muted);
-            PadBinding("Disparar", ref Data.padFire); PadBinding("Cuerpo a cuerpo", ref Data.padMelee); PadBinding("Esquivar", ref Data.padDodge); PadBinding("Recargar", ref Data.padReload); PadBinding("Correr", ref Data.padSprint); PadBinding("Tienda", ref Data.padInteract);
-            Data.fullscreen = MenuNavigation.Toggle(Data.fullscreen, "Pantalla completa");
-            GUILayout.Space(12); GUILayout.Label("INDICADORES", NeonUI.Subtitle);
-            Data.indicators = MenuNavigation.Toggle(Data.indicators, "Mostrar indicadores de jugadores"); Data.distances = MenuNavigation.Toggle(Data.distances, "Mostrar distancias");
-            GUILayout.Space(12); GUILayout.Label("PERFIL", NeonUI.Subtitle); GUILayout.Label("Nombre de jugador"); Data.playerName = MenuNavigation.TextField(Data.playerName, 20);
-            GUILayout.Label("Los cambios se aplican al guardar. El volumen se previsualiza al mover el control.", NeonUI.Muted);
-            if (NeonUI.Button("GUARDAR OPCIONES")) Save();
-            GUILayout.Label(Feedback ?? "", NeonUI.Muted);
+            GUILayout.Label(GameLanguage.Text("IDIOMA"), NeonUI.Subtitle);
+            GUILayout.BeginHorizontal();
+            if (NeonUI.Button((GameLanguage.Current == GameLanguage.Catalan ? "> " : "") + "Català")) SelectLanguage(GameLanguage.Catalan);
+            if (NeonUI.Button((GameLanguage.Current == GameLanguage.Spanish ? "> " : "") + "Castellano")) SelectLanguage(GameLanguage.Spanish);
+            GUILayout.EndHorizontal();
+            GUILayout.Label(GameLanguage.Text("El idioma cambia al instante y se guarda automaticamente."), NeonUI.Muted);
+            GUILayout.Space(12);
+            GUILayout.Label(L.Text("AUDIO Y PANTALLA"), NeonUI.Subtitle);
+            GUILayout.Label(L.Text("Volumen general: ") + Mathf.RoundToInt(Data.volume * 100) + "%"); Data.volume = MenuNavigation.Slider(Data.volume, 0, 1); AudioListener.volume = Data.volume;
+            GUILayout.Label(L.Text("Música: ") + Mathf.RoundToInt(Data.musicVolume * 100) + "%"); Data.musicVolume = MenuNavigation.Slider(Data.musicVolume, 0, 1);
+            GUILayout.Label(L.Text("Efectos: ") + Mathf.RoundToInt(Data.effectsVolume * 100) + "%"); Data.effectsVolume = MenuNavigation.Slider(Data.effectsVolume, 0, 1);
+            GUILayout.Space(12); GUILayout.Label(L.Text("ACCESIBILIDAD"), NeonUI.Subtitle);
+            GUILayout.Label(L.Text("Escala del texto: ") + Mathf.RoundToInt(Data.interfaceScale * 100) + "%"); Data.interfaceScale = MenuNavigation.Slider(Data.interfaceScale, 1, 1.5f);
+            GUILayout.Label(L.Text("Sensibilidad de apuntado con mando: ") + Data.aimSensitivity.ToString("0.00")); Data.aimSensitivity = MenuNavigation.Slider(Data.aimSensitivity, 0.25f, 3);
+            Data.highContrast = MenuNavigation.Toggle(Data.highContrast, L.Text("Texto de alto contraste"));
+            Data.reducedEffects = MenuNavigation.Toggle(Data.reducedEffects, L.Text("Reducir efectos y fondo animado"));
+            GUILayout.Label(L.Text("El juego no aplica sacudidas de camara. Avisos de oleada, recarga y resultados siempre visibles."), NeonUI.Muted);
+            GUILayout.Label(L.Text("Sincronizacion del anfitrion (Hz): ") + Data.synchronizationHz); Data.synchronizationHz = Mathf.RoundToInt(MenuNavigation.Slider(Data.synchronizationHz, 10, 30));
+            GUILayout.Label(L.Text("CONTROLES DE TECLADO"), NeonUI.Subtitle);
+            Binding(L.Text("Arriba"), ref Data.upKey); Binding(L.Text("Abajo"), ref Data.downKey); Binding(L.Text("Izquierda"), ref Data.leftKey); Binding(L.Text("Derecha"), ref Data.rightKey);
+            Binding(L.Text("Disparar"), ref Data.fireKey, true); Binding(L.Text("Cuerpo a cuerpo"), ref Data.meleeKey, true);
+            Binding(L.Text("Arma principal"), ref Data.primaryKey); Binding(L.Text("Arma secundaria"), ref Data.secondaryKey); Binding(L.Text("Cuchillo"), ref Data.knifeKey); Binding(L.Text("Tienda"), ref Data.interactKey); Binding(L.Text("Clasificacion"), ref Data.standingsKey);
+            Binding(L.Text("Correr"), ref Data.sprintKey); Binding(L.Text("Esquivar"), ref Data.dodgeKey); Binding(L.Text("Recargar"), ref Data.reloadKey);
+            GUILayout.Label(L.Text("Selecciona una accion y pulsa una tecla. Escape cancela. Se intercambian teclas repetidas."), NeonUI.Muted);
+            GUILayout.Label(L.Text("CONTROLES DE MANDO (JUEGO)"), NeonUI.Subtitle);
+            GUILayout.Label(L.Text("Pulsa para recorrer los botones disponibles. Los menus conservan A: aceptar, B: volver y Start: pausa."), NeonUI.Muted);
+            PadBinding(L.Text("Disparar"), ref Data.padFire); PadBinding(L.Text("Cuerpo a cuerpo"), ref Data.padMelee); PadBinding(L.Text("Esquivar"), ref Data.padDodge); PadBinding(L.Text("Recargar"), ref Data.padReload); PadBinding(L.Text("Correr"), ref Data.padSprint); PadBinding(L.Text("Tienda"), ref Data.padInteract);
+            Data.fullscreen = MenuNavigation.Toggle(Data.fullscreen, L.Text("Pantalla completa"));
+            GUILayout.Space(12); GUILayout.Label(L.Text("INDICADORES"), NeonUI.Subtitle);
+            Data.indicators = MenuNavigation.Toggle(Data.indicators, L.Text("Mostrar indicadores de jugadores")); Data.distances = MenuNavigation.Toggle(Data.distances, L.Text("Mostrar distancias"));
+            GUILayout.Space(12); GUILayout.Label(L.Text("PERFIL"), NeonUI.Subtitle); GUILayout.Label(L.Text("Nombre de jugador")); Data.playerName = MenuNavigation.TextField(Data.playerName, 20);
+            GUILayout.Label(L.Text("Los cambios se aplican al guardar. El volumen se previsualiza al mover el control."), NeonUI.Muted);
+            if (NeonUI.Button(L.Text("GUARDAR OPCIONES"))) Save();
+            GUILayout.Label(GameLanguage.Message(Feedback), NeonUI.Muted);
+        }
+        private static void SelectLanguage(string language)
+        {
+            Feedback = GameLanguage.Select(language) ? "Idioma guardado" : SaveManager.LastError ?? "No se pudo guardar el idioma.";
         }
     }
 }

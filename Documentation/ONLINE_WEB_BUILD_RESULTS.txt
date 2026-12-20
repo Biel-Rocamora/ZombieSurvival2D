@@ -1,4 +1,4 @@
-2026-12-19T17:02:11.7915417+01:00
+2026-12-20T17:19:49.5014357+01:00
 WEB BUILD PASSED
 itch.io ZIP: Builds/ZombieSurvival2D-Web-itch.zip
 index.html at archive root; original data and WASM files served without precompression.
