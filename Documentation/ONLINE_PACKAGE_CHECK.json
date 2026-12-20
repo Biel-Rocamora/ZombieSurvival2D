@@ -8,7 +8,11 @@
   "index_at_root": true,
   "zip_integrity": "PASS",
   "itch_limits": "PASS",
-  "browser_runtime": "NOT VERIFIED: Chrome app control approval timed out",
-  "published": false,
+  "browser_runtime": "PASS: itch.io startup, two Chrome tabs connected via Relay WSS, ready states synchronized and both entered gameplay",
+  "browser_test_scope": "Two browser tabs on one computer; separate physical networks not tested",
+  "published": true,
+  "public_url": "https://thexvandal.itch.io/zombie-survival-2d",
+  "itch_project_id": 5673493,
+  "public_access": "PASS: incognito Chrome without itch.io login",
   "http_package": "PASS"
 }

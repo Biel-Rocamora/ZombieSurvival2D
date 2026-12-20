@@ -1,6 +1,11 @@
-# Borrador para itch.io
+# Publicacion en itch.io
 
-No publicar como version verificada hasta completar la prueba en navegador.
+Publicado el 19 de diciembre de 2026 como version en desarrollo, gratuita y jugable en navegador.
+
+URL publica: https://thexvandal.itch.io/zombie-survival-2d
+ID del proyecto: 5673493
+
+Verificacion: acceso publico comprobado en Chrome de incognito sin iniciar sesion. La build arranca desde itch.io. Dos pestanas de Chrome se conectaron mediante Unity Relay (WSS), sincronizaron ambos estados de preparado y entraron en la partida como J1 y J2. Prueba realizada en un solo ordenador; queda pendiente la prueba entre dos redes fisicas distintas.
 
 Cuenta de itch.io: TheXVandal
 Titulo: Zombie Survival 2D
